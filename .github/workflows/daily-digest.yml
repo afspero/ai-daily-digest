@@ -80,6 +80,7 @@ jobs:
           DINGTALK_SECRET: ${{ secrets.DINGTALK_SECRET }}
           WECOM_WEBHOOK_URL: ${{ secrets.WECOM_WEBHOOK_URL }}
           SITE_BASE_URL: ${{ vars.SITE_BASE_URL }}
+          GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
         run: |
           CFG="config.example.json"
           if [ -f config.json ]; then

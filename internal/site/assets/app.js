@@ -128,6 +128,38 @@
     }
   }
 
+  function initGoatCounter(rawCode) {
+    const code = String(rawCode || "")
+      .trim()
+      .replace(/^https?:\/\//, "")
+      .replace(/\.goatcounter\.com.*$/i, "");
+    if (!code || !/^[a-z0-9-]+$/i.test(code)) return;
+
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = "https://gc.zgo.at/count.js";
+    script.setAttribute("data-goatcounter", `https://${code}.goatcounter.com/count`);
+    document.head.appendChild(script);
+
+    const pill = $("#gc-visitors-pill");
+    const countEl = $("#gc-visitors-count");
+    if (!pill || !countEl) return;
+
+    setTimeout(async () => {
+      try {
+        const resp = await fetch(`https://${code}.goatcounter.com/counter/TOTAL.json`, { cache: "no-store" });
+        if (!resp.ok) return;
+        const data = await resp.json();
+        if (data && data.count != null && String(data.count).trim() !== "") {
+          countEl.textContent = String(data.count).trim();
+          pill.classList.remove("hidden");
+        }
+      } catch {
+        // 未开启公开计数或被拦截时静默隐藏
+      }
+    }, 600);
+  }
+
   async function init() {
     initThemeSelector();
     applyTheme(localStorage.getItem("digest-theme-v4") || DEFAULT_THEME);
@@ -177,6 +209,7 @@
       $("#site-title").textContent = meta.title || "每日 AI 论文与行业日报";
       $("#site-subtitle").textContent = meta.subtitle || "";
       document.title = meta.title || document.title;
+      initGoatCounter(meta.goatcounter_code);
 
       $("#date-select").innerHTML = (manifest.days || [])
         .map((d) => `<option value="${esc(d.date)}">${esc(d.date)} ${esc(d.weekday)} (论${d.paper_count}/行${d.industry_count})</option>`)

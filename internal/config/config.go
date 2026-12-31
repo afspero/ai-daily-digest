@@ -16,8 +16,9 @@ type SiteConfig struct {
 	AuthorName  string `json:"author_name"`
 	AuthorURL   string `json:"author_url"`
 	AuthorIntro string `json:"author_intro"`
-	BaseURL     string `json:"base_url"`
-	Timezone    string `json:"timezone"`
+	BaseURL         string `json:"base_url"`
+	Timezone        string `json:"timezone"`
+	GoatCounterCode string `json:"goatcounter_code,omitempty"`
 }
 
 type ArxivQueryConfig struct {
@@ -245,6 +246,11 @@ func applyDefaults(cfg *Config) {
 func applyEnvOverrides(cfg *Config) {
 	if v := strings.TrimSpace(os.Getenv("SITE_BASE_URL")); v != "" {
 		cfg.Site.BaseURL = strings.TrimRight(v, "/")
+	}
+	if v := strings.TrimSpace(os.Getenv("GOATCOUNTER_CODE")); v != "" {
+		v = strings.TrimPrefix(strings.TrimPrefix(v, "https://"), "http://")
+		v = strings.TrimSuffix(strings.Split(v, "/")[0], ".goatcounter.com")
+		cfg.Site.GoatCounterCode = strings.TrimSpace(v)
 	}
 
 	// LLM 覆盖

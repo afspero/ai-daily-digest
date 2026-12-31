@@ -66,11 +66,12 @@ type searchItem struct {
 }
 
 type siteMeta struct {
-	Title       string `json:"title"`
-	Badge       string `json:"badge"`
-	Subtitle    string `json:"subtitle"`
-	AuthorName  string `json:"author_name"`
-	AuthorIntro string `json:"author_intro"`
+	Title           string `json:"title"`
+	Badge           string `json:"badge"`
+	Subtitle        string `json:"subtitle"`
+	AuthorName      string `json:"author_name"`
+	AuthorIntro     string `json:"author_intro"`
+	GoatCounterCode string `json:"goatcounter_code,omitempty"`
 }
 
 // SaveDailyDigest 将单日双轨账本写入 data/daily/YYYY-MM-DD.json。
@@ -262,11 +263,12 @@ func BuildStaticSite(dataDir, siteDir string, cfg config.Config) (int, int, erro
 		Monthly:       monthlyManifest,
 	}
 	meta := siteMeta{
-		Title:       cfg.Site.Title,
-		Badge:       cfg.Site.Badge,
-		Subtitle:    cfg.Site.Subtitle,
-		AuthorName:  cfg.Site.AuthorName,
-		AuthorIntro: cfg.Site.AuthorIntro,
+		Title:           cfg.Site.Title,
+		Badge:           cfg.Site.Badge,
+		Subtitle:        cfg.Site.Subtitle,
+		AuthorName:      cfg.Site.AuthorName,
+		AuthorIntro:     cfg.Site.AuthorIntro,
+		GoatCounterCode: cfg.Site.GoatCounterCode,
 	}
 
 	if err := writeJSON(filepath.Join(siteDataDir, "site_meta.json"), meta, true); err != nil {

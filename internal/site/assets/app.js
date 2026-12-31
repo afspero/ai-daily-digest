@@ -142,7 +142,7 @@
       /^(localhost|127\.|10\.|172\.(1[6-9]|2[0-9]|3[0-1])\.|192\.168\.|0\.0\.0\.0)/.test(host);
 
     if (!isLocal) {
-      // 使用 GoatCounter 官方直连计数像素，避免第三方脚本域名 gc.zgo.at 被拦截
+      // 静默上报 GoatCounter 独立项目后台（来源、地区、每日趋势报表）
       const params = new URLSearchParams({
         p: location.pathname || "/",
         t: document.title || "",
@@ -150,28 +150,9 @@
         rnd: Math.random().toString(36).slice(2, 8),
       });
       if (document.referrer) params.set("r", document.referrer);
-      const countURL = `https://${code}.goatcounter.com/count?${params.toString()}`;
       const img = new Image(1, 1);
-      img.src = countURL;
+      img.src = `https://${code}.goatcounter.com/count?${params.toString()}`;
     }
-
-    const pill = $("#gc-visitors-pill");
-    const countEl = $("#gc-visitors-count");
-    if (!pill || !countEl) return;
-
-    setTimeout(async () => {
-      try {
-        const resp = await fetch(`https://${code}.goatcounter.com/counter/TOTAL.json`, { cache: "no-store" });
-        if (!resp.ok) return;
-        const data = await resp.json();
-        if (data && data.count != null && String(data.count).trim() !== "") {
-          countEl.textContent = String(data.count).trim();
-          pill.classList.remove("hidden");
-        }
-      } catch {
-        // 未开启公开计数或被拦截时静默隐藏
-      }
-    }, 800);
   }
 
   async function init() {

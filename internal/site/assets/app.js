@@ -99,9 +99,39 @@
     );
   }
 
+  async function initPresence() {
+    const pill = $("#online-pill");
+    const numEl = $("#online-count");
+    if (!pill || !numEl) return;
+    let sid = sessionStorage.getItem("dd_sid");
+    if (!sid) {
+      sid = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      sessionStorage.setItem("dd_sid", sid);
+    }
+    const beat = async () => {
+      try {
+        const resp = await fetch(`/api/online?sid=${encodeURIComponent(sid)}`, { cache: "no-store" });
+        if (!resp.ok) return false;
+        const data = await resp.json();
+        if (typeof data.online === "number" && data.online > 0) {
+          numEl.textContent = String(data.online);
+          pill.classList.remove("hidden");
+          return true;
+        }
+      } catch {
+        return false;
+      }
+      return false;
+    };
+    if (await beat()) {
+      setInterval(beat, 25000);
+    }
+  }
+
   async function init() {
     initThemeSelector();
     applyTheme(localStorage.getItem("digest-theme-v4") || DEFAULT_THEME);
+    initPresence();
 
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {

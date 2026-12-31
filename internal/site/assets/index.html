@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>每日 AI 论文与行业日报</title>
   <link rel="alternate" type="application/atom+xml" title="Atom RSS" href="feed/atom.xml" />
-  <link rel="stylesheet" href="themes.css?v=12" />
-  <link rel="stylesheet" href="style.css?v=12" />
+  <link rel="stylesheet" href="themes.css?v=14" />
+  <link rel="stylesheet" href="style.css?v=14" />
 </head>
 <body>
   <div class="page-bg" aria-hidden="true"></div>
@@ -18,6 +18,8 @@
           <div class="brand-meta">
             <span class="badge" id="site-badge">AI DAILY DIGEST</span>
             <span class="edition-pill" id="edition-pill">LOADING…</span>
+            <span class="stat-pill hidden" id="online-pill" title="当前实时在线人数"><span class="live-dot"></span>在线 <strong id="online-count">1</strong></span>
+            <span class="stat-pill" id="vercount_container_site_uv" style="display:none;" title="累计独立访客与浏览量">👀 访客 <strong id="vercount_value_site_uv">-</strong> · 阅读 <strong id="vercount_value_site_pv">-</strong></span>
           </div>
           <div class="top-controls">
             <select id="theme-select" class="ctrl-select" aria-label="切换视觉风格"></select>
@@ -61,6 +63,7 @@
     <aside class="toc-rail" id="toc-rail" aria-label="页面快速导航"></aside>
   </div>
 
-  <script src="app.js?v=13"></script>
+  <script src="app.js?v=14"></script>
+  <script defer src="https://events.vercount.one/js"></script>
 </body>
 </html>

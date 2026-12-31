@@ -2,6 +2,9 @@ package site_test
 
 import (
 	"context"
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
@@ -103,4 +106,32 @@ func TestEndToEndPipeline_BuildValidateAndEmailRender(t *testing.T) {
 	if err != nil || !strings.Contains(string(atomBytes), "2026-12-31") {
 		t.Fatalf("atom.xml invalid or missing date")
 	}
+}
+
+func TestNewViewerHandler_OnlinePresence(t *testing.T) {
+	tmp := t.TempDir()
+	h := site.NewViewerHandler(tmp)
+
+	check := func(sid string, want int) {
+		t.Helper()
+		req := httptest.NewRequest(http.MethodGet, "/api/online?sid="+sid, nil)
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, req)
+		if rec.Code != http.StatusOK {
+			t.Fatalf("expected 200, got %d", rec.Code)
+		}
+		var payload struct {
+			Online int `json:"online"`
+		}
+		if err := json.Unmarshal(rec.Body.Bytes(), &payload); err != nil {
+			t.Fatalf("invalid json: %v", err)
+		}
+		if payload.Online != want {
+			t.Fatalf("sid=%s: expected online=%d, got %d", sid, want, payload.Online)
+		}
+	}
+
+	check("session-a", 1)
+	check("session-a", 1)
+	check("session-b", 2)
 }

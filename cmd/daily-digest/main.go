@@ -233,8 +233,8 @@ func serveCmd(args []string) {
 	addr := fs.String("addr", "127.0.0.1:8080", "监听地址")
 	_ = fs.Parse(args)
 
-	fmt.Fprintf(os.Stderr, "🌍 本地预览已启动: http://%s （目录: %s）\n", *addr, *siteDir)
-	if err := http.ListenAndServe(*addr, http.FileServer(http.Dir(*siteDir))); err != nil {
+	fmt.Fprintf(os.Stderr, "🌍 公开展示端已启动: http://%s （目录: %s，含 /api/online 实时在线统计）\n", *addr, *siteDir)
+	if err := http.ListenAndServe(*addr, site.NewViewerHandler(*siteDir)); err != nil {
 		fatalf("静态服务异常: %v", err)
 	}
 }

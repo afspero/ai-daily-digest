@@ -59,8 +59,12 @@ type FocusConfig struct {
 type LimitsConfig struct {
 	PaperCandidateMax      int `json:"paper_candidate_max"`
 	PaperSelectedTarget    int `json:"paper_selected_target"`
+	PaperMustReadMin       int `json:"paper_must_read_min,omitempty"`
+	PaperMustReadMax       int `json:"paper_must_read_max,omitempty"`
 	IndustryCandidateMax   int `json:"industry_candidate_max"`
 	IndustrySelectedTarget int `json:"industry_selected_target"`
+	IndustryTopPickMin     int `json:"industry_top_pick_min,omitempty"`
+	IndustryTopPickMax     int `json:"industry_top_pick_max,omitempty"`
 }
 
 type LLMConfig struct {
@@ -141,8 +145,12 @@ func Default() Config {
 		Limits: LimitsConfig{
 			PaperCandidateMax:      60,
 			PaperSelectedTarget:    15,
+			PaperMustReadMin:       4,
+			PaperMustReadMax:       6,
 			IndustryCandidateMax:   90,
 			IndustrySelectedTarget: 32,
+			IndustryTopPickMin:     4,
+			IndustryTopPickMax:     6,
 		},
 		LLM: LLMConfig{
 			Enabled:     true,
@@ -231,6 +239,18 @@ func applyDefaults(cfg *Config) {
 	}
 	if cfg.Limits.IndustrySelectedTarget <= 0 {
 		cfg.Limits.IndustrySelectedTarget = 32
+	}
+	if cfg.Limits.PaperMustReadMin <= 0 {
+		cfg.Limits.PaperMustReadMin = 4
+	}
+	if cfg.Limits.PaperMustReadMax < cfg.Limits.PaperMustReadMin {
+		cfg.Limits.PaperMustReadMax = cfg.Limits.PaperMustReadMin + 2
+	}
+	if cfg.Limits.IndustryTopPickMin <= 0 {
+		cfg.Limits.IndustryTopPickMin = 4
+	}
+	if cfg.Limits.IndustryTopPickMax < cfg.Limits.IndustryTopPickMin {
+		cfg.Limits.IndustryTopPickMax = cfg.Limits.IndustryTopPickMin + 2
 	}
 	if cfg.LLM.TimeoutSec <= 0 {
 		cfg.LLM.TimeoutSec = 120

@@ -89,7 +89,7 @@ func Curate(ctx context.Context, cfg config.Config, bundle model.CandidatesBundl
 		go func() {
 			defer wg.Done()
 			sysPrompt := buildPaperSystemPrompt(parentOrder, subByParent)
-			userPrompt := buildPaperUserPrompt(bundle.Date, cfg.Limits.PaperSelectedTarget, parentOrder, bundle.Papers)
+			userPrompt := buildPaperUserPrompt(bundle.Date, cfg.Limits.PaperSelectedTarget, cfg.Limits.PaperMustReadMin, cfg.Limits.PaperMustReadMax, parentOrder, bundle.Papers)
 			paperErr = client.CompleteJSON(ctx, sysPrompt, userPrompt, &paperCur)
 		}()
 	}
@@ -98,7 +98,7 @@ func Curate(ctx context.Context, cfg config.Config, bundle model.CandidatesBundl
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			userPrompt := buildIndustryUserPrompt(bundle.Date, cfg.Limits.IndustrySelectedTarget, bundle.Industry)
+			userPrompt := buildIndustryUserPrompt(bundle.Date, cfg.Limits.IndustrySelectedTarget, cfg.Limits.IndustryTopPickMin, cfg.Limits.IndustryTopPickMax, bundle.Industry)
 			industryErr = client.CompleteJSON(ctx, industrySystemPrompt, userPrompt, &industryCur)
 		}()
 	}
@@ -107,7 +107,7 @@ func Curate(ctx context.Context, cfg config.Config, bundle model.CandidatesBundl
 	usedLLM := false
 	if paperErr == nil && len(paperCur.Papers) > 0 {
 		usedLLM = true
-		applyPaperBackfill(&digest, bundle.Papers, paperCur, parentOrder, subToParent)
+		applyPaperBackfillBounds(&digest, bundle.Papers, paperCur, parentOrder, subToParent, cfg.Limits.PaperMustReadMin, cfg.Limits.PaperMustReadMax)
 	} else {
 		if paperErr != nil {
 			fmt.Fprintf(os.Stderr, "⚠️ 论文轨 LLM 策展失败（%v），自动回退规则模式。\n", paperErr)
@@ -117,7 +117,7 @@ func Curate(ctx context.Context, cfg config.Config, bundle model.CandidatesBundl
 
 	if industryErr == nil && len(industryCur.Items) > 0 {
 		usedLLM = true
-		applyIndustryBackfill(&digest, bundle.Industry, industryCur)
+		applyIndustryBackfillBounds(&digest, bundle.Industry, industryCur, cfg.Limits.IndustryTopPickMin, cfg.Limits.IndustryTopPickMax)
 	} else {
 		if industryErr != nil {
 			fmt.Fprintf(os.Stderr, "⚠️ 行业轨 LLM 策展失败（%v），自动回退规则模式。\n", industryErr)
@@ -137,6 +137,16 @@ func Curate(ctx context.Context, cfg config.Config, bundle model.CandidatesBundl
 }
 
 func applyPaperBackfill(digest *model.DailyDigest, candidates []model.Candidate, cur rawPaperCurated, allowedParents []string, subToParent map[string]string) {
+	applyPaperBackfillBounds(digest, candidates, cur, allowedParents, subToParent, 4, 6)
+}
+
+func applyPaperBackfillBounds(digest *model.DailyDigest, candidates []model.Candidate, cur rawPaperCurated, allowedParents []string, subToParent map[string]string, mustMin, mustMax int) {
+	if mustMin <= 0 {
+		mustMin = 4
+	}
+	if mustMax < mustMin {
+		mustMax = mustMin
+	}
 	candMap := make(map[string]model.Candidate, len(candidates))
 	for _, c := range candidates {
 		candMap[c.ID] = c
@@ -247,7 +257,7 @@ func applyPaperBackfill(digest *model.DailyDigest, candidates []model.Candidate,
 		}
 	}
 	for _, it := range items {
-		if len(mustReads) >= 3 {
+		if len(mustReads) >= mustMin {
 			break
 		}
 		if !mustSeen[it.ID] {
@@ -256,8 +266,8 @@ func applyPaperBackfill(digest *model.DailyDigest, candidates []model.Candidate,
 			mustSeen[it.ID] = true
 		}
 	}
-	if len(mustReads) > 4 {
-		mustReads = mustReads[:4]
+	if len(mustReads) > mustMax {
+		mustReads = mustReads[:mustMax]
 	}
 
 	var trends []model.TrendInsight
@@ -285,6 +295,16 @@ func applyPaperBackfill(digest *model.DailyDigest, candidates []model.Candidate,
 }
 
 func applyIndustryBackfill(digest *model.DailyDigest, candidates []model.Candidate, cur rawIndustryCurated) {
+	applyIndustryBackfillBounds(digest, candidates, cur, 4, 6)
+}
+
+func applyIndustryBackfillBounds(digest *model.DailyDigest, candidates []model.Candidate, cur rawIndustryCurated, topMin, topMax int) {
+	if topMin <= 0 {
+		topMin = 4
+	}
+	if topMax < topMin {
+		topMax = topMin
+	}
 	candMap := make(map[string]model.Candidate, len(candidates))
 	for _, c := range candidates {
 		candMap[c.ID] = c
@@ -351,7 +371,7 @@ func applyIndustryBackfill(digest *model.DailyDigest, candidates []model.Candida
 		}
 	}
 	for _, it := range items {
-		if len(topPicks) >= 4 {
+		if len(topPicks) >= topMin {
 			break
 		}
 		if !topSeen[it.ID] {
@@ -359,8 +379,8 @@ func applyIndustryBackfill(digest *model.DailyDigest, candidates []model.Candida
 			topSeen[it.ID] = true
 		}
 	}
-	if len(topPicks) > 4 {
-		topPicks = topPicks[:4]
+	if len(topPicks) > topMax {
+		topPicks = topPicks[:topMax]
 	}
 
 	var insights []model.TrendInsight

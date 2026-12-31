@@ -551,8 +551,12 @@
   "limits": {
     "paper_candidate_max": 90,
     "paper_selected_target": 24,
+    "paper_must_read_min": 4,
+    "paper_must_read_max": 6,
     "industry_candidate_max": 110,
-    "industry_selected_target": 40
+    "industry_selected_target": 40,
+    "industry_top_pick_min": 4,
+    "industry_top_pick_max": 6
   },
   "llm": {
     "enabled": true,

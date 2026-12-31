@@ -1,7 +1,7 @@
 # AI Daily Digest · Go 每日 AI 论文与行业双轨日报
 
 > 纯 Go 标准库（零第三方依赖、单二进制交付）构建的自动化 **AI 论文日报 × 行业情报 × 工程开源 Radar × 周报 / 月报** 系统。  
-> 支持免登录直连 56+ 公开信源、并查集跨源共振去重、短 ID 防幻觉 AI 策展、12 套极简/特色自适应阅读主题、展示端与私有控制端物理分离，以及邮件 / 飞书 / 钉钉 / 企业微信自动推送。
+> 全部接入 **58 个 100% 官方一手开放源**（arXiv / Hugging Face 官方 API、顶级实验室与媒体官方 RSS、GitHub Releases Atom、Hacker News 官方 API），内置并查集跨源共振去重、短 ID 防幻觉 AI 策展、12 套柔和自适应阅读主题、手机端底部玻璃导航、3:4 小红书分享卡片生成、展示端与私有控制端物理分离，以及邮件 / 飞书 / 钉钉 / 企业微信自动推送。
 
 * **🌐 在线阅读站**：https://afspero.github.io/ai-daily-digest/
 * **📡 Atom RSS 订阅**：https://afspero.github.io/ai-daily-digest/feed/atom.xml
@@ -10,9 +10,9 @@
 
 ## 核心亮点
 
-1. **论文 × 行业 × 工程开源多轨聚合（56+ 免登录直连源）**
-   * 论文轨：直连 arXiv **13 大细分学科** + **11 组方向定向检索**（可扩展 HF Daily Papers / OpenReview），按 arXiv ID + URL + 标题相似度合并同一篇论文，自动提取附带的 GitHub 开源代码仓库。
-   * 行业与工程轨：并发拉取 9 家主流中文科技源（支持当日 404 自动回退前一日）、海外一线 AI 建设者 X 动态、8 大顶级实验室官方博客（OpenAI / DeepMind / Google Research / Microsoft Research / BAIR / PyTorch / NVIDIA / GitHub）、硬核工程师专栏（Simon Willison / Sebastian Raschka / Nathan Lambert / Lilian Weng）、Hacker News / GitHub Trending / Lobste.rs 与安全攻防博客。
+1. **论文 × 行业 × 工程开源多轨聚合（58 个 100% 官方一手开放源）**
+   * 论文轨：直连 **Hugging Face Daily Papers 官方 API** 与 **arXiv 官方 API**（13 大细分学科 + 11 组方向定向检索），按 arXiv ID + URL + 标题相似度合并同一篇论文，自动提取附带的 GitHub 开源代码仓库。
+   * 行业与工程轨：并发直连 9 大顶级实验室官方 RSS（OpenAI / DeepMind / Google Research / Microsoft Research / BAIR / PyTorch / NVIDIA / GitHub / Hugging Face Blog）、7 大核心 AI 框架 GitHub 官方 Releases Atom（vLLM / Ollama / Transformers / llama.cpp / LangGraph / OpenAI Agents SDK / Claude Code）、4 位海外一线工程师独立博客官方 RSS、Hacker News 官方 API / GitHub Trending / Lobste.rs、5 家海外科技与安全官方 RSS（含 MIT Tech Review AI / TechCrunch / Trail of Bits）以及 6 家中文科技与开源媒体官方 RSS（量子位 / IT之家 / 极客公园 / InfoQ 中文 / 少数派 / OSCHINA），**零第三方二次聚合接口**。
    * 内置 **SSRF 内网拦截** 与 **SWR 单源持久化缓存**，单源网络波动不白屏。
 2. **并查集跨源去重 + 三维加权打分**
    * 基于并查集（Union-Find）+ 中英文分词（英文取词 + 中文 bigram）自动合并多家媒体报道的同一事件，标注 `🔥 N源共振` 与原帖热度。
@@ -181,6 +181,14 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-windows-task.ps1 -Run
 * **新增或调整论文领域**：编辑 `config.example.json`（或 `config.json`）中的 `focus.paper_topics`（填 `label`、`parent`、`keywords`）与 `sources.arxiv_queries`，AI Prompt 与前端两级筛选会自动生效，**无需改 Go 代码**。
 * **新增或巡检信源**：在 `sources.custom_rss` 中追加 RSS/Atom 链接，运行 `daily-digest probe --config config.example.json --prune` 自动验证并剔除失效源。
 * **新增前端简洁主题**：在 `internal/site/assets/themes.css` 增加一个 `[data-theme="..."]` 变量块，并在 `app.js` 顶部的 `THEME_GROUPS` 中登记一行即可。
+
+---
+
+## 数据来源与版权声明
+
+* **100% 官方公开订阅与开放元数据**：默认配置仅接入各学术平台、实验室、开源项目及媒体**官方主动开放的 API / RSS / Atom 订阅源**，不使用第三方二次抓取接口。
+* **仅做索引导读，不搬运全文**：系统仅提取公开标题与简短元数据生成结构化摘要与短评，**不抓取、不存储亦不转载原文全文与配图**；每条内容均明确标注原始信源并提供直达原文链接。
+* **非营利开源分享与快速下架通道**：本项目仅供个人科研学习与技术交流，无商业变现。所有内容版权归原作者与原平台所有；如任何版权方希望移除特定信源，请在 [GitHub Issues](https://github.com/afspero/ai-daily-digest/issues) 留言，我们将在第一时间处理移除。
 
 ---
 

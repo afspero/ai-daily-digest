@@ -785,6 +785,15 @@ a:hover { text-decoration: underline; }
 .hidden { display: none !important; }
 .loading { text-align: center; padding: 56px 0; color: var(--subtle); }
 .footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--subtle); text-align: center; }
+.footer-disclaimer {
+  max-width: 780px;
+  margin: 8px auto 0;
+  font-size: 11.8px;
+  line-height: 1.65;
+  color: var(--subtle);
+  opacity: 0.85;
+}
+.footer-disclaimer a { color: var(--paper-accent); text-decoration: underline; text-underline-offset: 2px; }
 
 /* 回到顶部圆钮 & 轻提示 Toast（方案 A） */
 .back-top-btn {

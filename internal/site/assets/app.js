@@ -753,11 +753,11 @@
       case "builders":
         return hasTier(["builders"]) || hasIDPrefix(["builders-", "rss-simonw", "rss-raschka", "rss-interconnects", "rss-lilianweng"]);
       case "official":
-        return hasTier(["official", "papers"]) || hasIDPrefix(["rss-openai", "rss-deepmind", "rss-google", "rss-ms-", "rss-bair", "rss-pytorch", "rss-nvidia", "rss-github-blog", "ainav-baai"]);
+        return hasTier(["official", "papers"]) || hasIDPrefix(["rss-openai", "rss-deepmind", "rss-google", "rss-ms-", "rss-bair", "rss-pytorch", "rss-nvidia", "rss-github-blog", "rss-hf-blog", "ainav-baai"]);
       case "opensource":
         return hasTier(["opensource", "releases"]) || hasIDPrefix(["hot-github", "hot-hn", "ainav-hellogithub", "rss-lobsters", "rel-"]);
       case "cn_media":
-        return hasIDPrefix(["ainav-", "rss-qbitai", "rss-geekpark", "rss-infoq", "rss-sspai"]);
+        return hasIDPrefix(["ainav-", "rss-qbitai", "rss-36kr", "rss-ithome", "rss-geekpark", "rss-infoq", "rss-sspai", "rss-oschina"]);
       case "global_sec":
         return hasTier(["security"]) || hasIDPrefix(["sec-", "news-"]);
       default:

@@ -130,9 +130,6 @@ func Default() Config {
 			EnabledGroups: []string{
 				"hf-papers",
 				"arxiv-papers",
-				"cn-ai",
-				"builders-x",
-				"builders-podcasts",
 				"dev-hot",
 				"rss-curated",
 			},

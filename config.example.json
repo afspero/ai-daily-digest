@@ -5,16 +5,15 @@
     "subtitle": "5 大主域论文深读 × 多源行业情报 × 工程开源 Radar",
     "author_name": "Daily Digest",
     "author_url": "",
-    "author_intro": "每日自动汇聚 arXiv 细分方向、顶会论文、海外顶级实验室博客、硬核工程师专栏、GitHub 核心框架 Releases、Hacker News 与主流中文科技源。",
+    "author_intro": "每日自动汇聚 100% 官方一手源：arXiv 官方 API、Hugging Face Daily Papers、海外顶级实验室官方 RSS、独立工程师博客、GitHub 核心框架 Releases Atom、Hacker News 官方 API 与主流科技媒体官方 RSS。",
     "base_url": "https://afspero.github.io/ai-daily-digest",
     "timezone": "Asia/Shanghai",
     "goatcounter_code": "afspero-digest"
   },
   "sources": {
     "enabled_groups": [
+      "hf-papers",
       "arxiv-papers",
-      "cn-ai",
-      "builders-x",
       "dev-hot",
       "rss-curated"
     ],
@@ -140,6 +139,54 @@
         "tier": "official"
       },
       {
+        "id": "rss-hf-blog",
+        "title": "Hugging Face Blog",
+        "url": "https://huggingface.co/blog/feed.xml",
+        "tier": "official"
+      },
+      {
+        "id": "rel-vllm",
+        "title": "vLLM Releases",
+        "url": "https://github.com/vllm-project/vllm/releases.atom",
+        "tier": "releases"
+      },
+      {
+        "id": "rel-ollama",
+        "title": "Ollama Releases",
+        "url": "https://github.com/ollama/ollama/releases.atom",
+        "tier": "releases"
+      },
+      {
+        "id": "rel-transformers",
+        "title": "Transformers Releases",
+        "url": "https://github.com/huggingface/transformers/releases.atom",
+        "tier": "releases"
+      },
+      {
+        "id": "rel-llamacpp",
+        "title": "llama.cpp Releases",
+        "url": "https://github.com/ggml-org/llama.cpp/releases.atom",
+        "tier": "releases"
+      },
+      {
+        "id": "rel-langgraph",
+        "title": "LangGraph Releases",
+        "url": "https://github.com/langchain-ai/langgraph/releases.atom",
+        "tier": "releases"
+      },
+      {
+        "id": "rel-openai-agents",
+        "title": "OpenAI Agents SDK Releases",
+        "url": "https://github.com/openai/openai-agents-python/releases.atom",
+        "tier": "releases"
+      },
+      {
+        "id": "rel-claude-code",
+        "title": "Claude Code Releases",
+        "url": "https://github.com/anthropics/claude-code/releases.atom",
+        "tier": "releases"
+      },
+      {
         "id": "rss-simonw",
         "title": "Simon Willison's Weblog",
         "url": "https://simonwillison.net/atom/everything/",
@@ -188,9 +235,21 @@
         "tier": "media"
       },
       {
+        "id": "news-mittr-ai",
+        "title": "MIT Tech Review AI",
+        "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+        "tier": "media"
+      },
+      {
         "id": "rss-qbitai",
         "title": "量子位 RSS",
         "url": "https://www.qbitai.com/feed",
+        "tier": "media"
+      },
+      {
+        "id": "rss-ithome",
+        "title": "IT之家 RSS",
+        "url": "https://www.ithome.com/rss/",
         "tier": "media"
       },
       {
@@ -210,6 +269,12 @@
         "title": "少数派",
         "url": "https://sspai.com/feed",
         "tier": "media"
+      },
+      {
+        "id": "rss-oschina",
+        "title": "OSCHINA 开源资讯",
+        "url": "https://www.oschina.net/news/rss",
+        "tier": "media"
       }
     ],
     "http_timeout_sec": 10,
@@ -221,67 +286,213 @@
       {
         "label": "GUI与多智能体",
         "parent": "智能体与评测",
-        "keywords": ["gui agent", "computer use", "browser agent", "multi-agent", "tool use", "harness", "mcp", "orchestration", "agentic workflow", "autonomous agent"]
+        "keywords": [
+          "gui agent",
+          "computer use",
+          "browser agent",
+          "multi-agent",
+          "tool use",
+          "harness",
+          "mcp",
+          "orchestration",
+          "agentic workflow",
+          "autonomous agent"
+        ]
       },
       {
         "label": "智能体评测与基准",
         "parent": "智能体与评测",
-        "keywords": ["benchmark", "evaluation", "swe-bench", "osworld", "gaia", "llm-as-a-judge", "reliability", "silent failure", "leaderboard", "trajectory eval", "评测"]
+        "keywords": [
+          "benchmark",
+          "evaluation",
+          "swe-bench",
+          "osworld",
+          "gaia",
+          "llm-as-a-judge",
+          "reliability",
+          "silent failure",
+          "leaderboard",
+          "trajectory eval",
+          "评测"
+        ]
       },
       {
         "label": "Agent记忆与RAG",
         "parent": "智能体与评测",
-        "keywords": ["memory", "episodic memory", "long-term memory", "rag", "retrieval-augmented", "agentic rag", "knowledge graph", "context engineering", "rerank"]
+        "keywords": [
+          "memory",
+          "episodic memory",
+          "long-term memory",
+          "rag",
+          "retrieval-augmented",
+          "agentic rag",
+          "knowledge graph",
+          "context engineering",
+          "rerank"
+        ]
       },
       {
         "label": "AI编程与软件工程",
         "parent": "智能体与评测",
-        "keywords": ["code generation", "coding agent", "software engineering", "repository", "debugging", "program synthesis", "compiler", "formal verification", "code repair"]
+        "keywords": [
+          "code generation",
+          "coding agent",
+          "software engineering",
+          "repository",
+          "debugging",
+          "program synthesis",
+          "compiler",
+          "formal verification",
+          "code repair"
+        ]
       },
       {
         "label": "自进化与自我改进",
         "parent": "自进化与后训练",
-        "keywords": ["self-evolving", "self-improvement", "self-play", "recursive", "self-refinement", "self-training", "evolutionary", "open-ended", "curriculum", "自进化"]
+        "keywords": [
+          "self-evolving",
+          "self-improvement",
+          "self-play",
+          "recursive",
+          "self-refinement",
+          "self-training",
+          "evolutionary",
+          "open-ended",
+          "curriculum",
+          "自进化"
+        ]
       },
       {
         "label": "RL后训练与测试时扩展",
         "parent": "自进化与后训练",
-        "keywords": ["post-training", "rlhf", "grpo", "dpo", "ppo", "rlvr", "reward model", "test-time scaling", "test-time compute", "synthetic data", "reinforcement learning", "process reward"]
+        "keywords": [
+          "post-training",
+          "rlhf",
+          "grpo",
+          "dpo",
+          "ppo",
+          "rlvr",
+          "reward model",
+          "test-time scaling",
+          "test-time compute",
+          "synthetic data",
+          "reinforcement learning",
+          "process reward"
+        ]
       },
       {
         "label": "视觉生成与世界模型",
         "parent": "多模态与具身",
-        "keywords": ["multimodal", "vlm", "video generation", "image generation", "diffusion", "flow matching", "world model", "3d generation", "4d", "surfel", "vision"]
+        "keywords": [
+          "multimodal",
+          "vlm",
+          "video generation",
+          "image generation",
+          "diffusion",
+          "flow matching",
+          "world model",
+          "3d generation",
+          "4d",
+          "surfel",
+          "vision"
+        ]
       },
       {
         "label": "全双工语音与Omni",
         "parent": "多模态与具身",
-        "keywords": ["full-duplex", "speech", "audio llm", "omni", "voice agent", "tts", "asr", "spoken dialogue", "streaming audio", "speech synthesis"]
+        "keywords": [
+          "full-duplex",
+          "speech",
+          "audio llm",
+          "omni",
+          "voice agent",
+          "tts",
+          "asr",
+          "spoken dialogue",
+          "streaming audio",
+          "speech synthesis"
+        ]
       },
       {
         "label": "具身智能与VLA",
         "parent": "多模态与具身",
-        "keywords": ["embodied", "vla", "vision-language-action", "robot", "manipulation", "humanoid", "sim-to-real", "dexterous", "navigation", "locomotion"]
+        "keywords": [
+          "embodied",
+          "vla",
+          "vision-language-action",
+          "robot",
+          "manipulation",
+          "humanoid",
+          "sim-to-real",
+          "dexterous",
+          "navigation",
+          "locomotion"
+        ]
       },
       {
         "label": "伪造检测与水印溯源",
         "parent": "伪造检测与安全",
-        "keywords": ["deepfake", "forgery", "ai-generated", "fake detection", "manipulation detection", "watermark", "forensics", "spoofing", "authenticity"]
+        "keywords": [
+          "deepfake",
+          "forgery",
+          "ai-generated",
+          "fake detection",
+          "manipulation detection",
+          "watermark",
+          "forensics",
+          "spoofing",
+          "authenticity"
+        ]
       },
       {
         "label": "大模型安全与攻防",
         "parent": "伪造检测与安全",
-        "keywords": ["jailbreak", "prompt injection", "red team", "safety", "alignment", "adversarial", "defense", "backdoor", "unlearning"]
+        "keywords": [
+          "jailbreak",
+          "prompt injection",
+          "red team",
+          "safety",
+          "alignment",
+          "adversarial",
+          "defense",
+          "backdoor",
+          "unlearning"
+        ]
       },
       {
         "label": "推理加速与系统优化",
         "parent": "系统推理与科学",
-        "keywords": ["kv cache", "speculative decoding", "quantization", "moe", "mixture of experts", "long context", "attention kernel", "flashattention", "inference", "edge deployment", "fp4", "fp8"]
+        "keywords": [
+          "kv cache",
+          "speculative decoding",
+          "quantization",
+          "moe",
+          "mixture of experts",
+          "long context",
+          "attention kernel",
+          "flashattention",
+          "inference",
+          "edge deployment",
+          "fp4",
+          "fp8"
+        ]
       },
       {
         "label": "AI for Science",
         "parent": "系统推理与科学",
-        "keywords": ["scientific discovery", "theorem proving", "lean", "protein", "molecular", "drug discovery", "materials", "physics", "biology", "mathematics", "ai4s"]
+        "keywords": [
+          "scientific discovery",
+          "theorem proving",
+          "lean",
+          "protein",
+          "molecular",
+          "drug discovery",
+          "materials",
+          "physics",
+          "biology",
+          "mathematics",
+          "ai4s"
+        ]
       }
     ],
     "industry_topics": [

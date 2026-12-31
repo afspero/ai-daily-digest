@@ -54,7 +54,7 @@ if ss -tlnp 2>/dev/null | grep -q ":${PORT}\b"; then
   PORT="8080"
 fi
 
-PUB_IP="$(curl -s --max-time 3 ifconfig.me || echo '39.105.87.158')"
+PUB_IP="$(curl -s --max-time 3 ifconfig.me || echo '<YOUR_SERVER_IP>')"
 PUBLIC_URL="http://${PUB_IP}"
 if [ "${PORT}" != "80" ]; then
   PUBLIC_URL="http://${PUB_IP}:${PORT}"

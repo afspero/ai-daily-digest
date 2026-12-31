@@ -1,0 +1,379 @@
+{
+  "site": {
+    "title": "每日 AI 论文与行业日报",
+    "badge": "AI DAILY DIGEST",
+    "subtitle": "5 大主域论文深读 × 多源行业情报 × 工程开源 Radar",
+    "author_name": "Daily Digest",
+    "author_url": "",
+    "author_intro": "每日自动汇聚 arXiv 细分方向、顶会论文、海外顶级实验室博客、硬核工程师专栏、GitHub 核心框架 Releases、Hacker News 与主流中文科技源。",
+    "base_url": "https://afspero.github.io/ai-daily-digest",
+    "timezone": "Asia/Shanghai"
+  },
+  "sources": {
+    "enabled_groups": [
+      "arxiv-papers",
+      "cn-ai",
+      "builders-x",
+      "dev-hot",
+      "rss-curated"
+    ],
+    "arxiv_categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.CV",
+      "cs.LG",
+      "cs.SE",
+      "cs.CR",
+      "cs.RO",
+      "cs.IR",
+      "cs.SD",
+      "cs.DC",
+      "cs.MM",
+      "eess.AS",
+      "q-bio.BM"
+    ],
+    "arxiv_queries": [
+      {
+        "name": "arXiv · 伪造检测与安全",
+        "query": "(all:\"deepfake\" OR all:\"forgery detection\" OR all:\"AI-generated\" OR all:\"watermarking\" OR all:\"jailbreak\" OR all:\"prompt injection\") AND (cat:cs.CV OR cat:cs.CR OR cat:cs.CL)",
+        "max_results": 14
+      },
+      {
+        "name": "arXiv · 自进化与RSI",
+        "query": "(all:\"self-evolving\" OR all:\"self-improvement\" OR all:\"self-play\" OR all:\"recursive self-improvement\" OR all:\"self-refinement\") AND (cat:cs.AI OR cat:cs.CL OR cat:cs.LG)",
+        "max_results": 14
+      },
+      {
+        "name": "arXiv · RL后训练与TTS",
+        "query": "(all:\"post-training\" OR all:\"GRPO\" OR all:\"RLVR\" OR all:\"test-time scaling\" OR all:\"synthetic data\" OR all:\"RLHF\") AND (cat:cs.LG OR cat:cs.CL OR cat:cs.AI)",
+        "max_results": 14
+      },
+      {
+        "name": "arXiv · GUI与多智能体",
+        "query": "(all:\"GUI agent\" OR all:\"computer use\" OR all:\"multi-agent\" OR all:\"tool use\" OR all:\"coding agent\") AND (cat:cs.AI OR cat:cs.CL OR cat:cs.SE)",
+        "max_results": 14
+      },
+      {
+        "name": "arXiv · 智能体评测",
+        "query": "(all:\"agent benchmark\" OR all:\"agent evaluation\" OR all:\"evaluating agents\" OR all:\"LLM-as-a-judge\" OR all:\"SWE-bench\" OR all:\"OSWorld\") AND (cat:cs.AI OR cat:cs.CL OR cat:cs.SE)",
+        "max_results": 14
+      },
+      {
+        "name": "arXiv · 记忆与高级RAG",
+        "query": "(all:\"agent memory\" OR all:\"long-term memory\" OR all:\"retrieval-augmented\" OR all:\"agentic RAG\" OR all:\"context engineering\") AND (cat:cs.IR OR cat:cs.CL OR cat:cs.AI)",
+        "max_results": 14
+      },
+      {
+        "name": "arXiv · 推理加速与系统",
+        "query": "(all:\"KV cache\" OR all:\"speculative decoding\" OR all:\"quantization\" OR all:\"mixture of experts\" OR all:\"long context\" OR all:\"inference optimization\") AND (cat:cs.LG OR cat:cs.CL OR cat:cs.DC)",
+        "max_results": 14
+      },
+      {
+        "name": "arXiv · 视觉与世界模型",
+        "query": "(all:\"video generation\" OR all:\"image generation\" OR all:\"world model\" OR all:\"diffusion model\" OR all:\"3D generation\") AND cat:cs.CV",
+        "max_results": 14
+      },
+      {
+        "name": "arXiv · 全双工语音Omni",
+        "query": "(all:\"full-duplex\" OR all:\"speech language model\" OR all:\"audio LLM\" OR all:\"omni-modal\" OR all:\"voice agent\") AND (cat:cs.SD OR cat:eess.AS OR cat:cs.CL)",
+        "max_results": 12
+      },
+      {
+        "name": "arXiv · 具身智能与VLA",
+        "query": "(all:\"vision-language-action\" OR all:\"embodied\" OR all:\"robot manipulation\" OR all:\"humanoid\" OR all:\"sim-to-real\") AND (cat:cs.RO OR cat:cs.CV OR cat:cs.AI)",
+        "max_results": 14
+      },
+      {
+        "name": "arXiv · AI for Science",
+        "query": "(all:\"scientific discovery\" OR all:\"theorem proving\" OR all:\"protein\" OR all:\"molecular\" OR all:\"AI for science\") AND (cat:cs.AI OR cat:cs.LG OR cat:q-bio.BM)",
+        "max_results": 12
+      }
+    ],
+    "custom_rss": [
+      {
+        "id": "rss-openai",
+        "title": "OpenAI News",
+        "url": "https://openai.com/news/rss.xml",
+        "tier": "official"
+      },
+      {
+        "id": "rss-deepmind",
+        "title": "Google DeepMind Blog",
+        "url": "https://deepmind.google/blog/rss.xml",
+        "tier": "official"
+      },
+      {
+        "id": "rss-google-research",
+        "title": "Google Research Blog",
+        "url": "https://research.google/blog/rss/",
+        "tier": "official"
+      },
+      {
+        "id": "rss-ms-research",
+        "title": "Microsoft Research Blog",
+        "url": "https://www.microsoft.com/en-us/research/feed/",
+        "tier": "official"
+      },
+      {
+        "id": "rss-bair",
+        "title": "BAIR Blog (UC Berkeley)",
+        "url": "https://bair.berkeley.edu/blog/feed.xml",
+        "tier": "official"
+      },
+      {
+        "id": "rss-pytorch",
+        "title": "PyTorch Blog",
+        "url": "https://pytorch.org/blog/feed.xml",
+        "tier": "official"
+      },
+      {
+        "id": "rss-nvidia",
+        "title": "NVIDIA Tech Blog",
+        "url": "https://developer.nvidia.com/blog/feed/",
+        "tier": "official"
+      },
+      {
+        "id": "rss-github-blog",
+        "title": "GitHub Blog",
+        "url": "https://github.blog/feed/",
+        "tier": "official"
+      },
+      {
+        "id": "rss-simonw",
+        "title": "Simon Willison's Weblog",
+        "url": "https://simonwillison.net/atom/everything/",
+        "tier": "builders"
+      },
+      {
+        "id": "rss-raschka",
+        "title": "Ahead of AI (Raschka)",
+        "url": "https://magazine.sebastianraschka.com/feed",
+        "tier": "builders"
+      },
+      {
+        "id": "rss-interconnects",
+        "title": "Interconnects (Nathan Lambert)",
+        "url": "https://www.interconnects.ai/feed",
+        "tier": "builders"
+      },
+      {
+        "id": "rss-lilianweng",
+        "title": "Lil'Log (Lilian Weng)",
+        "url": "https://lilianweng.github.io/index.xml",
+        "tier": "builders"
+      },
+      {
+        "id": "rss-lobsters-ai",
+        "title": "Lobste.rs AI",
+        "url": "https://lobste.rs/t/ai.rss",
+        "tier": "opensource"
+      },
+      {
+        "id": "sec-trailofbits",
+        "title": "Trail of Bits Blog",
+        "url": "https://blog.trailofbits.com/index.xml",
+        "tier": "security"
+      },
+      {
+        "id": "news-techcrunch-ai",
+        "title": "TechCrunch AI",
+        "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "tier": "media"
+      },
+      {
+        "id": "news-decoder",
+        "title": "THE DECODER",
+        "url": "https://the-decoder.com/feed/",
+        "tier": "media"
+      },
+      {
+        "id": "rss-qbitai",
+        "title": "量子位 RSS",
+        "url": "https://www.qbitai.com/feed",
+        "tier": "media"
+      },
+      {
+        "id": "rss-geekpark",
+        "title": "极客公园 RSS",
+        "url": "https://www.geekpark.net/rss",
+        "tier": "media"
+      },
+      {
+        "id": "rss-infoq-cn",
+        "title": "InfoQ 中文",
+        "url": "https://www.infoq.cn/feed",
+        "tier": "media"
+      },
+      {
+        "id": "rss-sspai",
+        "title": "少数派",
+        "url": "https://sspai.com/feed",
+        "tier": "media"
+      }
+    ],
+    "http_timeout_sec": 10,
+    "max_workers": 12,
+    "cache_ttl_sec": 7200
+  },
+  "focus": {
+    "paper_topics": [
+      {
+        "label": "GUI与多智能体",
+        "parent": "智能体与评测",
+        "keywords": ["gui agent", "computer use", "browser agent", "multi-agent", "tool use", "harness", "mcp", "orchestration", "agentic workflow", "autonomous agent"]
+      },
+      {
+        "label": "智能体评测与基准",
+        "parent": "智能体与评测",
+        "keywords": ["benchmark", "evaluation", "swe-bench", "osworld", "gaia", "llm-as-a-judge", "reliability", "silent failure", "leaderboard", "trajectory eval", "评测"]
+      },
+      {
+        "label": "Agent记忆与RAG",
+        "parent": "智能体与评测",
+        "keywords": ["memory", "episodic memory", "long-term memory", "rag", "retrieval-augmented", "agentic rag", "knowledge graph", "context engineering", "rerank"]
+      },
+      {
+        "label": "AI编程与软件工程",
+        "parent": "智能体与评测",
+        "keywords": ["code generation", "coding agent", "software engineering", "repository", "debugging", "program synthesis", "compiler", "formal verification", "code repair"]
+      },
+      {
+        "label": "自进化与自我改进",
+        "parent": "自进化与后训练",
+        "keywords": ["self-evolving", "self-improvement", "self-play", "recursive", "self-refinement", "self-training", "evolutionary", "open-ended", "curriculum", "自进化"]
+      },
+      {
+        "label": "RL后训练与测试时扩展",
+        "parent": "自进化与后训练",
+        "keywords": ["post-training", "rlhf", "grpo", "dpo", "ppo", "rlvr", "reward model", "test-time scaling", "test-time compute", "synthetic data", "reinforcement learning", "process reward"]
+      },
+      {
+        "label": "视觉生成与世界模型",
+        "parent": "多模态与具身",
+        "keywords": ["multimodal", "vlm", "video generation", "image generation", "diffusion", "flow matching", "world model", "3d generation", "4d", "surfel", "vision"]
+      },
+      {
+        "label": "全双工语音与Omni",
+        "parent": "多模态与具身",
+        "keywords": ["full-duplex", "speech", "audio llm", "omni", "voice agent", "tts", "asr", "spoken dialogue", "streaming audio", "speech synthesis"]
+      },
+      {
+        "label": "具身智能与VLA",
+        "parent": "多模态与具身",
+        "keywords": ["embodied", "vla", "vision-language-action", "robot", "manipulation", "humanoid", "sim-to-real", "dexterous", "navigation", "locomotion"]
+      },
+      {
+        "label": "伪造检测与水印溯源",
+        "parent": "伪造检测与安全",
+        "keywords": ["deepfake", "forgery", "ai-generated", "fake detection", "manipulation detection", "watermark", "forensics", "spoofing", "authenticity"]
+      },
+      {
+        "label": "大模型安全与攻防",
+        "parent": "伪造检测与安全",
+        "keywords": ["jailbreak", "prompt injection", "red team", "safety", "alignment", "adversarial", "defense", "backdoor", "unlearning"]
+      },
+      {
+        "label": "推理加速与系统优化",
+        "parent": "系统推理与科学",
+        "keywords": ["kv cache", "speculative decoding", "quantization", "moe", "mixture of experts", "long context", "attention kernel", "flashattention", "inference", "edge deployment", "fp4", "fp8"]
+      },
+      {
+        "label": "AI for Science",
+        "parent": "系统推理与科学",
+        "keywords": ["scientific discovery", "theorem proving", "lean", "protein", "molecular", "drug discovery", "materials", "physics", "biology", "mathematics", "ai4s"]
+      }
+    ],
+    "industry_topics": [
+      "Agent",
+      "GUI Agent",
+      "Computer Use",
+      "智能体评测",
+      "RAG",
+      "记忆",
+      "多模态",
+      "视觉生成",
+      "视频生成",
+      "全双工语音",
+      "Omni",
+      "AI编程",
+      "Vibe Coding",
+      "伪造检测",
+      "Deepfake",
+      "水印",
+      "安全攻防",
+      "自进化",
+      "强化学习",
+      "后训练",
+      "Post-training",
+      "GRPO",
+      "RLVR",
+      "Test-time",
+      "推理加速",
+      "量化",
+      "MoE",
+      "vLLM",
+      "SGLang",
+      "算力芯片",
+      "国产芯片",
+      "GPU",
+      "具身智能",
+      "VLA",
+      "机器人",
+      "AI for Science",
+      "开源",
+      "融资",
+      "商业化",
+      "大模型",
+      "World Model",
+      "MCP"
+    ],
+    "blocked_words": [
+      "抽奖",
+      "优惠券",
+      "限时特惠",
+      "广告",
+      "推广",
+      "带货"
+    ]
+  },
+  "limits": {
+    "paper_candidate_max": 90,
+    "paper_selected_target": 24,
+    "industry_candidate_max": 110,
+    "industry_selected_target": 40
+  },
+  "llm": {
+    "enabled": true,
+    "base_url": "https://api.openai.com/v1",
+    "api_key": "",
+    "model": "gpt-4o-mini",
+    "temperature": 0.3,
+    "timeout_sec": 150
+  },
+  "notify": {
+    "email": {
+      "enabled": false,
+      "smtp_host": "smtp.qq.com",
+      "smtp_port": 465,
+      "use_ssl": true,
+      "username": "",
+      "password": "",
+      "from": "",
+      "to": []
+    },
+    "feishu": {
+      "enabled": false,
+      "webhook_url": "",
+      "secret": ""
+    },
+    "dingtalk": {
+      "enabled": false,
+      "webhook_url": "",
+      "secret": ""
+    },
+    "wecom": {
+      "enabled": false,
+      "webhook_url": ""
+    }
+  }
+}

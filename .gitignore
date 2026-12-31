@@ -1,0 +1,19 @@
+# 编译产物与运行时数据
+/bin/
+/daily-digest
+/daily-digest.exe
+/cache/
+/out/
+/site/
+.env
+config.json
+
+# 保留示例文件
+!config.example.json
+!.env.example
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

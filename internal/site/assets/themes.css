@@ -1,0 +1,520 @@
+/* ==========================================================================
+   themes.css · 独立视觉主题令牌库（新增主题只需追加一个 [data-theme="..."] 块）
+
+   【简洁风格（推荐）】
+   - minimal   ☁️ 极简纯白：无阴影、发丝边框、高可读性文档风
+   - mist      🌫️ 雾灰极简：北欧冷灰底 + 纯白扁平卡片
+   - ink       📜 墨水屏极简：低彩度黑白纸墨，沉浸专注阅读
+   - graphite  🌙 静谧暗灰：低对比护眼纯简暗色，无霓虹光晕
+
+   【特色风格】
+   - sage      🌿 抹茶青瓷
+   - editorial 📰 学术报刊
+   - swiss     🎨 瑞士极简
+   - slate     🌅 莫兰迪暮蓝
+   - linear    ⚡ Linear 深空
+   - vermilion 🏮 朱砂宣纸
+   - sakura    🌸 樱花日和
+   - terminal  💻 琥珀终端
+   ========================================================================== */
+
+/* ---------- 1. ☁️ 极简纯白（简洁默认） ---------- */
+:root,
+[data-theme="minimal"] {
+  --font-display: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --bg: #ffffff;
+  --bg-grad: none;
+  --surface: #ffffff;
+  --surface-alt: #f7f7f8;
+  --surface-glass: rgba(255, 255, 255, 0.94);
+  --border: #e6e7ea;
+  --border-strong: #b8bcc4;
+  --text: #171717;
+  --muted: #525252;
+  --subtle: #7a7f87;
+
+  --paper-accent: #1d4ed8;
+  --paper-soft: #eff4ff;
+  --ind-accent: #c2410c;
+  --ind-soft: #fff4ed;
+  --sub-bg: #f1f3f5;
+  --sub-text: #40454f;
+  --hot-bg: #fef7e0;
+  --hot-text: #925600;
+  --code-bg: #eaf8f0;
+  --code-text: #15623d;
+  --highlight: rgba(29, 78, 216, 0.16);
+
+  --radius-lg: 10px;
+  --radius-md: 8px;
+  --radius-sm: 6px;
+  --radius-pill: 999px;
+  --border-w: 1px;
+  --shadow-card: none;
+  --shadow-hover: 0 2px 10px rgba(0, 0, 0, 0.04);
+  --masthead-rule: 1px solid var(--border);
+  --card-backdrop: none;
+}
+
+/* ---------- 2. 🌫️ 雾灰极简 ---------- */
+[data-theme="mist"] {
+  --font-display: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --bg: #f4f5f7;
+  --bg-grad: none;
+  --surface: #ffffff;
+  --surface-alt: #f0f2f5;
+  --surface-glass: rgba(244, 245, 247, 0.92);
+  --border: #e2e5ea;
+  --border-strong: #9ca3af;
+  --text: #1f2937;
+  --muted: #4b5563;
+  --subtle: #6b7280;
+
+  --paper-accent: #0369a1;
+  --paper-soft: #e8f4fc;
+  --ind-accent: #b45309;
+  --ind-soft: #fef4e6;
+  --sub-bg: #eef0f3;
+  --sub-text: #374151;
+  --hot-bg: #fef3c7;
+  --hot-text: #92400e;
+  --code-bg: #e6f6ee;
+  --code-text: #115e3d;
+  --highlight: rgba(3, 105, 161, 0.18);
+
+  --radius-lg: 12px;
+  --radius-md: 9px;
+  --radius-sm: 6px;
+  --radius-pill: 999px;
+  --border-w: 1px;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.06);
+  --masthead-rule: 1px solid var(--border);
+  --card-backdrop: none;
+}
+
+/* ---------- 3. 📜 墨水屏极简（纯黑白纸墨） ---------- */
+[data-theme="ink"] {
+  --font-display: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --bg: #f6f6f4;
+  --bg-grad: none;
+  --surface: #fcfcfb;
+  --surface-alt: #efefec;
+  --surface-glass: rgba(246, 246, 244, 0.96);
+  --border: #d5d5d0;
+  --border-strong: #222220;
+  --text: #1a1a18;
+  --muted: #454541;
+  --subtle: #71716b;
+
+  --paper-accent: #1a1a18;
+  --paper-soft: #eaeae6;
+  --ind-accent: #44403c;
+  --ind-soft: #ededeb;
+  --sub-bg: #f2f2ef;
+  --sub-text: #3a3a37;
+  --hot-bg: #e7e7e2;
+  --hot-text: #1a1a18;
+  --code-bg: #e7e7e2;
+  --code-text: #1a1a18;
+  --highlight: rgba(26, 26, 24, 0.14);
+
+  --radius-lg: 4px;
+  --radius-md: 4px;
+  --radius-sm: 3px;
+  --radius-pill: 3px;
+  --border-w: 1px;
+  --shadow-card: none;
+  --shadow-hover: none;
+  --masthead-rule: 1.5px solid #1a1a18;
+  --card-backdrop: none;
+}
+
+/* ---------- 4. 🌙 静谧暗灰（低对比护眼暗色） ---------- */
+[data-theme="graphite"] {
+  --font-display: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --bg: #141517;
+  --bg-grad: none;
+  --surface: #1b1d20;
+  --surface-alt: #22252a;
+  --surface-glass: rgba(20, 21, 23, 0.94);
+  --border: #2c3037;
+  --border-strong: #565d6a;
+  --text: #e5e7eb;
+  --muted: #a6adb9;
+  --subtle: #78808f;
+
+  --paper-accent: #7aa2f7;
+  --paper-soft: rgba(122, 162, 247, 0.14);
+  --ind-accent: #e0af68;
+  --ind-soft: rgba(224, 175, 104, 0.14);
+  --sub-bg: #262a30;
+  --sub-text: #c2c8d3;
+  --hot-bg: rgba(224, 175, 104, 0.16);
+  --hot-text: #e0af68;
+  --code-bg: rgba(158, 206, 106, 0.14);
+  --code-text: #9ece6a;
+  --highlight: rgba(122, 162, 247, 0.24);
+
+  --radius-lg: 10px;
+  --radius-md: 8px;
+  --radius-sm: 6px;
+  --radius-pill: 999px;
+  --border-w: 1px;
+  --shadow-card: none;
+  --shadow-hover: 0 2px 12px rgba(0, 0, 0, 0.25);
+  --masthead-rule: 1px solid var(--border);
+  --card-backdrop: none;
+}
+
+/* ---------- 5. 🌿 抹茶青瓷 ---------- */
+[data-theme="sage"] {
+  --font-display: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --bg: #eef3ef;
+  --bg-grad: radial-gradient(circle at 12% 0%, rgba(167, 208, 179, 0.34), transparent 46%),
+             radial-gradient(circle at 88% 12%, rgba(212, 229, 210, 0.45), transparent 42%);
+  --surface: #fcfefd;
+  --surface-alt: #f0f5f1;
+  --surface-glass: rgba(252, 254, 253, 0.92);
+  --border: #d6e2d8;
+  --border-strong: #92b39a;
+  --text: #16261d;
+  --muted: #3e5548;
+  --subtle: #667e70;
+
+  --paper-accent: #1b5e46;
+  --paper-soft: #e3f2eb;
+  --ind-accent: #a6521b;
+  --ind-soft: #faefe6;
+  --sub-bg: #e7efe9;
+  --sub-text: #2a4c3b;
+  --hot-bg: #fef3d6;
+  --hot-text: #9a5204;
+  --code-bg: #dcfce7;
+  --code-text: #14532d;
+  --highlight: rgba(52, 168, 118, 0.28);
+
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 7px;
+  --radius-pill: 999px;
+  --border-w: 1px;
+  --shadow-card: 0 2px 10px rgba(22, 54, 38, 0.045);
+  --shadow-hover: 0 8px 22px rgba(22, 54, 38, 0.085);
+  --masthead-rule: 1px solid var(--border);
+  --card-backdrop: none;
+}
+
+/* ---------- 6. 📰 学术报刊 ---------- */
+[data-theme="editorial"] {
+  --font-display: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --bg: #f9f6ef;
+  --bg-grad: linear-gradient(180deg, #faf7f0 0%, #f3ede0 100%);
+  --surface: #fffdf9;
+  --surface-alt: #f3ede0;
+  --surface-glass: rgba(255, 253, 249, 0.96);
+  --border: #ddd4c3;
+  --border-strong: #1c1917;
+  --text: #1c1917;
+  --muted: #44403c;
+  --subtle: #78716c;
+
+  --paper-accent: #1d3b66;
+  --paper-soft: #eaeff7;
+  --ind-accent: #9b1c1c;
+  --ind-soft: #f9ebeb;
+  --sub-bg: #f0ebe0;
+  --sub-text: #44403c;
+  --hot-bg: #f7ecd6;
+  --hot-text: #854d0e;
+  --code-bg: #e7f3ec;
+  --code-text: #14532d;
+  --highlight: rgba(155, 28, 28, 0.18);
+
+  --radius-lg: 3px;
+  --radius-md: 2px;
+  --radius-sm: 2px;
+  --radius-pill: 2px;
+  --border-w: 1px;
+  --shadow-card: none;
+  --shadow-hover: 0 2px 0 rgba(28, 25, 23, 0.15);
+  --masthead-rule: 3px double #1c1917;
+  --card-backdrop: none;
+}
+
+/* ---------- 7. 🎨 瑞士极简 ---------- */
+[data-theme="swiss"] {
+  --font-display: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-body: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --bg: #ffffff;
+  --bg-grad: none;
+  --surface: #ffffff;
+  --surface-alt: #f4f4f2;
+  --surface-glass: rgba(255, 255, 255, 0.98);
+  --border: #141414;
+  --border-strong: #000000;
+  --text: #0a0a0a;
+  --muted: #333333;
+  --subtle: #5c5c5c;
+
+  --paper-accent: #0038ff;
+  --paper-soft: #e8eeff;
+  --ind-accent: #ff4500;
+  --ind-soft: #fff0ea;
+  --sub-bg: #f0f0ee;
+  --sub-text: #111111;
+  --hot-bg: #fff3b0;
+  --hot-text: #111111;
+  --code-bg: #111111;
+  --code-text: #ffffff;
+  --highlight: rgba(0, 56, 255, 0.25);
+
+  --radius-lg: 0px;
+  --radius-md: 0px;
+  --radius-sm: 0px;
+  --radius-pill: 0px;
+  --border-w: 1.5px;
+  --shadow-card: 4px 4px 0 #141414;
+  --shadow-hover: 6px 6px 0 #0038ff;
+  --masthead-rule: 2.5px solid #0a0a0a;
+  --card-backdrop: none;
+}
+
+/* ---------- 8. 🌅 莫兰迪暮蓝 ---------- */
+[data-theme="slate"] {
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --bg: #e7edf6;
+  --bg-grad: radial-gradient(circle at 10% 8%, rgba(165, 180, 252, 0.36), transparent 45%),
+             radial-gradient(circle at 90% 10%, rgba(251, 207, 232, 0.3), transparent 42%);
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-alt: rgba(235, 241, 250, 0.86);
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --border: rgba(148, 163, 184, 0.32);
+  --border-strong: rgba(99, 102, 241, 0.5);
+  --text: #1e293b;
+  --muted: #475569;
+  --subtle: #64748b;
+
+  --paper-accent: #4338ca;
+  --paper-soft: rgba(224, 231, 255, 0.85);
+  --ind-accent: #be123c;
+  --ind-soft: rgba(255, 228, 230, 0.85);
+  --sub-bg: rgba(226, 232, 240, 0.85);
+  --sub-text: #334155;
+  --hot-bg: rgba(254, 243, 199, 0.9);
+  --hot-text: #b45309;
+  --code-bg: rgba(209, 250, 229, 0.9);
+  --code-text: #065f46;
+  --highlight: rgba(99, 102, 241, 0.28);
+
+  --radius-lg: 18px;
+  --radius-md: 14px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+  --border-w: 1px;
+  --shadow-card: 0 6px 22px rgba(30, 41, 59, 0.06);
+  --shadow-hover: 0 12px 28px rgba(67, 56, 202, 0.12);
+  --masthead-rule: 1px solid rgba(148, 163, 184, 0.35);
+  --card-backdrop: blur(14px);
+}
+
+/* ---------- 9. ⚡ Linear 深空 ---------- */
+[data-theme="linear"] {
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --bg: #080a10;
+  --bg-grad: radial-gradient(circle at 20% -5%, rgba(56, 189, 248, 0.16), transparent 42%),
+             radial-gradient(circle at 85% 5%, rgba(168, 85, 247, 0.15), transparent 42%);
+  --surface: rgba(17, 21, 31, 0.88);
+  --surface-alt: #161b28;
+  --surface-glass: rgba(12, 15, 23, 0.86);
+  --border: rgba(148, 163, 184, 0.18);
+  --border-strong: rgba(56, 189, 248, 0.55);
+  --text: #f1f5f9;
+  --muted: #b0bccf;
+  --subtle: #7c8aa3;
+
+  --paper-accent: #38bdf8;
+  --paper-soft: rgba(56, 189, 248, 0.14);
+  --ind-accent: #c084fc;
+  --ind-soft: rgba(192, 132, 252, 0.15);
+  --sub-bg: rgba(148, 163, 184, 0.14);
+  --sub-text: #cbd5e1;
+  --hot-bg: rgba(251, 191, 36, 0.15);
+  --hot-text: #fbbf24;
+  --code-bg: rgba(52, 211, 153, 0.16);
+  --code-text: #34d399;
+  --highlight: rgba(56, 189, 248, 0.35);
+
+  --radius-lg: 14px;
+  --radius-md: 11px;
+  --radius-sm: 6px;
+  --radius-pill: 999px;
+  --border-w: 1px;
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.45);
+  --shadow-hover: 0 10px 28px rgba(56, 189, 248, 0.14);
+  --masthead-rule: 1px solid rgba(148, 163, 184, 0.18);
+  --card-backdrop: blur(12px);
+}
+
+/* ---------- 10. 🏮 朱砂宣纸 ---------- */
+[data-theme="vermilion"] {
+  --font-display: "Kaiti SC", "STKaiti", "Songti SC", "STSong", Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "PingFang SC", "Songti SC", "Microsoft YaHei", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --bg: #f5efe2;
+  --bg-grad: radial-gradient(circle at 80% 0%, rgba(185, 56, 44, 0.07), transparent 45%);
+  --surface: #fcf9f2;
+  --surface-alt: #efe6d5;
+  --surface-glass: rgba(252, 249, 242, 0.94);
+  --border: #d8ccb5;
+  --border-strong: #b23227;
+  --text: #221d17;
+  --muted: #53493d;
+  --subtle: #7f7261;
+
+  --paper-accent: #2c4f54;
+  --paper-soft: #e3eceb;
+  --ind-accent: #b23227;
+  --ind-soft: #f9e6e3;
+  --sub-bg: #ebe1ce;
+  --sub-text: #4a3f32;
+  --hot-bg: #f7e6c4;
+  --hot-text: #8c4a08;
+  --code-bg: #e5eee5;
+  --code-text: #244a2c;
+  --highlight: rgba(178, 50, 39, 0.22);
+
+  --radius-lg: 6px;
+  --radius-md: 4px;
+  --radius-sm: 3px;
+  --radius-pill: 3px;
+  --border-w: 1px;
+  --shadow-card: 0 2px 8px rgba(59, 44, 24, 0.05);
+  --shadow-hover: 0 6px 16px rgba(178, 50, 39, 0.09);
+  --masthead-rule: 2px solid #b23227;
+  --card-backdrop: none;
+}
+
+/* ---------- 11. 🌸 樱花日和 ---------- */
+[data-theme="sakura"] {
+  --font-display: "Hiragino Mincho ProN", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --bg: #fdf6f7;
+  --bg-grad: radial-gradient(circle at 15% 5%, rgba(251, 207, 232, 0.4), transparent 45%);
+  --surface: #ffffff;
+  --surface-alt: #fdf0f3;
+  --surface-glass: rgba(255, 255, 255, 0.9);
+  --border: #f1d8df;
+  --border-strong: #db6b8a;
+  --text: #2e1f27;
+  --muted: #5f4954;
+  --subtle: #8b7280;
+
+  --paper-accent: #4c51bf;
+  --paper-soft: #eef0ff;
+  --ind-accent: #c53064;
+  --ind-soft: #fde8ef;
+  --sub-bg: #f8e7ec;
+  --sub-text: #6e3d52;
+  --hot-bg: #fef3c7;
+  --hot-text: #b45309;
+  --code-bg: #e6f7ef;
+  --code-text: #0f6b4b;
+  --highlight: rgba(219, 107, 138, 0.25);
+
+  --radius-lg: 18px;
+  --radius-md: 14px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+  --border-w: 1px;
+  --shadow-card: 0 4px 16px rgba(197, 48, 100, 0.05);
+  --shadow-hover: 0 10px 24px rgba(197, 48, 100, 0.1);
+  --masthead-rule: 1px solid #f1d8df;
+  --card-backdrop: none;
+}
+
+/* ---------- 12. 💻 琥珀终端 ---------- */
+[data-theme="terminal"] {
+  --font-display: ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", monospace;
+  --font-body: ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", monospace;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --bg: #0c0d0b;
+  --bg-grad: repeating-linear-gradient(0deg, rgba(255, 191, 71, 0.025) 0px, rgba(255, 191, 71, 0.025) 1px, transparent 1px, transparent 3px);
+  --surface: #131512;
+  --surface-alt: #1b1f1a;
+  --surface-glass: rgba(16, 18, 15, 0.94);
+  --border: #2c3329;
+  --border-strong: #ffb000;
+  --text: #ece7d5;
+  --muted: #b5b09c;
+  --subtle: #7f8472;
+
+  --paper-accent: #4ade80;
+  --paper-soft: rgba(74, 222, 128, 0.14);
+  --ind-accent: #ffb000;
+  --ind-soft: rgba(255, 176, 0, 0.15);
+  --sub-bg: #222820;
+  --sub-text: #c6c9b8;
+  --hot-bg: rgba(255, 176, 0, 0.2);
+  --hot-text: #ffcb57;
+  --code-bg: rgba(74, 222, 128, 0.2);
+  --code-text: #86efac;
+  --highlight: rgba(255, 176, 0, 0.35);
+
+  --radius-lg: 4px;
+  --radius-md: 3px;
+  --radius-sm: 2px;
+  --radius-pill: 2px;
+  --border-w: 1px;
+  --shadow-card: none;
+  --shadow-hover: 0 0 16px rgba(255, 176, 0, 0.14);
+  --masthead-rule: 1px dashed #ffb000;
+  --card-backdrop: none;
+}
+
+/* 主题专属微调（暗色按钮反色 & 报刊报头） */
+[data-theme="editorial"] .masthead-top { border-top: 3px solid #1c1917; padding-top: 10px; }
+[data-theme="editorial"] .masthead-hero,
+[data-theme="vermilion"] .masthead-hero { text-align: center; padding: 22px 0 18px; }
+[data-theme="swiss"] .tab-btn.active { background: #0038ff; color: #fff; box-shadow: none; }
+[data-theme="linear"] .tab-btn.active { background: #38bdf8; color: #080a10; }
+[data-theme="terminal"] .tab-btn.active { background: #ffb000; color: #0c0d0b; }
+[data-theme="graphite"] .tab-btn.active { background: #7aa2f7; color: #141517; }
+[data-theme="graphite"] .ctrl-btn.active,
+[data-theme="linear"] .ctrl-btn.active,
+[data-theme="terminal"] .ctrl-btn.active,
+[data-theme="graphite"] .pill.active,
+[data-theme="linear"] .pill.active,
+[data-theme="terminal"] .pill.active,
+[data-theme="graphite"] .pill.industry.active,
+[data-theme="terminal"] .pill.industry.active { color: #0b0d0c; }

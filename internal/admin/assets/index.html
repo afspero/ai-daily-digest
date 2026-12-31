@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Digest · 私有控制端</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e5ea;
+      --text: #111827;
+      --muted: #4b5563;
+      --subtle: #6b7280;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --ok: #059669;
+      --warn: #d97706;
+      --err: #dc2626;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; }
+    .pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .pill.running { background: #fef3c7; color: #b45309; }
+    .pill.ok { background: #dcfce7; color: #166534; }
+    .pill.err { background: #fee2e2; color: #991b1b; }
+
+    .wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 22px 20px 60px;
+    }
+    .login-card {
+      max-width: 420px;
+      margin: 80px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+    .login-card h2 { margin: 0 0 8px; font-size: 20px; }
+    .login-card p { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
+
+    .grid-top {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .stat-label { font-size: 12px; color: var(--subtle); }
+    .stat-val { font-size: 22px; font-weight: 800; margin-top: 2px; }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .panel h3 { margin: 0 0 12px; font-size: 15.5px; display: flex; justify-content: space-between; align-items: center; }
+
+    .action-group {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .action-title { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+    .action-desc { font-size: 12.2px; color: var(--muted); margin-bottom: 10px; }
+    .opt-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; font-size: 12.5px; color: var(--muted); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.8px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .btn:hover:not(:disabled) { border-color: #9ca3af; background: #f9fafb; }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.primary:hover:not(:disabled) { background: #1e40af; }
+    .btn.danger { color: var(--err); border-color: #fecaca; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    input[type="password"], input[type="text"], input[type="date"], select {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 13px;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+    }
+    input[type="password"]:focus, textarea:focus { border-color: var(--accent); }
+
+    .log-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.55;
+      padding: 14px;
+      border-radius: 8px;
+      height: 360px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .cfg-editor {
+      width: 100%;
+      min-height: 320px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: var(--surface-alt);
+      color: var(--text);
+      resize: vertical;
+    }
+    .msg { font-size: 12.5px; margin-top: 8px; }
+    .msg.ok { color: var(--ok); }
+    .msg.err { color: var(--err); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>🎛️ Daily Digest 私有控制端</span>
+      <span class="pill" id="run-badge">待命</span>
+    </div>
+    <div class="btn-row">
+      <a class="btn" id="open-public-link" href="http://127.0.0.1:8080" target="_blank" rel="noopener">🌐 打开展示端 ↗</a>
+      <button class="btn hidden" id="logout-btn">退出登录</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 登录面板 -->
+    <section id="login-view" class="login-card">
+      <h2>🔐 控制端身份验证</h2>
+      <p>展示端与控制端完全隔离。请输入服务器 <code>.env</code> 中配置的 <code>ADMIN_TOKEN</code> 解锁操作台。</p>
+      <div style="display:grid;gap:10px;">
+        <input id="token-input" type="password" placeholder="输入 ADMIN_TOKEN…" autocomplete="current-password" />
+        <button class="btn primary" id="login-btn">登录控制端</button>
+        <div id="login-msg" class="msg err"></div>
+      </div>
+    </section>
+
+    <!-- 控制面板 -->
+    <section id="console-view" class="hidden">
+      <div class="grid-top">
+        <div class="stat-card"><div class="stat-label">📚 已存档日报</div><div class="stat-val" id="st-days">-</div></div>
+        <div class="stat-card"><div class="stat-label">📅 已存档周报 / 月报</div><div class="stat-val" id="st-period">-</div></div>
+        <div class="stat-card"><div class="stat-label">🤖 上次任务</div><div class="stat-val" style="font-size:16px;" id="st-last-job">-</div></div>
+        <div class="stat-card"><div class="stat-label">⏱️ 上次完成时间</div><div class="stat-val" style="font-size:15px;" id="st-last-time">-</div></div>
+      </div>
+
+      <div class="main-grid">
+        <!-- 左侧操作区 -->
+        <div>
+          <div class="panel">
+            <h3>⚡ 任务控制台</h3>
+
+            <div class="action-group">
+              <div class="action-title">1. 生成并发送每日双轨日报</div>
+              <div class="action-desc">并发采集全部信源 → 并查集去重 → AI 策展 → 更新静态站/RSS（周日自动出周报、月末自动出月报）。</div>
+              <div class="opt-row">
+                <label><input type="checkbox" id="opt-dry-run" /> 仅更新网页（不发邮件/IM）</label>
+                <label><input type="checkbox" id="opt-force" checked /> 强制刷新缓存</label>
+                <label><input type="checkbox" id="opt-skip-llm" /> 跳过大模型</label>
+              </div>
+              <div class="opt-row">
+                <span>指定日期（留空默认今日）：</span>
+                <input type="date" id="opt-date" />
+              </div>
+              <div class="btn-row">
+                <button class="btn primary job-trigger" id="btn-run-daily">▶ 立即更新日报</button>
+              </div>
+            </div>
+
+            <div class="action-group">
+              <div class="action-title">2. 手动生成周报 / 月报复盘</div>
+              <div class="action-desc">从已归档的每日精选池二次提炼，不重新爬外网。</div>
+              <div class="btn-row">
+                <button class="btn job-trigger" data-periodic="weekly">📅 生成本周周报</button>
+                <button class="btn job-trigger" data-periodic="monthly">📆 生成本月月报</button>
+                <button class="btn job-trigger" data-periodic="both">🗓️ 周报 + 月报</button>
+              </div>
+            </div>
+
+            <div class="action-group">
+              <div class="action-title">3. 信源健康巡检 & 静态站重建</div>
+              <div class="action-desc">探测服务器直连各信源状态，或仅根据本地 JSON 重建静态网页与 RSS。</div>
+              <div class="btn-row">
+                <button class="btn job-trigger" id="btn-probe">📡 仅探测信源</button>
+                <button class="btn danger job-trigger" id="btn-probe-prune">🧹 探测并剔除超时源</button>
+                <button class="btn job-trigger" id="btn-build">🌐 仅重建静态站</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧实时日志 + 配置编辑 -->
+        <div>
+          <div class="panel">
+            <h3>
+              <span>📟 实时运行日志</span>
+              <span class="pill" id="job-current-name">IDLE</span>
+            </h3>
+            <div class="log-box" id="log-box">等待执行任务…</div>
+          </div>
+
+          <div class="panel">
+            <h3>
+              <span>⚙️ 在线编辑配置（config.json）</span>
+              <div class="btn-row">
+                <button class="btn" id="btn-reload-cfg">重新加载</button>
+                <button class="btn primary" id="btn-save-cfg">保存配置</button>
+              </div>
+            </h3>
+            <div class="action-desc" style="margin-bottom:8px;">可随时增删论文方向关键词、arXiv 查询、自定义 RSS 源或调整精选条数（密钥仍在服务器 <code>.env</code> 中隔离保护，不在此暴露）。</div>
+            <textarea id="cfg-editor" class="cfg-editor" spellcheck="false"></textarea>
+            <div id="cfg-msg" class="msg"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const $ = (s) => document.querySelector(s);
+      let token = sessionStorage.getItem("dd_admin_token") || "";
+      let pollTimer = null;
+
+      async function api(path, options = {}) {
+        const headers = Object.assign({ "Content-Type": "application/json" }, options.headers || {});
+        if (token) headers["Authorization"] = "Bearer " + token;
+        const resp = await fetch(path, Object.assign({}, options, { headers }));
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
+        return data;
+      }
+
+      async function tryLogin(t) {
+        token = t.trim();
+        if (!token) return;
+        try {
+          await api("/api/login", { method: "POST", body: JSON.stringify({ token }) });
+          sessionStorage.setItem("dd_admin_token", token);
+          $("#login-view").classList.add("hidden");
+          $("#console-view").classList.remove("hidden");
+          $("#logout-btn").classList.remove("hidden");
+          $("#login-msg").textContent = "";
+          await Promise.all([refreshStatus(), loadConfig()]);
+          startPolling();
+        } catch (err) {
+          sessionStorage.removeItem("dd_admin_token");
+          token = "";
+          $("#login-msg").textContent = "验证失败：" + err.message;
+        }
+      }
+
+      function startPolling() {
+        if (pollTimer) clearInterval(pollTimer);
+        pollTimer = setInterval(refreshStatus, 1500);
+      }
+
+      async function refreshStatus() {
+        if (!token) return;
+        try {
+          const st = await api("/api/status");
+          $("#st-days").textContent = `${st.daily_count} 期`;
+          $("#st-period").textContent = `${st.weekly_count} 周 / ${st.monthly_count} 月`;
+          $("#st-last-job").textContent = st.last_job || "无";
+          $("#st-last-time").textContent = st.last_finished_at || "-";
+          if (st.public_url) $("#open-public-link").href = st.public_url;
+
+          const badge = $("#run-badge");
+          const cur = $("#job-current-name");
+          document.querySelectorAll(".job-trigger").forEach((b) => (b.disabled = !!st.running));
+
+          if (st.running) {
+            badge.textContent = "运行中…";
+            badge.className = "pill running";
+            cur.textContent = st.current_job || "RUNNING";
+          } else if (st.last_error) {
+            badge.textContent = "上次失败";
+            badge.className = "pill err";
+            cur.textContent = "ERROR";
+          } else {
+            badge.textContent = "待命";
+            badge.className = "pill ok";
+            cur.textContent = "IDLE";
+          }
+
+          const box = $("#log-box");
+          const text = (st.logs || []).join("\n") || "暂无运行日志，点击左侧按钮即可立即触发任务。";
+          if (box.textContent !== text) {
+            const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
+            box.textContent = text;
+            if (atBottom) box.scrollTop = box.scrollHeight;
+          }
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      async function loadConfig() {
+        try {
+          const res = await api("/api/config");
+          $("#cfg-editor").value = res.raw || "";
+          $("#cfg-msg").textContent = `已加载配置文件：${res.path}`;
+          $("#cfg-msg").className = "msg ok";
+        } catch (err) {
+          $("#cfg-msg").textContent = "读取配置失败：" + err.message;
+          $("#cfg-msg").className = "msg err";
+        }
+      }
+
+      async function saveConfig() {
+        const raw = $("#cfg-editor").value;
+        try {
+          JSON.parse(raw);
+        } catch (e) {
+          $("#cfg-msg").textContent = "JSON 格式错误，未保存：" + e.message;
+          $("#cfg-msg").className = "msg err";
+          return;
+        }
+        try {
+          const res = await api("/api/config", { method: "PUT", body: JSON.stringify({ raw }) });
+          $("#cfg-msg").textContent = "✅ " + (res.message || "保存成功");
+          $("#cfg-msg").className = "msg ok";
+        } catch (err) {
+          $("#cfg-msg").textContent = "保存失败：" + err.message;
+          $("#cfg-msg").className = "msg err";
+        }
+      }
+
+      async function triggerJob(endpoint, body) {
+        try {
+          await api(endpoint, { method: "POST", body: JSON.stringify(body || {}) });
+          await refreshStatus();
+        } catch (err) {
+          alert("触发任务失败：" + err.message);
+        }
+      }
+
+      $("#login-btn").addEventListener("click", () => tryLogin($("#token-input").value));
+      $("#token-input").addEventListener("keydown", (e) => { if (e.key === "Enter") tryLogin($("#token-input").value); });
+      $("#logout-btn").addEventListener("click", () => {
+        sessionStorage.removeItem("dd_admin_token");
+        token = "";
+        if (pollTimer) clearInterval(pollTimer);
+        location.reload();
+      });
+
+      $("#btn-run-daily").addEventListener("click", () =>
+        triggerJob("/api/jobs/run", {
+          dry_run: $("#opt-dry-run").checked,
+          force: $("#opt-force").checked,
+          skip_llm: $("#opt-skip-llm").checked,
+          date: $("#opt-date").value.trim(),
+        })
+      );
+
+      document.querySelectorAll("[data-periodic]").forEach((btn) => {
+        btn.addEventListener("click", () =>
+          triggerJob("/api/jobs/periodic", {
+            kind: btn.dataset.periodic,
+            dry_run: $("#opt-dry-run").checked,
+            skip_llm: $("#opt-skip-llm").checked,
+            date: $("#opt-date").value.trim(),
+          })
+        );
+      });
+
+      $("#btn-probe").addEventListener("click", () => triggerJob("/api/jobs/probe", { prune: false }));
+      $("#btn-probe-prune").addEventListener("click", () => {
+        if (confirm("确认并发探测全部信源并自动从配置文件中剔除超时/异常源吗？")) {
+          triggerJob("/api/jobs/probe", { prune: true });
+        }
+      });
+      $("#btn-build").addEventListener("click", () => triggerJob("/api/jobs/build", {}));
+      $("#btn-reload-cfg").addEventListener("click", loadConfig);
+      $("#btn-save-cfg").addEventListener("click", saveConfig);
+
+      if (token) tryLogin(token);
+    })();
+  </script>
+</body>
+</html>

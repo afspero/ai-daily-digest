@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="minimal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日 AI 论文与行业日报</title>
+  <link rel="alternate" type="application/atom+xml" title="Atom RSS" href="feed/atom.xml" />
+  <link rel="stylesheet" href="themes.css?v=12" />
+  <link rel="stylesheet" href="style.css?v=12" />
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <div class="page-frame">
+    <div class="shell">
+      <header class="masthead">
+        <div class="masthead-top">
+          <div class="brand-meta">
+            <span class="badge" id="site-badge">AI DAILY DIGEST</span>
+            <span class="edition-pill" id="edition-pill">LOADING…</span>
+          </div>
+          <div class="top-controls">
+            <select id="theme-select" class="ctrl-select" aria-label="切换视觉风格"></select>
+            <button class="ctrl-btn" id="toggle-sources-btn" title="查看全部信源连通状态">📡 信源</button>
+            <a class="ctrl-btn" href="feed/atom.xml" target="_blank" rel="noopener">RSS</a>
+          </div>
+        </div>
+
+        <div class="masthead-hero">
+          <h1 class="site-title" id="site-title">每日 AI 论文与行业日报</h1>
+          <p class="site-subtitle" id="site-subtitle">5 大主域论文深读 × 多源行业情报 × 工程开源 Radar</p>
+        </div>
+
+        <nav class="sticky-bar" aria-label="视图与检索">
+          <div class="track-tabs" role="tablist">
+            <button class="tab-btn active" data-track="all">双轨总览</button>
+            <button class="tab-btn" data-track="papers">📚 论文日报</button>
+            <button class="tab-btn" data-track="industry">⚡ 行业日报</button>
+            <button class="tab-btn" data-track="engineering">🛠️ 工程与开源</button>
+            <button class="tab-btn" data-track="periodic">🗓️ 周报 / 月报</button>
+          </div>
+          <div class="nav-right">
+            <select id="date-select" class="ctrl-select" aria-label="选择期数日期"></select>
+            <input id="search-input" class="ctrl-input" type="search" placeholder="全库检索论文、趋势、信源…" />
+          </div>
+        </nav>
+      </header>
+
+      <section id="sources-panel" class="panel-box hidden"></section>
+      <section id="search-panel" class="panel-box hidden"></section>
+
+      <main id="digest-root" class="digest-root">
+        <div class="loading">正在加载今日双轨日报…</div>
+      </main>
+
+      <footer class="footer">
+        <span id="footer-meta">Powered by Go Daily Digest</span>
+      </footer>
+    </div>
+
+    <aside class="toc-rail" id="toc-rail" aria-label="页面快速导航"></aside>
+  </div>
+
+  <script src="app.js?v=13"></script>
+</body>
+</html>

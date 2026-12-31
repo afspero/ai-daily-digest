@@ -1,0 +1,140 @@
+name: Daily AI Paper & Industry Digest
+
+on:
+  schedule:
+    # 每天北京时间 08:30 自动运行（UTC 00:30）；周日自动出周报，月末自动出月报
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "执行动作"
+        required: false
+        default: "daily"
+        type: choice
+        options:
+          - "daily"
+          - "weekly"
+          - "monthly"
+          - "both_periodic"
+          - "build_only"
+      dry_run:
+        description: "干跑模式（仅更新网页与存档，不发送邮件/Webhook）"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+      skip_llm:
+        description: "跳过大模型（使用规则降级）"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-digest
+  cancel-in-progress: false
+
+jobs:
+  digest-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+
+      - name: Build Go binary
+        run: go build -o bin/daily-digest ./cmd/daily-digest
+
+      - name: Run digest workflow
+        env:
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          SMTP_ENABLED: ${{ secrets.SMTP_ENABLED }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USE_SSL: ${{ secrets.SMTP_USE_SSL }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_FROM: ${{ secrets.SMTP_FROM }}
+          SMTP_TO: ${{ secrets.SMTP_TO }}
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          FEISHU_SECRET: ${{ secrets.FEISHU_SECRET }}
+          DINGTALK_WEBHOOK_URL: ${{ secrets.DINGTALK_WEBHOOK_URL }}
+          DINGTALK_SECRET: ${{ secrets.DINGTALK_SECRET }}
+          WECOM_WEBHOOK_URL: ${{ secrets.WECOM_WEBHOOK_URL }}
+          SITE_BASE_URL: ${{ vars.SITE_BASE_URL }}
+        run: |
+          CFG="config.example.json"
+          if [ -f config.json ]; then
+            CFG="config.json"
+          fi
+
+          EXTRA=""
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            EXTRA="$EXTRA --dry-run"
+          fi
+          if [ "${{ github.event.inputs.skip_llm }}" = "true" ]; then
+            EXTRA="$EXTRA --skip-llm"
+          fi
+
+          ACTION="${{ github.event.inputs.action }}"
+          if [ -z "$ACTION" ]; then
+            ACTION="daily"
+          fi
+
+          case "$ACTION" in
+            daily)
+              ./bin/daily-digest run --config "$CFG" --force $EXTRA
+              ;;
+            weekly)
+              ./bin/daily-digest periodic --config "$CFG" --kind weekly $EXTRA
+              ;;
+            monthly)
+              ./bin/daily-digest periodic --config "$CFG" --kind monthly $EXTRA
+              ;;
+            both_periodic)
+              ./bin/daily-digest periodic --config "$CFG" --kind both $EXTRA
+              ;;
+            build_only)
+              ./bin/daily-digest build --config "$CFG"
+              ;;
+          esac
+
+      - name: Commit daily & periodic archive JSON
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(digest): update archive $(TZ=Asia/Shanghai date +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

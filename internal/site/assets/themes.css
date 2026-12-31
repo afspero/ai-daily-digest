@@ -18,84 +18,85 @@
    - terminal  💻 琥珀终端
    ========================================================================== */
 
-/* ---------- 1. ☁️ 极简纯白（简洁默认） ---------- */
+/* ---------- 1. ☁️ 极简纯白（柔和默认） ---------- */
 :root,
 [data-theme="minimal"] {
-  --font-display: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --bg: #ffffff;
-  --bg-grad: none;
+  --bg: #f8f9fb;
+  --bg-grad: radial-gradient(circle at 12% 0%, rgba(99, 132, 245, 0.055), transparent 44%),
+             radial-gradient(circle at 88% 4%, rgba(244, 162, 118, 0.055), transparent 42%);
   --surface: #ffffff;
-  --surface-alt: #f7f7f8;
-  --surface-glass: rgba(255, 255, 255, 0.94);
-  --border: #e6e7ea;
-  --border-strong: #b8bcc4;
-  --text: #171717;
-  --muted: #525252;
-  --subtle: #7a7f87;
+  --surface-alt: #f3f5f8;
+  --surface-glass: rgba(255, 255, 255, 0.86);
+  --border: rgba(15, 23, 42, 0.075);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --text: #1e293b;
+  --muted: #4b5563;
+  --subtle: #838b98;
 
-  --paper-accent: #1d4ed8;
-  --paper-soft: #eff4ff;
-  --ind-accent: #c2410c;
-  --ind-soft: #fff4ed;
-  --sub-bg: #f1f3f5;
-  --sub-text: #40454f;
-  --hot-bg: #fef7e0;
-  --hot-text: #925600;
-  --code-bg: #eaf8f0;
-  --code-text: #15623d;
-  --highlight: rgba(29, 78, 216, 0.16);
+  --paper-accent: #3b6ef5;
+  --paper-soft: #eef3ff;
+  --ind-accent: #d96b38;
+  --ind-soft: #fff2eb;
+  --sub-bg: #f1f4f9;
+  --sub-text: #475569;
+  --hot-bg: #fef6e4;
+  --hot-text: #a15c07;
+  --code-bg: #ebf9f1;
+  --code-text: #157347;
+  --highlight: rgba(59, 110, 245, 0.16);
 
-  --radius-lg: 10px;
-  --radius-md: 8px;
-  --radius-sm: 6px;
+  --radius-lg: 20px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
   --radius-pill: 999px;
   --border-w: 1px;
-  --shadow-card: none;
-  --shadow-hover: 0 2px 10px rgba(0, 0, 0, 0.04);
-  --masthead-rule: 1px solid var(--border);
+  --shadow-card: 0 2px 12px rgba(15, 23, 42, 0.032), 0 1px 2px rgba(15, 23, 42, 0.02);
+  --shadow-hover: 0 8px 24px rgba(15, 23, 42, 0.065), 0 2px 6px rgba(15, 23, 42, 0.03);
+  --masthead-rule: none;
   --card-backdrop: none;
 }
 
 /* ---------- 2. 🌫️ 雾灰极简 ---------- */
 [data-theme="mist"] {
-  --font-display: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --bg: #f4f5f7;
-  --bg-grad: none;
+  --bg: #f1f3f7;
+  --bg-grad: radial-gradient(circle at 18% 0%, rgba(148, 163, 184, 0.12), transparent 45%);
   --surface: #ffffff;
-  --surface-alt: #f0f2f5;
-  --surface-glass: rgba(244, 245, 247, 0.92);
-  --border: #e2e5ea;
-  --border-strong: #9ca3af;
-  --text: #1f2937;
-  --muted: #4b5563;
-  --subtle: #6b7280;
+  --surface-alt: #f3f5f8;
+  --surface-glass: rgba(255, 255, 255, 0.85);
+  --border: rgba(15, 23, 42, 0.065);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --text: #243041;
+  --muted: #526071;
+  --subtle: #7e8b9b;
 
-  --paper-accent: #0369a1;
-  --paper-soft: #e8f4fc;
-  --ind-accent: #b45309;
-  --ind-soft: #fef4e6;
-  --sub-bg: #eef0f3;
-  --sub-text: #374151;
-  --hot-bg: #fef3c7;
-  --hot-text: #92400e;
-  --code-bg: #e6f6ee;
-  --code-text: #115e3d;
-  --highlight: rgba(3, 105, 161, 0.18);
+  --paper-accent: #2575b0;
+  --paper-soft: #eaf4fc;
+  --ind-accent: #c46b2c;
+  --ind-soft: #fef4eb;
+  --sub-bg: #eef1f6;
+  --sub-text: #465364;
+  --hot-bg: #fef4d8;
+  --hot-text: #9a520a;
+  --code-bg: #e7f6ef;
+  --code-text: #156642;
+  --highlight: rgba(37, 117, 176, 0.18);
 
-  --radius-lg: 12px;
-  --radius-md: 9px;
-  --radius-sm: 6px;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
   --radius-pill: 999px;
   --border-w: 1px;
-  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.03);
-  --shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.06);
-  --masthead-rule: 1px solid var(--border);
+  --shadow-card: 0 2px 12px rgba(15, 23, 42, 0.035);
+  --shadow-hover: 0 8px 22px rgba(15, 23, 42, 0.075);
+  --masthead-rule: none;
   --card-backdrop: none;
 }
 
@@ -141,82 +142,83 @@
 
 /* ---------- 4. 🌙 静谧暗灰（低对比护眼暗色） ---------- */
 [data-theme="graphite"] {
-  --font-display: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --bg: #141517;
-  --bg-grad: none;
-  --surface: #1b1d20;
-  --surface-alt: #22252a;
-  --surface-glass: rgba(20, 21, 23, 0.94);
-  --border: #2c3037;
-  --border-strong: #565d6a;
-  --text: #e5e7eb;
-  --muted: #a6adb9;
-  --subtle: #78808f;
+  --bg: #15171b;
+  --bg-grad: radial-gradient(circle at 18% 0%, rgba(122, 162, 247, 0.06), transparent 44%),
+             radial-gradient(circle at 85% 6%, rgba(224, 175, 104, 0.045), transparent 40%);
+  --surface: #1d2026;
+  --surface-alt: #242830;
+  --surface-glass: rgba(25, 28, 34, 0.86);
+  --border: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text: #e6e9f0;
+  --muted: #a9b1be;
+  --subtle: #7b8494;
 
-  --paper-accent: #7aa2f7;
-  --paper-soft: rgba(122, 162, 247, 0.14);
-  --ind-accent: #e0af68;
-  --ind-soft: rgba(224, 175, 104, 0.14);
-  --sub-bg: #262a30;
-  --sub-text: #c2c8d3;
-  --hot-bg: rgba(224, 175, 104, 0.16);
-  --hot-text: #e0af68;
-  --code-bg: rgba(158, 206, 106, 0.14);
-  --code-text: #9ece6a;
-  --highlight: rgba(122, 162, 247, 0.24);
+  --paper-accent: #82aaff;
+  --paper-soft: rgba(130, 170, 255, 0.13);
+  --ind-accent: #e5b567;
+  --ind-soft: rgba(229, 181, 103, 0.13);
+  --sub-bg: #272b34;
+  --sub-text: #c4cad6;
+  --hot-bg: rgba(229, 181, 103, 0.15);
+  --hot-text: #e5b567;
+  --code-bg: rgba(158, 206, 106, 0.13);
+  --code-text: #a3d977;
+  --highlight: rgba(130, 170, 255, 0.24);
 
-  --radius-lg: 10px;
-  --radius-md: 8px;
-  --radius-sm: 6px;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
   --radius-pill: 999px;
   --border-w: 1px;
-  --shadow-card: none;
-  --shadow-hover: 0 2px 12px rgba(0, 0, 0, 0.25);
-  --masthead-rule: 1px solid var(--border);
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.22);
+  --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.32);
+  --masthead-rule: none;
   --card-backdrop: none;
 }
 
 /* ---------- 5. 🌿 抹茶青瓷 ---------- */
 [data-theme="sage"] {
-  --font-display: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --bg: #eef3ef;
-  --bg-grad: radial-gradient(circle at 12% 0%, rgba(167, 208, 179, 0.34), transparent 46%),
-             radial-gradient(circle at 88% 12%, rgba(212, 229, 210, 0.45), transparent 42%);
+  --bg-grad: radial-gradient(circle at 12% 0%, rgba(167, 208, 179, 0.3), transparent 46%),
+             radial-gradient(circle at 88% 12%, rgba(212, 229, 210, 0.4), transparent 42%);
   --surface: #fcfefd;
-  --surface-alt: #f0f5f1;
-  --surface-glass: rgba(252, 254, 253, 0.92);
-  --border: #d6e2d8;
-  --border-strong: #92b39a;
-  --text: #16261d;
-  --muted: #3e5548;
-  --subtle: #667e70;
+  --surface-alt: #f1f6f2;
+  --surface-glass: rgba(252, 254, 253, 0.86);
+  --border: rgba(27, 94, 70, 0.11);
+  --border-strong: rgba(27, 94, 70, 0.28);
+  --text: #1c2e24;
+  --muted: #455e50;
+  --subtle: #6e8678;
 
-  --paper-accent: #1b5e46;
-  --paper-soft: #e3f2eb;
-  --ind-accent: #a6521b;
-  --ind-soft: #faefe6;
-  --sub-bg: #e7efe9;
-  --sub-text: #2a4c3b;
-  --hot-bg: #fef3d6;
+  --paper-accent: #226b50;
+  --paper-soft: #e6f3ec;
+  --ind-accent: #b86028;
+  --ind-soft: #fbf0e8;
+  --sub-bg: #e9f1eb;
+  --sub-text: #2e5240;
+  --hot-bg: #fef4d9;
   --hot-text: #9a5204;
-  --code-bg: #dcfce7;
-  --code-text: #14532d;
-  --highlight: rgba(52, 168, 118, 0.28);
+  --code-bg: #e2f7eb;
+  --code-text: #165e35;
+  --highlight: rgba(52, 168, 118, 0.24);
 
-  --radius-lg: 16px;
-  --radius-md: 12px;
-  --radius-sm: 7px;
+  --radius-lg: 20px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
   --radius-pill: 999px;
   --border-w: 1px;
-  --shadow-card: 0 2px 10px rgba(22, 54, 38, 0.045);
-  --shadow-hover: 0 8px 22px rgba(22, 54, 38, 0.085);
-  --masthead-rule: 1px solid var(--border);
+  --shadow-card: 0 3px 14px rgba(22, 54, 38, 0.045);
+  --shadow-hover: 0 10px 26px rgba(22, 54, 38, 0.085);
+  --masthead-rule: none;
   --card-backdrop: none;
 }
 
@@ -509,7 +511,7 @@
 [data-theme="swiss"] .tab-btn.active { background: #0038ff; color: #fff; box-shadow: none; }
 [data-theme="linear"] .tab-btn.active { background: #38bdf8; color: #080a10; }
 [data-theme="terminal"] .tab-btn.active { background: #ffb000; color: #0c0d0b; }
-[data-theme="graphite"] .tab-btn.active { background: #7aa2f7; color: #141517; }
+[data-theme="graphite"] .tab-btn.active { background: #2c313b; color: #f3f5f9; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28); }
 [data-theme="graphite"] .ctrl-btn.active,
 [data-theme="linear"] .ctrl-btn.active,
 [data-theme="terminal"] .ctrl-btn.active,
@@ -517,4 +519,4 @@
 [data-theme="linear"] .pill.active,
 [data-theme="terminal"] .pill.active,
 [data-theme="graphite"] .pill.industry.active,
-[data-theme="terminal"] .pill.industry.active { color: #0b0d0c; }
+[data-theme="terminal"] .pill.industry.active { color: #0f1115; }

@@ -135,11 +135,25 @@
       .replace(/\.goatcounter\.com.*$/i, "");
     if (!code || !/^[a-z0-9-]+$/i.test(code)) return;
 
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = "https://gc.zgo.at/count.js";
-    script.setAttribute("data-goatcounter", `https://${code}.goatcounter.com/count`);
-    document.head.appendChild(script);
+    // 跳过本地调试地址，避免污染线上统计
+    const host = location.hostname;
+    const isLocal =
+      location.protocol === "file:" ||
+      /^(localhost|127\.|10\.|172\.(1[6-9]|2[0-9]|3[0-1])\.|192\.168\.|0\.0\.0\.0)/.test(host);
+
+    if (!isLocal) {
+      // 使用 GoatCounter 官方直连计数像素，避免第三方脚本域名 gc.zgo.at 被拦截
+      const params = new URLSearchParams({
+        p: location.pathname || "/",
+        t: document.title || "",
+        s: String(window.screen?.width || 0),
+        rnd: Math.random().toString(36).slice(2, 8),
+      });
+      if (document.referrer) params.set("r", document.referrer);
+      const countURL = `https://${code}.goatcounter.com/count?${params.toString()}`;
+      const img = new Image(1, 1);
+      img.src = countURL;
+    }
 
     const pill = $("#gc-visitors-pill");
     const countEl = $("#gc-visitors-count");
@@ -157,7 +171,7 @@
       } catch {
         // 未开启公开计数或被拦截时静默隐藏
       }
-    }, 600);
+    }, 800);
   }
 
   async function init() {

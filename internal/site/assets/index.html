@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>每日 AI 论文与行业日报</title>
   <link rel="alternate" type="application/atom+xml" title="Atom RSS" href="feed/atom.xml" />
-  <link rel="stylesheet" href="themes.css?v=18" />
-  <link rel="stylesheet" href="style.css?v=18" />
+  <link rel="stylesheet" href="themes.css?v=19" />
+  <link rel="stylesheet" href="style.css?v=19" />
 </head>
 <body>
+  <div class="read-progress" aria-hidden="true"><div class="read-progress-bar" id="read-progress-bar"></div></div>
   <div class="page-bg" aria-hidden="true"></div>
 
   <div class="page-frame">
@@ -24,6 +25,7 @@
           <div class="top-controls">
             <select id="theme-select" class="ctrl-select" aria-label="切换视觉风格"></select>
             <button class="ctrl-btn" id="toggle-sources-btn" title="查看全部信源连通状态">📡 信源</button>
+            <button class="ctrl-btn mobile-search-btn" id="mobile-search-toggle" aria-label="展开全库搜索" title="全库搜索">🔍</button>
             <a class="ctrl-btn" href="feed/atom.xml" target="_blank" rel="noopener">RSS</a>
           </div>
         </div>
@@ -63,7 +65,34 @@
     <aside class="toc-rail" id="toc-rail" aria-label="页面快速导航"></aside>
   </div>
 
-  <script src="app.js?v=18"></script>
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="移动端视图切换">
+    <button class="mobile-nav-btn active" data-track="all">✨ 总览</button>
+    <button class="mobile-nav-btn" data-track="papers">📚 论文</button>
+    <button class="mobile-nav-btn" data-track="industry">⚡ 行业</button>
+    <button class="mobile-nav-btn" data-track="periodic">🗓️ 周报</button>
+  </nav>
+
+  <button class="back-top-btn hidden" id="back-top-btn" aria-label="回到顶部" title="回到顶部">↑</button>
+  <div class="toast-bar" id="toast-bar" role="status" aria-live="polite"></div>
+
+  <div class="share-modal hidden" id="share-modal" role="dialog" aria-modal="true" aria-label="生成分享卡片图">
+    <div class="share-dialog">
+      <div class="share-dialog-head">
+        <strong>📸 3:4 竖版分享卡片预览（小红书 / 朋友圈）</strong>
+        <button class="mini-action-btn" id="share-close-btn" aria-label="关闭">✕ 关闭</button>
+      </div>
+      <div class="share-styles-row" id="share-styles-row"></div>
+      <div class="share-canvas-wrap">
+        <canvas id="share-canvas" width="750" height="1000"></canvas>
+      </div>
+      <div class="share-dialog-actions">
+        <span class="share-hint">高清 750×1000 PNG · 自带日期与站点水印</span>
+        <button class="ctrl-btn active" id="share-download-btn">⬇️ 下载高清 PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=19"></script>
   <script defer src="https://events.vercount.one/js"></script>
 </body>
 </html>

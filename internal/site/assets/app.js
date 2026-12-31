@@ -155,20 +155,327 @@
     }
   }
 
+  function showToast(msg) {
+    const el = $("#toast-bar");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(window.__ddToastTimer);
+    window.__ddToastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  async function switchTrack(track) {
+    state.track = track;
+    document.querySelectorAll(".tab-btn, .mobile-nav-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.track === track);
+    });
+    if (track === "periodic") {
+      await ensurePeriodLoaded();
+    }
+    renderDigest();
+    if (window.innerWidth <= 680) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  let scrollTicking = false;
+  function updateScrollProgressAndSpy() {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    const bar = $("#read-progress-bar");
+    if (bar) bar.style.width = `${pct.toFixed(1)}%`;
+
+    const topBtn = $("#back-top-btn");
+    if (topBtn) topBtn.classList.toggle("hidden", window.scrollY < 360);
+
+    const links = Array.from(document.querySelectorAll("#toc-rail .toc-link"));
+    if (!links.length) return;
+    let activeHref = links[0].getAttribute("href");
+    for (const a of links) {
+      const id = (a.getAttribute("href") || "").slice(1);
+      const sec = id ? document.getElementById(id) : null;
+      if (sec && sec.getBoundingClientRect().top <= 125) {
+        activeHref = `#${id}`;
+      }
+    }
+    for (const a of links) {
+      a.classList.toggle("active", a.getAttribute("href") === activeHref);
+    }
+  }
+
+  function initScrollAndMobileControls() {
+    window.addEventListener("scroll", () => {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        updateScrollProgressAndSpy();
+        scrollTicking = false;
+      });
+    }, { passive: true });
+
+    $("#back-top-btn")?.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    $("#mobile-search-toggle")?.addEventListener("click", () => {
+      const bar = $(".sticky-bar");
+      if (!bar) return;
+      bar.classList.toggle("mobile-search-open");
+      if (bar.classList.contains("mobile-search-open")) {
+        $("#search-input")?.focus();
+      }
+    });
+
+    document.querySelectorAll(".mobile-nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTrack(btn.dataset.track));
+    });
+  }
+
+  // ==================== 方案 E：3:4 竖版分享卡片生成器 ====================
+  const SHARE_PRESETS = [
+    { id: "auto", label: "🎨 跟随主题" },
+    { id: "cloud", label: "☁️ 极简云白", bg1: "#f7f9fc", bg2: "#eef3ff", card: "#ffffff", text: "#1e293b", muted: "#526071", accent: "#3b6ef5", soft: "#eef3ff", border: "rgba(15,23,42,0.09)" },
+    { id: "dark", label: "🌙 静谧暗灰", bg1: "#14171c", bg2: "#1d222c", card: "#1e222a", text: "#eef1f6", muted: "#9aa4b4", accent: "#82aaff", soft: "rgba(130,170,255,0.16)", border: "rgba(255,255,255,0.12)" },
+    { id: "sage", label: "🌿 抹茶青瓷", bg1: "#edf4ef", bg2: "#e1efe6", card: "#fcfefd", text: "#1b2e23", muted: "#496354", accent: "#226b50", soft: "#e5f3eb", border: "rgba(34,107,80,0.14)" },
+    { id: "sakura", label: "🌸 樱花日和", bg1: "#fdf4f6", bg2: "#fbe8ee", card: "#ffffff", text: "#2e1f27", muted: "#6c5260", accent: "#c53064", soft: "#fde8ef", border: "rgba(197,48,100,0.14)" },
+  ];
+  let shareState = { payload: null, preset: "auto" };
+
+  function resolveSharePalette(presetId, isIndustry) {
+    if (presetId !== "auto") {
+      return SHARE_PRESETS.find((p) => p.id === presetId) || SHARE_PRESETS[1];
+    }
+    const cs = getComputedStyle(document.documentElement);
+    const get = (k, fb) => (cs.getPropertyValue(k) || "").trim() || fb;
+    const accent = isIndustry ? get("--ind-accent", "#d96b38") : get("--paper-accent", "#3b6ef5");
+    const soft = isIndustry ? get("--ind-soft", "#fff2eb") : get("--paper-soft", "#eef3ff");
+    const bg = get("--bg", "#f8f9fb");
+    const card = get("--surface", "#ffffff");
+    return {
+      bg1: bg,
+      bg2: soft.startsWith("#") ? soft : bg,
+      card: card.startsWith("rgba") ? bg : card,
+      text: get("--text", "#1e293b"),
+      muted: get("--muted", "#526071"),
+      accent,
+      soft,
+      border: get("--border", "rgba(15,23,42,0.1)"),
+    };
+  }
+
+  function wrapCanvasLines(ctx, text, maxW) {
+    const lines = [];
+    for (const para of String(text || "").split(/\r?\n/)) {
+      let line = "";
+      for (const ch of para) {
+        if (ctx.measureText(line + ch).width > maxW && line) {
+          lines.push(line);
+          line = ch;
+        } else {
+          line += ch;
+        }
+      }
+      if (line) lines.push(line);
+    }
+    return lines;
+  }
+
+  function drawRoundedBox(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawShareCardCanvas() {
+    const canvas = $("#share-canvas");
+    const p = shareState.payload;
+    if (!canvas || !p) return;
+    const ctx = canvas.getContext("2d");
+    const W = canvas.width;
+    const H = canvas.height;
+    const st = resolveSharePalette(shareState.preset, p.isIndustry);
+
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, st.bg1);
+    grad.addColorStop(1, st.bg2);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    drawRoundedBox(ctx, 44, 50, W - 88, H - 100, 34);
+    ctx.fillStyle = st.card;
+    ctx.shadowColor = "rgba(15,23,42,0.10)";
+    ctx.shadowBlur = 30;
+    ctx.shadowOffsetY = 12;
+    ctx.fill();
+    ctx.restore();
+
+    drawRoundedBox(ctx, 44, 50, W - 88, H - 100, 34);
+    ctx.strokeStyle = st.border;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    const fontSans = "-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif";
+    ctx.font = `600 21px ${fontSans}`;
+    const pillText = `${(state.meta?.badge || "AI DAILY DIGEST")} · ${p.date || ""}`;
+    const pw = Math.min(W - 180, ctx.measureText(pillText).width + 40);
+    drawRoundedBox(ctx, 86, 102, pw, 44, 22);
+    ctx.fillStyle = st.soft;
+    ctx.fill();
+    ctx.fillStyle = st.accent;
+    ctx.fillText(pillText, 106, 132);
+
+    ctx.font = `600 23px ${fontSans}`;
+    ctx.fillStyle = st.muted;
+    ctx.fillText(p.kicker || "", 86, 196);
+
+    ctx.font = `700 40px ${fontSans}`;
+    ctx.fillStyle = st.text;
+    let y = 264;
+    for (const line of wrapCanvasLines(ctx, p.title, W - 172).slice(0, 4)) {
+      ctx.fillText(line, 86, y);
+      y += 56;
+    }
+
+    if (p.body) {
+      y += 14;
+      ctx.font = `400 26px ${fontSans}`;
+      ctx.fillStyle = st.muted;
+      for (const line of wrapCanvasLines(ctx, p.body, W - 172).slice(0, 6)) {
+        ctx.fillText(line, 86, y);
+        y += 42;
+      }
+    }
+
+    if (p.note) {
+      y += 22;
+      ctx.font = `500 24px ${fontSans}`;
+      const noteLines = wrapCanvasLines(ctx, p.note, W - 216).slice(0, 4);
+      const boxH = noteLines.length * 40 + 42;
+      if (y + boxH < H - 176) {
+        drawRoundedBox(ctx, 86, y, W - 172, boxH, 20);
+        ctx.fillStyle = st.soft;
+        ctx.fill();
+        ctx.fillStyle = st.text;
+        let ny = y + 44;
+        for (const line of noteLines) {
+          ctx.fillText(line, 108, ny);
+          ny += 40;
+        }
+      }
+    }
+
+    ctx.beginPath();
+    ctx.moveTo(86, H - 148);
+    ctx.lineTo(W - 86, H - 148);
+    ctx.strokeStyle = st.border;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.font = `600 23px ${fontSans}`;
+    ctx.fillStyle = st.text;
+    ctx.fillText(`${state.meta?.title || "每日 AI 论文与行业日报"}`, 86, H - 104);
+
+    const displayURL = location.hostname && !/^(localhost|127\.)/.test(location.hostname)
+      ? `${location.host}${location.pathname}`
+      : "afspero.github.io/ai-daily-digest/";
+    ctx.font = "500 20px ui-monospace, Menlo, Consolas, monospace";
+    ctx.fillStyle = st.accent;
+    ctx.fillText(displayURL, 86, H - 72);
+  }
+
+  function renderShareStyleButtons() {
+    const row = $("#share-styles-row");
+    if (!row) return;
+    row.innerHTML = SHARE_PRESETS.map(
+      (s) => `<button class="pill sub ${shareState.preset === s.id ? "active" : ""}" data-share-preset="${s.id}">${esc(s.label)}</button>`
+    ).join("");
+    row.querySelectorAll("[data-share-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        shareState.preset = btn.dataset.sharePreset;
+        renderShareStyleButtons();
+        drawShareCardCanvas();
+      });
+    });
+  }
+
+  function openShareModal(payload) {
+    shareState.payload = payload;
+    const modal = $("#share-modal");
+    if (!modal) return;
+    modal.classList.remove("hidden");
+    renderShareStyleButtons();
+    drawShareCardCanvas();
+  }
+
+  function closeShareModal() {
+    $("#share-modal")?.classList.add("hidden");
+  }
+
+  function initShareModal() {
+    $("#share-close-btn")?.addEventListener("click", closeShareModal);
+    $("#share-modal")?.addEventListener("click", (e) => {
+      if (e.target.id === "share-modal") closeShareModal();
+    });
+    $("#share-download-btn")?.addEventListener("click", () => {
+      const canvas = $("#share-canvas");
+      if (!canvas) return;
+      const a = document.createElement("a");
+      a.download = `ai-daily-${shareState.payload?.id || "card"}-${shareState.payload?.date || "digest"}.png`;
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+      showToast("📸 已下载高清 3:4 分享卡片 PNG");
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeShareModal();
+    });
+  }
+
+  function copyDailyMarkdown() {
+    const d = state.currentDigest;
+    if (!d) return;
+    const lines = [
+      `# ${state.meta?.title || "每日 AI 论文与行业日报"}（${d.date} ${d.weekday || ""}）`,
+      "",
+    ];
+    if (d.paper_overview) lines.push("## 📚 今日论文主线", d.paper_overview, "");
+    if (d.industry_take) lines.push("## ⚡ 30 秒行业主线", d.industry_take, "");
+    if ((d.paper_must_reads || []).length) {
+      lines.push("## 🌟 今日必读论文");
+      for (const p of d.paper_must_reads.slice(0, 5)) {
+        lines.push(`- **[${p.id}] ${p.title_zh || p.title}**（${p.sub_direction || p.direction}）：${p.takeaway || p.method || ""}`);
+      }
+      lines.push("");
+    }
+    if ((d.industry_top_picks || []).length) {
+      lines.push("## 🏆 今日重磅情报");
+      for (const it of d.industry_top_picks.slice(0, 5)) {
+        lines.push(`- **[${it.id}] ${it.headline}**（${it.category}）：${it.editor_note || it.one_liner || ""}`);
+      }
+      lines.push("");
+    }
+    const url = location.href.split("#")[0];
+    lines.push(`在线阅读：${url}`);
+    navigator.clipboard?.writeText(lines.join("\n")).then(
+      () => showToast("📋 已复制今日精华 Markdown"),
+      () => showToast("复制失败，请手动选中复制")
+    );
+  }
+
   async function init() {
     initThemeSelector();
     applyTheme(localStorage.getItem("digest-theme-v4") || DEFAULT_THEME);
     initPresence();
+    initScrollAndMobileControls();
+    initShareModal();
 
     document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        state.track = btn.dataset.track;
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
-        if (state.track === "periodic") {
-          await ensurePeriodLoaded();
-        }
-        renderDigest();
-      });
+      btn.addEventListener("click", () => switchTrack(btn.dataset.track));
     });
 
     $("#toggle-sources-btn").addEventListener("click", () => {
@@ -215,7 +522,7 @@
         state.track = "periodic";
         state.periodKind = hashPeriod.kind;
         state.periodID = hashPeriod.id;
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.track === "periodic"));
+        document.querySelectorAll(".tab-btn, .mobile-nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.track === "periodic"));
         await ensurePeriodLoaded();
       }
       const targetDate = parseHashDate() || manifest.latest_date;
@@ -265,7 +572,7 @@
       state.track = "periodic";
       state.periodKind = hp.kind;
       state.periodID = hp.id;
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.track === "periodic"));
+      document.querySelectorAll(".tab-btn, .mobile-nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.track === "periodic"));
       await ensurePeriodLoaded();
       renderDigest();
       return;
@@ -375,14 +682,21 @@
 
     $("#edition-pill").textContent = `${d.date} ${d.weekday || ""} · ${d.curated_by || ""}`;
 
+    const readMins = Math.max(2, Math.round((d.papers || []).length * 0.1 + (d.industry_items || []).length * 0.05));
     const parts = [];
     parts.push(`
       <div class="stats-inline">
+        <span>⏱️ 约 <strong>${readMins}</strong> 分钟速览</span>
+        <span>·</span>
         <span>📚 精选论文 <strong>${(d.papers || []).length}</strong> / 原始 ${d.paper_stats?.raw_articles || 0}（共振 ${d.paper_stats?.multi_source_clusters || 0}）</span>
         <span>·</span>
         <span>⚡ 行业情报 <strong>${(d.industry_items || []).length}</strong> / 原始 ${d.industry_stats?.raw_articles || 0}（共振 ${d.industry_stats?.multi_source_clusters || 0}）</span>
         <span>·</span>
         <span class="stats-link" id="inline-sources-trigger">📡 连通 <strong>${d.ok_sources}/${d.total_sources}</strong> 源</span>
+        <div class="briefing-actions">
+          <button class="share-chip-btn" id="copy-daily-md-btn" title="复制今日双轨精华 Markdown">📋 复制摘要</button>
+          <button class="share-chip-btn" data-share-mainline="1" title="生成今日主线 3:4 分享图">📸 分享图</button>
+        </div>
       </div>
     `);
 
@@ -391,13 +705,17 @@
         <section class="briefing-grid" id="sec-briefing" aria-label="今日双轨主线速览">
           ${d.paper_overview ? `
             <div class="briefing-card">
-              <div class="briefing-kicker">📚 PAPER DAILY · 今日论文主线</div>
+              <div class="briefing-kicker-row">
+                <div class="briefing-kicker">📚 PAPER DAILY · 今日论文主线</div>
+              </div>
               <p class="briefing-text">${esc(d.paper_overview)}</p>
             </div>
           ` : ""}
           ${d.industry_take ? `
             <div class="briefing-card industry">
-              <div class="briefing-kicker">⚡ INDUSTRY DAILY · 30 秒行业主线</div>
+              <div class="briefing-kicker-row">
+                <div class="briefing-kicker">⚡ INDUSTRY DAILY · 30 秒行业主线</div>
+              </div>
               <p class="briefing-text">${esc(d.industry_take)}</p>
             </div>
           ` : ""}
@@ -422,6 +740,7 @@
     $("#footer-meta").textContent = `更新时间：${d.update_time || ""} · 共存档 ${state.manifest?.total_days || 0} 期 · 引擎：${d.curated_by || ""}`;
     renderTOC();
     bindInteractiveEvents();
+    requestAnimationFrame(updateScrollProgressAndSpy);
   }
 
   function matchIndustrySourceGroup(it, group) {
@@ -589,6 +908,7 @@
                 <div class="card-meta" style="margin-top:10px;margin-bottom:0;">
                   <a class="tag" href="${esc(p.primary_url)}" target="_blank" rel="noopener">📄 阅读 arXiv 原文 ↗</a>
                   ${p.code_url ? `<a class="tag code" href="${esc(p.code_url)}" target="_blank" rel="noopener">💻 开源代码 ↗</a>` : ""}
+                  <button class="share-chip-btn" data-share-paper="${esc(p.id)}" title="生成论文 3:4 分享图">📸 分享图</button>
                   ${(p.authors || []).length ? `<span>作者：${esc(p.authors.join(", "))}</span>` : ""}
                 </div>
               </div>`
@@ -602,13 +922,14 @@
     const stars = "★".repeat(Math.max(1, Math.min(5, p.rating || 4)));
     return `
       <article class="card ${isHighlight ? "must-read" : ""}">
-        <div class="card-meta">
-          <span class="tag">${esc(p.direction)}</span>
-          ${p.sub_direction ? `<span class="tag sub">${esc(p.sub_direction)}</span>` : ""}
-          <span class="id-chip">[${esc(p.id)}]</span>
-          <span class="stars">${stars}</span>
-          ${p.resonance_count > 1 ? `<span class="tag hot">${p.resonance_count}源共振</span>` : ""}
-          ${p.code_url ? `<a class="tag code" href="${esc(p.code_url)}" target="_blank" rel="noopener">GitHub Code ↗</a>` : ""}
+        <div class="card-meta-row">
+          <div class="card-meta">
+            <span class="tag">${esc(p.direction)}</span>
+            ${p.sub_direction ? `<span class="tag sub">${esc(p.sub_direction)}</span>` : ""}
+            <span class="stars">${stars}</span>
+            ${p.resonance_count > 1 ? `<span class="tag hot">🔥${p.resonance_count}源</span>` : ""}
+          </div>
+          <button class="share-chip-btn" data-share-paper="${esc(p.id)}" title="生成论文 3:4 分享图">📸</button>
         </div>
         <h3 class="card-title"><a href="${esc(p.primary_url)}" target="_blank" rel="noopener">${esc(p.title_zh || p.title)}</a></h3>
         ${p.title && p.title !== p.title_zh ? `<div class="card-orig">${esc(p.title)}</div>` : ""}
@@ -617,6 +938,13 @@
           ${p.method ? `<div class="matrix-cell"><div class="matrix-label">方法创新</div>${esc(p.method)}</div>` : ""}
           ${p.key_result ? `<div class="matrix-cell" style="grid-column:1 / -1;"><div class="matrix-label">关键实验结论</div>${esc(p.key_result)}</div>` : ""}
           ${p.takeaway ? `<div class="matrix-cell takeaway"><div class="matrix-label">💡 研究与工程启发</div>${esc(p.takeaway)}</div>` : ""}
+        </div>
+        <div class="card-footer-meta">
+          <span>[${esc(p.id)}]${(p.authors || []).length ? ` · ${esc(p.authors.slice(0, 2).join(", "))}` : ""}</span>
+          <div class="card-footer-links">
+            ${p.code_url ? `<a class="tag code" href="${esc(p.code_url)}" target="_blank" rel="noopener">💻 Code ↗</a>` : ""}
+            <a class="tag" href="${esc(p.primary_url)}" target="_blank" rel="noopener">阅读原文 ↗</a>
+          </div>
         </div>
       </article>
     `;
@@ -749,6 +1077,7 @@
                 <div class="card-meta" style="margin-top:10px;margin-bottom:0;">
                   <a class="tag industry" href="${esc(it.primary_url)}" target="_blank" rel="noopener">🔗 访问原文 ↗</a>
                   ${sourcesHtml}
+                  <button class="share-chip-btn" data-share-ind="${esc(it.id)}" title="生成情报 3:4 分享图">📸 分享图</button>
                 </div>
               </div>`
             : ""
@@ -764,16 +1093,21 @@
       .join(" / ");
     return `
       <article class="card top-pick">
-        <div class="card-meta">
-          <span class="tag industry">${esc(it.category)}</span>
-          <span class="id-chip">[${esc(it.id)}]</span>
-          ${it.resonance_count > 1 ? `<span class="tag hot">🔥 ${it.resonance_count}源共振</span>` : ""}
-          ${it.heat_badge ? `<span class="tag hot">${esc(it.heat_badge)}</span>` : ""}
-          <span>· ${sourcesHtml || esc(it.primary_source)}</span>
+        <div class="card-meta-row">
+          <div class="card-meta">
+            <span class="tag industry">${esc(it.category)}</span>
+            ${it.resonance_count > 1 ? `<span class="tag hot">🔥 ${it.resonance_count}源共振</span>` : ""}
+            ${it.heat_badge ? `<span class="tag hot">${esc(it.heat_badge)}</span>` : ""}
+          </div>
+          <button class="share-chip-btn" data-share-ind="${esc(it.id)}" title="生成情报 3:4 分享图">📸</button>
         </div>
         <h3 class="card-title"><a href="${esc(it.primary_url)}" target="_blank" rel="noopener">${esc(it.headline)}</a></h3>
         <div class="mag-summary">${esc(it.one_liner)}</div>
         ${it.editor_note ? `<div class="note-box">💡 <strong>一线短评：</strong>${esc(it.editor_note)}</div>` : ""}
+        <div class="card-footer-meta">
+          <span>[${esc(it.id)}] · ${sourcesHtml || esc(it.primary_source)}</span>
+          <a class="tag industry" href="${esc(it.primary_url)}" target="_blank" rel="noopener">访问原文 ↗</a>
+        </div>
       </article>
     `;
   }
@@ -931,6 +1265,56 @@
     $("#inline-sources-trigger")?.addEventListener("click", () => {
       state.showSources = !state.showSources;
       renderSourcesPanel();
+    });
+    $("#copy-daily-md-btn")?.addEventListener("click", copyDailyMarkdown);
+    document.querySelectorAll("[data-share-mainline]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const d = state.currentDigest;
+        if (!d) return;
+        openShareModal({
+          id: "mainline",
+          date: d.date,
+          isIndustry: false,
+          kicker: `双轨每日主线 · 论文 ${(d.papers || []).length} 篇 / 情报 ${(d.industry_items || []).length} 条`,
+          title: `${d.date} ${d.weekday || ""} · 今日 AI 论文与行业精华`,
+          body: d.industry_take || d.paper_overview || "",
+          note: d.paper_overview ? `📚 论文主线：${d.paper_overview}` : "",
+        });
+      });
+    });
+    document.querySelectorAll("[data-share-paper]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const d = state.currentDigest;
+        const p = (d?.papers || []).find((x) => x.id === btn.dataset.sharePaper) ||
+                  (d?.paper_must_reads || []).find((x) => x.id === btn.dataset.sharePaper);
+        if (!p) return;
+        openShareModal({
+          id: p.id,
+          date: d.date,
+          isIndustry: false,
+          kicker: `${p.direction}${p.sub_direction ? " · " + p.sub_direction : ""}   ${"★".repeat(Math.max(1, Math.min(5, p.rating || 4)))}`,
+          title: p.title_zh || p.title,
+          body: p.method || p.problem || p.key_result || "",
+          note: p.takeaway ? `💡 ${p.takeaway}` : (p.key_result ? `📊 ${p.key_result}` : ""),
+        });
+      });
+    });
+    document.querySelectorAll("[data-share-ind]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const d = state.currentDigest;
+        const it = (d?.industry_items || []).find((x) => x.id === btn.dataset.shareInd) ||
+                   (d?.industry_top_picks || []).find((x) => x.id === btn.dataset.shareInd);
+        if (!it) return;
+        openShareModal({
+          id: it.id,
+          date: d.date,
+          isIndustry: true,
+          kicker: `${it.category}${it.resonance_count > 1 ? ` · 🔥${it.resonance_count}源共振` : ""} · ${it.primary_source || ""}`,
+          title: it.headline,
+          body: it.one_liner || "",
+          note: it.editor_note ? `💡 一线短评：${it.editor_note}` : "",
+        });
+      });
     });
 
     $("#open-papers-list")?.addEventListener("click", () => {

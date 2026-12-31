@@ -8,7 +8,7 @@
     "author_intro": "每日自动汇聚 arXiv 细分方向、顶会论文、海外顶级实验室博客、硬核工程师专栏、GitHub 核心框架 Releases、Hacker News 与主流中文科技源。",
     "base_url": "https://afspero.github.io/ai-daily-digest",
     "timezone": "Asia/Shanghai",
-    "goatcounter_code": ""
+    "goatcounter_code": "afspero-digest"
   },
   "sources": {
     "enabled_groups": [

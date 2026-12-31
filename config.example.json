@@ -4,7 +4,7 @@
     "badge": "AI DAILY DIGEST",
     "subtitle": "5 大主域论文深读 × 多源行业情报 × 工程开源 Radar",
     "author_name": "Daily Digest",
-    "author_url": "",
+    "author_url": "https://github.com/afspero/ai-daily-digest",
     "author_intro": "每日自动汇聚 100% 官方一手源：arXiv 官方 API、Hugging Face Daily Papers、海外顶级实验室官方 RSS、独立工程师博客、GitHub 核心框架 Releases Atom、Hacker News 官方 API 与主流科技媒体官方 RSS。",
     "base_url": "https://afspero.github.io/ai-daily-digest",
     "timezone": "Asia/Shanghai",

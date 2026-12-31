@@ -70,6 +70,7 @@ type siteMeta struct {
 	Badge           string `json:"badge"`
 	Subtitle        string `json:"subtitle"`
 	AuthorName      string `json:"author_name"`
+	AuthorURL       string `json:"author_url,omitempty"`
 	AuthorIntro     string `json:"author_intro"`
 	GoatCounterCode string `json:"goatcounter_code,omitempty"`
 }
@@ -267,6 +268,7 @@ func BuildStaticSite(dataDir, siteDir string, cfg config.Config) (int, int, erro
 		Badge:           cfg.Site.Badge,
 		Subtitle:        cfg.Site.Subtitle,
 		AuthorName:      cfg.Site.AuthorName,
+		AuthorURL:       cfg.Site.AuthorURL,
 		AuthorIntro:     cfg.Site.AuthorIntro,
 		GoatCounterCode: cfg.Site.GoatCounterCode,
 	}

@@ -511,6 +511,15 @@
       $("#site-title").textContent = meta.title || "每日 AI 论文与行业日报";
       $("#site-subtitle").textContent = meta.subtitle || "";
       document.title = meta.title || document.title;
+      if (meta.author_url) {
+        const repoBtn = $("#repo-link-btn");
+        if (repoBtn) repoBtn.href = meta.author_url;
+        const footerRepo = $("#footer-repo-link");
+        if (footerRepo) {
+          footerRepo.href = meta.author_url;
+          footerRepo.textContent = `开源仓库：${meta.author_url.replace(/^https?:\/\//, "")} ↗`;
+        }
+      }
       initGoatCounter(meta.goatcounter_code);
 
       $("#date-select").innerHTML = (manifest.days || [])

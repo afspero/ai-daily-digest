@@ -2,20 +2,20 @@
   "schema_version": "2.0",
   "date": "2027-01-01",
   "weekday": "周五",
-  "update_time": "2027-01-01 00:14:41",
+  "update_time": "2027-01-01 10:30:04",
   "curated_by": "llm:deepseek-flash",
-  "paper_overview": "今日主线集中在四块：全双工音视频对话从数据与流式因果建模推进（P002/P017）；具身智能补记忆、世界模型与可执行代码（P005/P003/P009）；自进化转向无参考验证与抗遗忘（P007/P033/P047/P060）；安全侧关注语音深伪、多语言越狱与注入清洗器反制（P013/P012/P089）。系统方向继续用投机解码压缩推理成本（P023/P039）。",
+  "paper_overview": "今天主线有四：全双工音视频对话补数据与推理深度，27k 小时流式视觉-语音数据与折叠循环结构同时出现；智能体评测转向动态、时序演化的真实环境，并倒逼实时双速执行；RL 后训练被集中审计，区分可靠性与覆盖度、排查 chat 模板虚增收益；语音深伪检测在算蒸馏保留率与编码器深度的成本-鲁棒性权衡，记忆与推理引擎则分别走向稀疏化与实现审计。",
   "paper_must_reads": [
     {
-      "id": "P005",
+      "id": "P003",
       "direction": "多模态与具身",
       "sub_direction": "具身智能与VLA",
       "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
-      "title_zh": "WoRV-0：从模拟演示学习带记忆与推理的原生机器人控制",
-      "problem": "开源 VLM 在需要记忆与推理的机器人任务上，零样本成功率远低于闭源前沿模型。",
-      "method": "WoRV-0 从模拟演示中学习原生机器人控制，把记忆与推理能力注入机器人策略。",
-      "key_result": "摘要引用 RoboMME 差距：GPT-6 Astra 零样本 92.1%，三个开源模型仅 2.6–18.5%。",
-      "takeaway": "开源机器人控制需补的不是接口，而是可迁移的记忆与推理训练数据。",
+      "title_zh": "WoRV-0：带记忆与推理的仿真示教原生机器人控制",
+      "problem": "前沿 VLM 靠原生文本接口就能做需要记忆与推理的机器人任务，开源模型零样本表现差距极大。",
+      "method": "WoRV-0 从仿真示范中训练走原生文本接口的机器人控制策略，把记忆与推理能力装进统一策略，不用专用动作头。",
+      "key_result": "RoboMME 上 GPT-6 Astra 零样本成功率 92.1%，三个开源模型仅 2.6%–18.5%；WoRV-0 以仿真示教缩小该差距（摘要未给其结果数值）。",
+      "takeaway": "记忆与推理是开源 VLA 的短板，仿真示教是补齐原生接口控制能力的低成本路径。",
       "rating": 5,
       "is_must_read": true,
       "arxiv_id": "2612.47164",
@@ -30,7 +30,7 @@
       "primary_url": "https://huggingface.co/papers/2612.47164",
       "code_url": "https://github.com/worv-ai/WoRV-0",
       "primary_source": "HF Daily Papers",
-      "heat_badge": "103 upvotes",
+      "heat_badge": "108 upvotes",
       "resonance_count": 1,
       "focus_hits": [
         "Agent记忆与RAG",
@@ -42,22 +42,22 @@
           "source_id": "hf-papers",
           "name": "HF Daily Papers",
           "url": "https://huggingface.co/papers/2612.47164",
-          "heat": 103,
+          "heat": 108,
           "heat_unit": "upvotes",
           "tier": "papers"
         }
       ]
     },
     {
-      "id": "P006",
+      "id": "P008",
       "direction": "智能体与评测",
       "sub_direction": "智能体评测与基准",
       "title": "Omni Agents' Last Exam",
-      "title_zh": "Omni Agents' Last Exam：真实专业音视频工作流评测",
-      "problem": "多模态智能体能否独立完成真实专业音视频工作流，缺少系统化评测。",
-      "method": "构建 Omni Agents' Last Exam 基准，覆盖联合音视频感知与工具执行的专业工作流任务。",
-      "key_result": "摘要指出模型独立完成真实专业音视频工作流的能力尚未被充分探索，基准用于暴露该缺口。",
-      "takeaway": "音视频智能体评测要从单点感知走向端到端专业工作流。",
+      "title_zh": "Omni Agents' Last Exam：真实专业音视频工作流基准",
+      "problem": "多模态模型与智能体在音视频联合感知和工具执行上进步快，但能否独立完成真实专业音视频工作流尚不清楚。",
+      "method": "构建面向真实专业音视频工作流的评测基准，要求智能体自主完成需要联合听、看与工具执行的端到端任务。",
+      "key_result": "摘要未列出具体分数，核心结论是当前多模态智能体独立完成真实专业音视频工作流的能力仍未被系统刻画。",
+      "takeaway": "评测应从问答转向完整专业工作流，才能暴露工具执行与长链协同的短板。",
       "rating": 5,
       "is_must_read": true,
       "arxiv_id": "2612.48994",
@@ -72,8 +72,8 @@
       "primary_url": "https://huggingface.co/papers/2612.48994",
       "code_url": "https://github.com/NJU-LINK/OmniALE",
       "primary_source": "HF Daily Papers",
-      "heat_badge": "85 upvotes",
-      "resonance_count": 2,
+      "heat_badge": "93 upvotes",
+      "resonance_count": 1,
       "focus_hits": [
         "GUI与多智能体",
         "视觉生成与世界模型",
@@ -84,68 +84,22 @@
           "source_id": "hf-papers",
           "name": "HF Daily Papers",
           "url": "https://huggingface.co/papers/2612.48994",
-          "heat": 85,
-          "heat_unit": "upvotes",
-          "tier": "papers"
-        },
-        {
-          "source_id": "arxiv-cat-cs-cv",
-          "name": "arXiv cs.CV",
-          "url": "https://arxiv.org/abs/2612.48994",
-          "tier": "papers"
-        }
-      ]
-    },
-    {
-      "id": "P007",
-      "direction": "自进化与后训练",
-      "sub_direction": "自进化与自我改进",
-      "title": "Reelvolve: Recursively Self-Evolving Code-Video Agents",
-      "title_zh": "Reelvolve：递归自进化的代码-视频智能体",
-      "problem": "代码-视频智能体中代码与视频模型协作存在欠跟随与过跟随，代理视频难以稳定指导生成。",
-      "method": "Reelvolve 用递归自进化代码-视频智能体，通过 3D 程序布景并渲染代理视频来指导视频基础模型。",
-      "key_result": "摘要称方法针对欠跟随/过跟随双问题做递归自进化；具体评测指标未在摘要给出。",
-      "takeaway": "代码与生成视频的闭环可自产训练信号，关键在控制跟随强度。",
-      "rating": 5,
-      "is_must_read": true,
-      "arxiv_id": "2612.45391",
-      "authors": [
-        "Merrick Lei",
-        "Yujia Zhang",
-        "Longbin Ji",
-        "Kaifei Wang",
-        "Xiaodi Li",
-        "Le Wang"
-      ],
-      "primary_url": "https://huggingface.co/papers/2612.45391",
-      "code_url": "https://github.com/merrick-lei/reelvolve",
-      "primary_source": "HF Daily Papers",
-      "heat_badge": "75 upvotes",
-      "resonance_count": 1,
-      "focus_hits": [
-        "自进化与自我改进"
-      ],
-      "sources": [
-        {
-          "source_id": "hf-papers",
-          "name": "HF Daily Papers",
-          "url": "https://huggingface.co/papers/2612.45391",
-          "heat": 75,
+          "heat": 93,
           "heat_unit": "upvotes",
           "tier": "papers"
         }
       ]
     },
     {
-      "id": "P002",
+      "id": "P001",
       "direction": "多模态与具身",
       "sub_direction": "全双工语音与Omni",
       "title": "VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision-Speech Rollout",
-      "title_zh": "VisualFD-27k：27k小时音视频全双工对话与流式因果生成",
-      "problem": "全双工音视频助手缺少大规模开放数据，难以学习持续语音与动态画面的时间对齐。",
-      "method": "构建 VisualFD-27k，27k 小时音视频全双工对话数据，并用流式因果视觉-语音 rollout 生成。",
-      "key_result": "摘要称发布 27k 小时全双工音视频对话数据，并配套流式因果 rollout；具体训练增益未给出。",
-      "takeaway": "全双工多模态训练的关键瓶颈在带时间对齐的交互数据，而非模型结构。",
+      "title_zh": "VisualFD-27k：2.7 万小时音视频全双工对话数据",
+      "problem": "全双工 omni 交互要求语音与不断变化的视觉场景持续对齐，但缺少大规模公开数据刻画这种对齐。",
+      "method": "用流式因果视觉-语音 rollout 构造 27k 小时音视频全双工对话数据，使每轮语音与当下视觉状态在因果上对齐。",
+      "key_result": "发布 27k 小时音视频全双工对话数据，填补语音与演化视觉场景连续对齐的公开数据缺口。",
+      "takeaway": "全双工 omni 的第一瓶颈是数据流水线，因果流式 rollout 是可复用的构造范式。",
       "rating": 5,
       "is_must_read": true,
       "arxiv_id": "2612.46430",
@@ -185,104 +139,119 @@
       ]
     },
     {
-      "id": "P003",
-      "direction": "多模态与具身",
-      "sub_direction": "视觉生成与世界模型",
-      "title": "VisionCoder: Reinforcing Physical Understanding by Reconstructing the World as Executable Code",
-      "title_zh": "VisionCoder：把世界重建为可执行代码以强化物理理解",
-      "problem": "多模态大模型物理理解有两条路线：物理问答缺交互，机器人智能体训练难扩展。",
-      "method": "VisionCoder 把世界重建为可执行代码，用代码执行反馈强化 MLLM 的物理理解。",
-      "key_result": "摘要提出以可执行代码重建世界来强化物理理解；未报告具体基准分数。",
-      "takeaway": "可执行代码是连接物理理解与推理验证的中间表示。",
+      "id": "P002",
+      "direction": "伪造检测与安全",
+      "sub_direction": "伪造检测与水印溯源",
+      "title": "How Much of the Teacher Survives? Student Capacity and Transfer Data in Distilling Anti-Spoofing Capability from XLS-R",
+      "title_zh": "教师能力留存几何：从 XLS-R 蒸馏语音反欺骗能力",
+      "problem": "自监督语音模型未见过伪造音频却能做强深伪检测，但这份能力蒸馏到小模型能留下多少并不清楚。",
+      "method": "系统测量把 XLS-R 的反欺骗能力蒸馏到学生模型时的保留比例，并考察学生容量与迁移数据对保留率的影响。",
+      "key_result": "摘要未给出具体数值，结论指向反欺骗能力迁移受学生容量与迁移数据选择约束，并非简单照搬教师。",
+      "takeaway": "深伪检测模型压缩要按能力维度评估保留率，而不是只看参数量。",
       "rating": 5,
       "is_must_read": true,
-      "arxiv_id": "2612.48731",
+      "arxiv_id": "2612.49651",
       "authors": [
-        "Hongcheng Gao",
-        "Zelin Zheng",
-        "Alex Zhou",
-        "Jay Zhu",
-        "Shijia Ge",
-        "Yazhe Wang"
+        "Jaskirat Sudan",
+        "Surya Subramani",
+        "Hafiz Malik"
       ],
-      "primary_url": "https://huggingface.co/papers/2612.48731",
-      "primary_source": "HF Daily Papers",
-      "heat_badge": "14 upvotes",
+      "primary_url": "https://arxiv.org/abs/2612.49651",
+      "primary_source": "arXiv eess.AS",
       "resonance_count": 3,
       "focus_hits": [
-        "视觉生成与世界模型",
-        "具身智能与VLA"
+        "RL后训练与测试时扩展",
+        "全双工语音与Omni",
+        "伪造检测与水印溯源"
       ],
       "sources": [
         {
-          "source_id": "hf-papers",
-          "name": "HF Daily Papers",
-          "url": "https://huggingface.co/papers/2612.48731",
-          "heat": 14,
-          "heat_unit": "upvotes",
+          "source_id": "arxiv-cat-eess-as",
+          "name": "arXiv eess.AS",
+          "url": "https://arxiv.org/abs/2612.49651",
           "tier": "papers"
         },
         {
-          "source_id": "arxiv-query-10",
-          "name": "arXiv · 具身智能与VLA",
-          "url": "https://arxiv.org/abs/2612.48731",
+          "source_id": "arxiv-cat-cs-sd",
+          "name": "arXiv cs.SD",
+          "url": "https://arxiv.org/abs/2612.49651",
           "tier": "papers"
         },
         {
-          "source_id": "arxiv-cat-cs-ro",
-          "name": "arXiv cs.RO",
-          "url": "https://arxiv.org/abs/2612.48731",
+          "source_id": "arxiv-cat-cs-lg",
+          "name": "arXiv cs.LG",
+          "url": "https://arxiv.org/abs/2612.49651",
           "tier": "papers"
         }
       ]
     },
     {
-      "id": "P004",
-      "direction": "智能体与评测",
-      "sub_direction": "GUI与多智能体",
-      "title": "Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use",
-      "title_zh": "Youtu-VL-GUI：面向高性能电脑操作的紧凑纯GUI智能体",
-      "problem": "通用电脑操作智能体依赖大模型，推理成本高，难以在本地桌面环境部署。",
-      "method": "提出 Youtu-VL-GUI，一个紧凑的纯 GUI 智能体，仅通过截图、鼠标和键盘在 macOS、Windows、Ubuntu 上执行任务。",
-      "key_result": "摘要称其为开源紧凑 GUI-only 电脑操作智能体，可跨三大桌面系统纯视觉操作；未报告具体成功率。",
-      "takeaway": "纯 GUI 路线可用小模型落地，但要验证跨系统泛化和长程稳定性。",
+      "id": "P016",
+      "direction": "自进化与后训练",
+      "sub_direction": "RL后训练与测试时扩展",
+      "title": "When RLVR Sharpens and SFT Expands: Reliability, Coverage, and Boundaries in Small Math Models",
+      "title_zh": "RLVR 磨尖、SFT 铺开：小数学模型的可靠性、覆盖度与边界",
+      "problem": "RL 提高数学准确率时，模型是在学会新题，还是把熟悉的题做对得更多？这决定 RL 能信任地带来什么。",
+      "method": "把准确率拆成可靠性与覆盖度两个分量，在小规模数学模型上对比 RLVR 与 SFT 训练前后的题目级表现变化。",
+      "key_result": "分析显示 RL 主要提升已掌握题型的解答可靠性，覆盖新题的扩展更多来自 SFT；摘要未给出具体数值。",
+      "takeaway": "评估后训练别只看单点准确率，要把可靠性与覆盖度分开报告。",
       "rating": 5,
       "is_must_read": true,
-      "arxiv_id": "2612.48633",
+      "arxiv_id": "2612.49359",
       "authors": [
-        "Zhixiang Wei",
-        "Yongxiang Hua",
-        "Yunhang Shen",
-        "Zhangquan Chen",
-        "Mingkong Tang",
-        "Haodong Lin"
+        "Tusher Bhomik",
+        "Soumik Bhattacharjee"
       ],
-      "primary_url": "https://huggingface.co/papers/2612.48633",
-      "primary_source": "HF Daily Papers",
-      "heat_badge": "39 upvotes",
-      "resonance_count": 3,
+      "primary_url": "https://arxiv.org/abs/2612.49359",
+      "primary_source": "arXiv · RL后训练与TTS",
+      "resonance_count": 2,
       "focus_hits": [
-        "GUI与多智能体"
+        "智能体评测与基准",
+        "Agent记忆与RAG",
+        "RL后训练与测试时扩展"
       ],
       "sources": [
         {
-          "source_id": "hf-papers",
-          "name": "HF Daily Papers",
-          "url": "https://huggingface.co/papers/2612.48633",
-          "heat": 39,
-          "heat_unit": "upvotes",
+          "source_id": "arxiv-query-3",
+          "name": "arXiv · RL后训练与TTS",
+          "url": "https://arxiv.org/abs/2612.49359",
           "tier": "papers"
         },
         {
-          "source_id": "arxiv-query-4",
-          "name": "arXiv · GUI与多智能体",
-          "url": "https://arxiv.org/abs/2612.48633",
+          "source_id": "arxiv-cat-cs-cl",
+          "name": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.49359",
           "tier": "papers"
-        },
+        }
+      ]
+    },
+    {
+      "id": "P025",
+      "direction": "自进化与后训练",
+      "sub_direction": "自进化与自我改进",
+      "title": "CREST: Self-Evolving LLMs via Reference-Solution-Free Optimization Environments",
+      "title_zh": "CREST：无参考答案环境下的自进化",
+      "problem": "递归自我改进要让模型自己出题，但题目验证依赖答案键，模型只能练自己已经会的问题。",
+      "method": "CREST 使用不需要参考答案的优化环境提供反馈：模型自生成问题，环境本身给出可验证的提升信号，绕开答案键依赖。",
+      "key_result": "摘要未给出具体数字，核心验证是去掉参考答案依赖后仍能形成驱动自我改进的反馈闭环。",
+      "takeaway": "自进化的关键不在生成题目，而在不依赖金标的可验证环境。",
+      "rating": 5,
+      "is_must_read": true,
+      "arxiv_id": "2612.47817",
+      "authors": [
+        "Kevin Phuong"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.47817",
+      "primary_source": "arXiv · 自进化与RSI",
+      "resonance_count": 1,
+      "focus_hits": [
+        "自进化与自我改进"
+      ],
+      "sources": [
         {
-          "source_id": "arxiv-query-7",
-          "name": "arXiv · 推理加速与系统",
-          "url": "https://arxiv.org/abs/2612.48633",
+          "source_id": "arxiv-query-2",
+          "name": "arXiv · 自进化与RSI",
+          "url": "https://arxiv.org/abs/2612.47817",
           "tier": "papers"
         }
       ]
@@ -290,51 +259,46 @@
   ],
   "paper_trends": [
     {
-      "title": "全双工音视频走向数据与流式因果训练",
-      "body": "P002 用 27k 小时音视频全双工对话和流式因果视觉-语音 rollout 补数据缺口，P017 则把流式音频编码器、7.9B MoE Thinker（1.3B 激活）与流式解码器拼成语音到语音系统。两者指向同一工程判断：全双工能力先受限于带时间对齐的交互数据，再受限于流式编解码与低激活推理。",
+      "title": "全双工音视频对话补数据与推理深度",
+      "body": "全双工 omni 的短板正从架构转向数据构造与推理深度。P001 用流式因果视觉-语音 rollout 造出 27k 小时音视频对话数据，把语音与演化视觉场景的连续对齐写进数据生成规则；P019 从模型侧下手，把循环语言模型的共享层重复计算折叠进实时对话，既加深隐式推理又不拖慢说话节奏。两条路线合起来说明：全双工的能力上限取决于数据是否保留因果时序、以及推理能否在延迟预算内完成，而不是参数规模。",
       "evidence_ids": [
-        "P002",
-        "P017"
-      ]
-    },
-    {
-      "title": "具身智能从成功率转向运动质量与记忆",
-      "body": "P005 以 RoboMME 零样本差距说明开源 VLM 缺记忆与推理，P001 直指人形全身操作的动作僵硬与轨迹偏离；P003 把世界重建为可执行代码来补物理交互，P009 用物理-生成交错模拟器预测操作未来。共同点是评价与训练都开始覆盖运动连续性、记忆和物理一致性，而不只看单步成功。",
-      "evidence_ids": [
-        "P005",
         "P001",
-        "P003",
-        "P009"
+        "P019"
       ]
     },
     {
-      "title": "自进化从自产数据转向无参考验证",
-      "body": "P007 用代码-视频递归自进化解决欠跟随/过跟随，P033 用无参考答案的优化环境给自生成问题提供反馈，P047 强调 VLA 在演示外继续进化时要保留已有能力，P060 则尝试把审慎思考的验证计算编译进权重以实现零标签自进化。演进方向是把“谁来判对”从人工答案键转为环境反馈与训练内化。",
+      "title": "评测搬进动态时序环境并倒逼实时执行",
+      "body": "智能体评测正在离开静态快照。P008 把对象换成真实专业音视频工作流，要求端到端地听、看与调用工具；P076 指出浏览器基准假设的静态 Web 已不存在，把异步请求、持久连接与时序演化状态纳入环境；P005 从执行侧回应：每次点击前生成推理链太慢，改用快慢双速框架，一侧直接预测动作，一侧保留推理路径。共同指向是评测必须包含状态演化与时间预算，否则高分不可迁移。",
       "evidence_ids": [
-        "P007",
-        "P033",
-        "P047",
-        "P060"
-      ]
-    },
-    {
-      "title": "智能体评测落到真实工作流与执行前检查",
-      "body": "P006 把评测推到专业音视频工作流，P008 分离工具调用前二次检查的时机与信息内容，P004 与 P011 则把 GUI 智能体压到纯截图/键鼠和双速执行。评测重点从单轮答题转向端到端流程、执行延迟和动作前校验，工程上更接近真实部署。",
-      "evidence_ids": [
-        "P006",
         "P008",
-        "P004",
-        "P011"
+        "P076",
+        "P005"
       ]
     },
     {
-      "title": "安全攻防聚焦语音深伪与注入清洗器反制",
-      "body": "P013 用冻结 SSL 编码器的白化表示构造声码器轴来抓语音深伪，P087 把多比特水印的纠错恢复与采样联合设计，P012 针对印度语种越狱做策略几何与失效关闭路由，P089 则展示删除式注入清洗器会删掉任务必需事实。共同趋势是防御从加过滤器转向处理跨语种对齐、删改副作用与可恢复水印。",
+      "title": "RL 后训练收益被拆解与审计",
+      "body": "对 RLVR 的追问从“涨多少”变成“涨在哪”。P016 把数学准确率拆成可靠性与覆盖度，发现 RL 更多是让模型把已掌握题型做对得更稳，覆盖新题仍靠 SFT；P045 进一步指出把题目塞进 chat 模板、在未学对话的基座模型上训练会虚增报告增益；P053 试探替代方案，用推理时的审议式计算替代金标验证器，把验证算力编译进权重。工程含义是后训练报告需分离模板效应、能力分量与验证来源。",
       "evidence_ids": [
-        "P013",
-        "P087",
+        "P016",
+        "P045",
+        "P053"
+      ]
+    },
+    {
+      "title": "智能体记忆走向约束化与轻量化",
+      "body": "记忆不再被当成向量库越大越好。P056 把长期对话记忆写成预算受限的检索问题，用免 LLM 的稀疏检索找回语义不相似但真正关键的证据；P012 处理记忆写入本身：反复自我反馈会让看似有用的经验毒化决策，因此要在信息受限下决定写、改还是丢；P018 在视频世界模型里用 surfel 锚定表面，替代易错的 3D 近邻关联。三篇的共同点是为记忆加结构与约束，而不是加大容量。",
+      "evidence_ids": [
+        "P056",
         "P012",
-        "P089"
+        "P018"
+      ]
+    },
+    {
+      "title": "推理引擎实现审计与智能体成本套利",
+      "body": "系统侧两条线：正确性与成本。P047 对滑窗注意力与 attention sink 做跨层实证审计，发现工程缺陷多出现在内核之外的 KV 缓存管理与投机解码路径，提示稀疏注意力上线前要做一致性检查；P029 在智能体服务里做非对称测试时扩展，按回合把请求分给前沿模型或小模型，用混合路由压低单任务成本。二者互补：一边保证省下来的算力没算错，一边决定哪些回合值得花前沿模型的 token。",
+      "evidence_ids": [
+        "P047",
+        "P029"
       ]
     }
   ],
@@ -348,66 +312,15 @@
   ],
   "papers": [
     {
-      "id": "P004",
-      "direction": "智能体与评测",
-      "sub_direction": "GUI与多智能体",
-      "title": "Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use",
-      "title_zh": "Youtu-VL-GUI：面向高性能电脑操作的紧凑纯GUI智能体",
-      "problem": "通用电脑操作智能体依赖大模型，推理成本高，难以在本地桌面环境部署。",
-      "method": "提出 Youtu-VL-GUI，一个紧凑的纯 GUI 智能体，仅通过截图、鼠标和键盘在 macOS、Windows、Ubuntu 上执行任务。",
-      "key_result": "摘要称其为开源紧凑 GUI-only 电脑操作智能体，可跨三大桌面系统纯视觉操作；未报告具体成功率。",
-      "takeaway": "纯 GUI 路线可用小模型落地，但要验证跨系统泛化和长程稳定性。",
-      "rating": 5,
-      "is_must_read": true,
-      "arxiv_id": "2612.48633",
-      "authors": [
-        "Zhixiang Wei",
-        "Yongxiang Hua",
-        "Yunhang Shen",
-        "Zhangquan Chen",
-        "Mingkong Tang",
-        "Haodong Lin"
-      ],
-      "primary_url": "https://huggingface.co/papers/2612.48633",
-      "primary_source": "HF Daily Papers",
-      "heat_badge": "39 upvotes",
-      "resonance_count": 3,
-      "focus_hits": [
-        "GUI与多智能体"
-      ],
-      "sources": [
-        {
-          "source_id": "hf-papers",
-          "name": "HF Daily Papers",
-          "url": "https://huggingface.co/papers/2612.48633",
-          "heat": 39,
-          "heat_unit": "upvotes",
-          "tier": "papers"
-        },
-        {
-          "source_id": "arxiv-query-4",
-          "name": "arXiv · GUI与多智能体",
-          "url": "https://arxiv.org/abs/2612.48633",
-          "tier": "papers"
-        },
-        {
-          "source_id": "arxiv-query-7",
-          "name": "arXiv · 推理加速与系统",
-          "url": "https://arxiv.org/abs/2612.48633",
-          "tier": "papers"
-        }
-      ]
-    },
-    {
-      "id": "P011",
+      "id": "P005",
       "direction": "智能体与评测",
       "sub_direction": "GUI与多智能体",
       "title": "SkyCUA: Towards Real-Time Computer-Use Agents",
-      "title_zh": "SkyCUA：面向实时电脑操作智能体的双速框架",
-      "problem": "计算机操作智能体每步点击前生成推理链，会拖慢执行，难以满足实时交互。",
-      "method": "SkyCUA 采用双速框架，在保留推理的同时学习直接动作预测，减少逐动作显式推理的延迟。",
-      "key_result": "摘要提出面向实时 CUA 的双速框架，强调直接动作预测；未给出具体加速比或任务成功率。",
-      "takeaway": "CUA 工程应把慢思考与快执行拆开，按动作阶段路由。",
+      "title_zh": "SkyCUA：面向实时计算机使用代理的双速框架",
+      "problem": "计算机使用代理每次点击前都生成完整推理链，串行延迟高，难以满足实时交互要求。",
+      "method": "SkyCUA 采用双速框架：一侧学习直接动作预测以跳过逐步推理，另一侧保留推理路径，在保留推理能力的前提下压缩截图到动作的延迟。",
+      "key_result": "摘要未给出具体数值，核心验证是双速设计在保留推理的前提下缩短每次点击前的执行时间。",
+      "takeaway": "计算机使用代理的瓶颈常在延迟而非推理，快慢双路径是可复用的工程解。",
       "rating": 4,
       "is_must_read": false,
       "arxiv_id": "2612.48821",
@@ -422,7 +335,7 @@
       "primary_url": "https://huggingface.co/papers/2612.48821",
       "code_url": "https://github.com/Accio-org/SkyCUA",
       "primary_source": "HF Daily Papers",
-      "heat_badge": "47 upvotes",
+      "heat_badge": "50 upvotes",
       "resonance_count": 2,
       "focus_hits": [
         "视觉生成与世界模型"
@@ -432,7 +345,7 @@
           "source_id": "hf-papers",
           "name": "HF Daily Papers",
           "url": "https://huggingface.co/papers/2612.48821",
-          "heat": 47,
+          "heat": 50,
           "heat_unit": "upvotes",
           "tier": "papers"
         },
@@ -445,15 +358,15 @@
       ]
     },
     {
-      "id": "P006",
+      "id": "P008",
       "direction": "智能体与评测",
       "sub_direction": "智能体评测与基准",
       "title": "Omni Agents' Last Exam",
-      "title_zh": "Omni Agents' Last Exam：真实专业音视频工作流评测",
-      "problem": "多模态智能体能否独立完成真实专业音视频工作流，缺少系统化评测。",
-      "method": "构建 Omni Agents' Last Exam 基准，覆盖联合音视频感知与工具执行的专业工作流任务。",
-      "key_result": "摘要指出模型独立完成真实专业音视频工作流的能力尚未被充分探索，基准用于暴露该缺口。",
-      "takeaway": "音视频智能体评测要从单点感知走向端到端专业工作流。",
+      "title_zh": "Omni Agents' Last Exam：真实专业音视频工作流基准",
+      "problem": "多模态模型与智能体在音视频联合感知和工具执行上进步快，但能否独立完成真实专业音视频工作流尚不清楚。",
+      "method": "构建面向真实专业音视频工作流的评测基准，要求智能体自主完成需要联合听、看与工具执行的端到端任务。",
+      "key_result": "摘要未列出具体分数，核心结论是当前多模态智能体独立完成真实专业音视频工作流的能力仍未被系统刻画。",
+      "takeaway": "评测应从问答转向完整专业工作流，才能暴露工具执行与长链协同的短板。",
       "rating": 5,
       "is_must_read": true,
       "arxiv_id": "2612.48994",
@@ -468,8 +381,8 @@
       "primary_url": "https://huggingface.co/papers/2612.48994",
       "code_url": "https://github.com/NJU-LINK/OmniALE",
       "primary_source": "HF Daily Papers",
-      "heat_badge": "85 upvotes",
-      "resonance_count": 2,
+      "heat_badge": "93 upvotes",
+      "resonance_count": 1,
       "focus_hits": [
         "GUI与多智能体",
         "视觉生成与世界模型",
@@ -480,76 +393,65 @@
           "source_id": "hf-papers",
           "name": "HF Daily Papers",
           "url": "https://huggingface.co/papers/2612.48994",
-          "heat": 85,
+          "heat": 93,
           "heat_unit": "upvotes",
-          "tier": "papers"
-        },
-        {
-          "source_id": "arxiv-cat-cs-cv",
-          "name": "arXiv cs.CV",
-          "url": "https://arxiv.org/abs/2612.48994",
           "tier": "papers"
         }
       ]
     },
     {
-      "id": "P008",
+      "id": "P076",
       "direction": "智能体与评测",
       "sub_direction": "智能体评测与基准",
-      "title": "When a Second Look Helps Tool-Using Agents: Timing and Information in Pre-Execution Checks",
-      "title_zh": "二次检查何时有帮助：工具智能体的时机与信息",
-      "problem": "工具调用智能体执行前常做二次检查，但端到端评测说不清何时有效、该看什么信息。",
-      "method": "设计受控实验，把预执行二次检查的时机与信息内容分开，在五个开源模型上比较效果。",
-      "key_result": "摘要称通过五个开源模型的受控实验分离时机与信息两个问题；具体增益未在摘要给出。",
-      "takeaway": "预执行检查不是越早越好，要按错误类型设计触发时机与输入信息。",
+      "title": "FullStackArena: Evaluating Browser Agents in Dynamic and Temporally Evolving Full-Stack Environments",
+      "title_zh": "FullStackArena：动态与时序演化全栈环境中的浏览器代理评测",
+      "problem": "现有浏览器代理基准多假设静态网页架构，与依赖异步请求、持久通信和时序状态的真实 Web 脱节。",
+      "method": "搭建动态、有状态、随时间演化的全栈 Web 环境，在其中评测浏览器代理对异步请求、持久服务通信与时序条件的处理。",
+      "key_result": "摘要未给出具体通过率，重点在于把异步请求、持久连接与时序状态纳入评测协议，改变了静态网页基准的假设。",
+      "takeaway": "浏览器代理评测要跟上真实 Web 的状态与时序，否则分数不可迁移。",
       "rating": 4,
       "is_must_read": false,
-      "arxiv_id": "2612.48948",
+      "arxiv_id": "2612.49404",
       "authors": [
-        "Yiming Liu",
-        "Ziyue Zhang",
-        "Kepeng Zhou",
-        "Xin Yu",
-        "Chongle Pan",
-        "Jie Cao"
+        "Jiaheng Lu",
+        "Xian Wang",
+        "Chuyue Wang",
+        "Shrishti Roy",
+        "Colin Zhao",
+        "Sidharth Sankhe"
       ],
-      "primary_url": "https://arxiv.org/abs/2612.48948",
-      "primary_source": "arXiv · GUI与多智能体",
-      "resonance_count": 3,
+      "primary_url": "https://arxiv.org/abs/2612.49404",
+      "primary_source": "arXiv cs.AI",
+      "resonance_count": 2,
       "focus_hits": [
+        "GUI与多智能体",
         "智能体评测与基准"
       ],
       "sources": [
         {
-          "source_id": "arxiv-query-4",
-          "name": "arXiv · GUI与多智能体",
-          "url": "https://arxiv.org/abs/2612.48948",
-          "tier": "papers"
-        },
-        {
-          "source_id": "arxiv-cat-cs-se",
-          "name": "arXiv cs.SE",
-          "url": "https://arxiv.org/abs/2612.48948",
+          "source_id": "arxiv-cat-cs-ai",
+          "name": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.49404",
           "tier": "papers"
         },
         {
           "source_id": "arxiv-cat-cs-cl",
           "name": "arXiv cs.CL",
-          "url": "https://arxiv.org/abs/2612.48948",
+          "url": "https://arxiv.org/abs/2612.49404",
           "tier": "papers"
         }
       ]
     },
     {
-      "id": "P027",
+      "id": "P056",
       "direction": "智能体与评测",
       "sub_direction": "Agent记忆与RAG",
       "title": "SparseMem: LLM-Free Sparse Retrieval for Long-Term Conversational Agent Memory",
-      "title_zh": "SparseMem：无LLM的长期对话记忆稀疏检索",
-      "problem": "长期对话记忆检索中，证据未必与问题语义相似，稠密检索容易漏掉关键片段。",
-      "method": "SparseMem 用无 LLM 的稀疏检索选择长期记忆证据，把历史检索建模为预算约束下的稀疏匹配。",
-      "key_result": "摘要提出 LLM-free 稀疏检索框架，面向长时对话记忆的预算内检索；未报告具体基准数字。",
-      "takeaway": "记忆检索不必默认上大模型重排，稀疏信号与预算约束值得先验证。",
+      "title_zh": "SparseMem：长期对话记忆的免 LLM 稀疏检索",
+      "problem": "长期对话记忆可视为预算受限的检索，但关键证据未必与问题语义相似，语义检索容易漏召回。",
+      "method": "提出 SparseMem，用不含 LLM 的稀疏检索为长对话历史分配预算并选择证据，摆脱对语义相似度与模型生成的依赖。",
+      "key_result": "摘要未给出具体指标，核心验证是免 LLM 的稀疏检索在预算约束下能召回语义不相似的关键证据。",
+      "takeaway": "记忆系统的瓶颈是证据定位而非模型规模，轻量稀疏检索值得作为基线。",
       "rating": 4,
       "is_must_read": false,
       "arxiv_id": "2612.47959",
@@ -560,7 +462,7 @@
       ],
       "primary_url": "https://arxiv.org/abs/2612.47959",
       "primary_source": "arXiv · 记忆与高级RAG",
-      "resonance_count": 2,
+      "resonance_count": 1,
       "focus_hits": [
         "Agent记忆与RAG"
       ],
@@ -570,67 +472,101 @@
           "name": "arXiv · 记忆与高级RAG",
           "url": "https://arxiv.org/abs/2612.47959",
           "tier": "papers"
-        },
-        {
-          "source_id": "arxiv-cat-cs-ir",
-          "name": "arXiv cs.IR",
-          "url": "https://arxiv.org/abs/2612.47959",
-          "tier": "papers"
         }
       ]
     },
     {
-      "id": "P007",
-      "direction": "自进化与后训练",
-      "sub_direction": "自进化与自我改进",
-      "title": "Reelvolve: Recursively Self-Evolving Code-Video Agents",
-      "title_zh": "Reelvolve：递归自进化的代码-视频智能体",
-      "problem": "代码-视频智能体中代码与视频模型协作存在欠跟随与过跟随，代理视频难以稳定指导生成。",
-      "method": "Reelvolve 用递归自进化代码-视频智能体，通过 3D 程序布景并渲染代理视频来指导视频基础模型。",
-      "key_result": "摘要称方法针对欠跟随/过跟随双问题做递归自进化；具体评测指标未在摘要给出。",
-      "takeaway": "代码与生成视频的闭环可自产训练信号，关键在控制跟随强度。",
-      "rating": 5,
-      "is_must_read": true,
-      "arxiv_id": "2612.45391",
+      "id": "P012",
+      "direction": "智能体与评测",
+      "sub_direction": "Agent记忆与RAG",
+      "title": "Information-Constrained Memory Evolution for Self-Improving Language Agents",
+      "title_zh": "信息受限的记忆演化：让语言智能体选择性改记忆",
+      "problem": "外部记忆让智能体免重训地积累经验，但看似有用的经验会伤害决策，反复自我反馈还容易过拟合。",
+      "method": "把记忆编辑建模为受信息约束的决策：在有限反馈信息下判断哪些经验该写入、改写或丢弃，使记忆演化真正改善决策。",
+      "key_result": "摘要未给出具体数值，核心结论是并非所有经验写入都有益，需要显式信息约束来筛选记忆编辑。",
+      "takeaway": "记忆写入要像特征选择一样设约束，否则自我反馈会把噪声固化成策略。",
+      "rating": 4,
+      "is_must_read": false,
+      "arxiv_id": "2612.49604",
       "authors": [
-        "Merrick Lei",
-        "Yujia Zhang",
-        "Longbin Ji",
-        "Kaifei Wang",
-        "Xiaodi Li",
-        "Le Wang"
+        "Yiyi Lu",
+        "Jiayi Qiu",
+        "Wanru Shao",
+        "Ruihan Zhu",
+        "Saisai Hu",
+        "Xander Zhang"
       ],
-      "primary_url": "https://huggingface.co/papers/2612.45391",
-      "code_url": "https://github.com/merrick-lei/reelvolve",
-      "primary_source": "HF Daily Papers",
-      "heat_badge": "75 upvotes",
-      "resonance_count": 1,
+      "primary_url": "https://arxiv.org/abs/2612.49604",
+      "primary_source": "arXiv · 自进化与RSI",
+      "resonance_count": 2,
       "focus_hits": [
-        "自进化与自我改进"
+        "Agent记忆与RAG"
       ],
       "sources": [
         {
-          "source_id": "hf-papers",
-          "name": "HF Daily Papers",
-          "url": "https://huggingface.co/papers/2612.45391",
-          "heat": 75,
-          "heat_unit": "upvotes",
+          "source_id": "arxiv-query-2",
+          "name": "arXiv · 自进化与RSI",
+          "url": "https://arxiv.org/abs/2612.49604",
+          "tier": "papers"
+        },
+        {
+          "source_id": "arxiv-cat-cs-lg",
+          "name": "arXiv cs.LG",
+          "url": "https://arxiv.org/abs/2612.49604",
           "tier": "papers"
         }
       ]
     },
     {
-      "id": "P033",
+      "id": "P084",
+      "direction": "智能体与评测",
+      "sub_direction": "AI编程与软件工程",
+      "title": "Framed or Unframed? What D-POAF Adds to AI Coding Agents: Context, Traceability and Governed Adaptation",
+      "title_zh": "D-POAF：为 AI 编程代理补上上下文、可追溯与受控适配",
+      "problem": "AI 编程代理能从简报直接产出可运行代码，但组织还需要可追溯的决策、验证记录与受控的适配过程。",
+      "method": "把编程代理流程拆成 D-POAF 四个阶段，在自建的两个 Python 项目上以冻结条件评估其上下文组织、决策留痕与受控改动。",
+      "key_result": "摘要未给出具体数值，验证重点是四阶段流程能留下可审计的决策与验证记录，而不只是交出代码。",
+      "takeaway": "工程落地看重可追溯的决策链，代理流程应把记录与治理当一等公民。",
+      "rating": 3,
+      "is_must_read": false,
+      "arxiv_id": "2612.49169",
+      "authors": [
+        "Azzeddine Ihsine",
+        "Sara Ihsine"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.49169",
+      "primary_source": "arXiv · GUI与多智能体",
+      "resonance_count": 2,
+      "focus_hits": [
+        "AI编程与软件工程"
+      ],
+      "sources": [
+        {
+          "source_id": "arxiv-query-4",
+          "name": "arXiv · GUI与多智能体",
+          "url": "https://arxiv.org/abs/2612.49169",
+          "tier": "papers"
+        },
+        {
+          "source_id": "arxiv-cat-cs-se",
+          "name": "arXiv cs.SE",
+          "url": "https://arxiv.org/abs/2612.49169",
+          "tier": "papers"
+        }
+      ]
+    },
+    {
+      "id": "P025",
       "direction": "自进化与后训练",
       "sub_direction": "自进化与自我改进",
       "title": "CREST: Self-Evolving LLMs via Reference-Solution-Free Optimization Environments",
-      "title_zh": "CREST：无参考解优化环境中的自进化LLM",
-      "problem": "自生成训练问题缺少答案键时，递归自改进难以获得可靠反馈，扩展受限于已知问题。",
-      "method": "CREST 构建不依赖参考答案的优化环境，让模型在自生成问题上通过环境反馈持续自我改进。",
-      "key_result": "摘要提出无参考解优化环境以支持 LLM 自进化；未给出具体提升数值。",
-      "takeaway": "把验证从答案匹配转到环境可执行反馈，是自进化扩展的关键。",
-      "rating": 4,
-      "is_must_read": false,
+      "title_zh": "CREST：无参考答案环境下的自进化",
+      "problem": "递归自我改进要让模型自己出题，但题目验证依赖答案键，模型只能练自己已经会的问题。",
+      "method": "CREST 使用不需要参考答案的优化环境提供反馈：模型自生成问题，环境本身给出可验证的提升信号，绕开答案键依赖。",
+      "key_result": "摘要未给出具体数字，核心验证是去掉参考答案依赖后仍能形成驱动自我改进的反馈闭环。",
+      "takeaway": "自进化的关键不在生成题目，而在不依赖金标的可验证环境。",
+      "rating": 5,
+      "is_must_read": true,
       "arxiv_id": "2612.47817",
       "authors": [
         "Kevin Phuong"
@@ -651,52 +587,127 @@
       ]
     },
     {
-      "id": "P047",
+      "id": "P004",
       "direction": "自进化与后训练",
       "sub_direction": "自进化与自我改进",
-      "title": "Keep What You Know, Fix As You Go: Evolving Vision-Language-Action Models Beyond Demonstrations",
-      "title_zh": "Keep What You Know, Fix As You Go：VLA演示外自进化",
-      "problem": "把可验证结果奖励的自训练直接用于 VLA 递归自改进，容易丢失已有操作能力。",
-      "method": "提出在演示数据之外继续进化的 VLA 自训练方法，强调保留已有知识并逐步修正。",
-      "key_result": "摘要称面向通用 VLA 的递归自改进，在演示之外用结果奖励训练；未报告任务成功率。",
-      "takeaway": "具身自进化要先解决灾难性遗忘，再谈在线自我提升。",
+      "title": "Reelvolve: Recursively Self-Evolving Code-Video Agents",
+      "title_zh": "Reelvolve：递归自进化的代码-视频代理",
+      "problem": "代码-视频代理用 3D 程序搭景并渲染代理视频来引导视频模型，但两者协作存在欠遵循与过遵循两种失效。",
+      "method": "让代码代理与视频模型递归自进化：互相以对方输出为反馈迭代修改，同时针对指令欠遵循与过度约束两类失真做修正。",
+      "key_result": "摘要未给出具体数值，核心结论是递归自进化能同时缓解欠遵循与过遵循这两类协作失效。",
+      "takeaway": "多模型协作要设双向反馈回路，把过约束和欠约束都当作可迭代误差。",
       "rating": 4,
       "is_must_read": false,
-      "arxiv_id": "2612.46774",
+      "arxiv_id": "2612.45391",
       "authors": [
-        "Mingxi Jiang",
-        "Zikang Chen",
-        "Xinran Yu",
-        "Yasutaka Narazaki",
-        "Ziying Song"
+        "Merrick Lei",
+        "Yujia Zhang",
+        "Longbin Ji",
+        "Kaifei Wang",
+        "Xiaodi Li",
+        "Le Wang"
       ],
-      "primary_url": "https://arxiv.org/abs/2612.46774",
-      "primary_source": "arXiv · 自进化与RSI",
+      "primary_url": "https://huggingface.co/papers/2612.45391",
+      "code_url": "https://github.com/merrick-lei/reelvolve",
+      "primary_source": "HF Daily Papers",
+      "heat_badge": "79 upvotes",
       "resonance_count": 1,
       "focus_hits": [
-        "自进化与自我改进",
-        "视觉生成与世界模型",
-        "具身智能与VLA"
+        "自进化与自我改进"
       ],
       "sources": [
         {
-          "source_id": "arxiv-query-2",
-          "name": "arXiv · 自进化与RSI",
-          "url": "https://arxiv.org/abs/2612.46774",
+          "source_id": "hf-papers",
+          "name": "HF Daily Papers",
+          "url": "https://huggingface.co/papers/2612.45391",
+          "heat": 79,
+          "heat_unit": "upvotes",
           "tier": "papers"
         }
       ]
     },
     {
-      "id": "P060",
+      "id": "P016",
+      "direction": "自进化与后训练",
+      "sub_direction": "RL后训练与测试时扩展",
+      "title": "When RLVR Sharpens and SFT Expands: Reliability, Coverage, and Boundaries in Small Math Models",
+      "title_zh": "RLVR 磨尖、SFT 铺开：小数学模型的可靠性、覆盖度与边界",
+      "problem": "RL 提高数学准确率时，模型是在学会新题，还是把熟悉的题做对得更多？这决定 RL 能信任地带来什么。",
+      "method": "把准确率拆成可靠性与覆盖度两个分量，在小规模数学模型上对比 RLVR 与 SFT 训练前后的题目级表现变化。",
+      "key_result": "分析显示 RL 主要提升已掌握题型的解答可靠性，覆盖新题的扩展更多来自 SFT；摘要未给出具体数值。",
+      "takeaway": "评估后训练别只看单点准确率，要把可靠性与覆盖度分开报告。",
+      "rating": 5,
+      "is_must_read": true,
+      "arxiv_id": "2612.49359",
+      "authors": [
+        "Tusher Bhomik",
+        "Soumik Bhattacharjee"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.49359",
+      "primary_source": "arXiv · RL后训练与TTS",
+      "resonance_count": 2,
+      "focus_hits": [
+        "智能体评测与基准",
+        "Agent记忆与RAG",
+        "RL后训练与测试时扩展"
+      ],
+      "sources": [
+        {
+          "source_id": "arxiv-query-3",
+          "name": "arXiv · RL后训练与TTS",
+          "url": "https://arxiv.org/abs/2612.49359",
+          "tier": "papers"
+        },
+        {
+          "source_id": "arxiv-cat-cs-cl",
+          "name": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.49359",
+          "tier": "papers"
+        }
+      ]
+    },
+    {
+      "id": "P045",
+      "direction": "自进化与后训练",
+      "sub_direction": "RL后训练与测试时扩展",
+      "title": "Derail, Then Repair: How a Chat Template Inflates Reported RL Gains in Math Language Models",
+      "title_zh": "先脱轨再修复：chat 模板如何虚增数学模型的 RL 收益",
+      "problem": "RLVR 数学训练常在从未学过对话的基座模型上、把题目塞进 chat 模板，这可能让报告增益失真。",
+      "method": "通过脱轨与修复的对照分析，检验 chat 模板引入的格式变化对 RL 收益测量与模型行为的影响。",
+      "key_result": "指出不加区分地用 chat 模板包裹基座模型会虚增 RL 报告的数学收益，需把模板效应单独分离。",
+      "takeaway": "后训练报告的增益要先排查模板与格式伪影，否则结论会被协议污染。",
+      "rating": 4,
+      "is_must_read": false,
+      "arxiv_id": "2612.49352",
+      "authors": [
+        "Tusher Bhomik",
+        "Soumik Bhattacharjee"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.49352",
+      "primary_source": "arXiv · RL后训练与TTS",
+      "resonance_count": 1,
+      "focus_hits": [
+        "RL后训练与测试时扩展"
+      ],
+      "sources": [
+        {
+          "source_id": "arxiv-query-3",
+          "name": "arXiv · RL后训练与TTS",
+          "url": "https://arxiv.org/abs/2612.49352",
+          "tier": "papers"
+        }
+      ]
+    },
+    {
+      "id": "P053",
       "direction": "自进化与后训练",
       "sub_direction": "RL后训练与测试时扩展",
       "title": "Can Deliberative Thinking Replace Ground-Truth Verifiers? Compiling Verification Compute into Weights for Zero-Label Self-Evolution",
-      "title_zh": "审慎思考能否替代真值验证器：零标签自进化",
-      "problem": "RLVR 依赖标准答案或单测沙箱，零标签场景下推理自进化难以规模化。",
-      "method": "研究用审慎思考替代真值验证器，把验证计算编译进权重，实现零标签自进化。",
-      "key_result": "摘要提出零标签自进化思路，探讨审慎思考能否替代真值验证；具体效果未在摘要报告。",
-      "takeaway": "把验证成本前置到训练权重，可能降低对标注与沙箱的依赖。",
+      "title_zh": "审议式思考能否替代金标验证器",
+      "problem": "RLVR 依赖标准答案或单测沙箱提供奖励，缺少可验证标签的场景难以自我进化。",
+      "method": "尝试用推理时的审议式计算替代外部验证器，把验证算力编译进权重，实现零标签条件下的自我进化。",
+      "key_result": "摘要未给出具体指标，核心验证是审议式验证在不依赖金标答案时能否提供可用的训练信号。",
+      "takeaway": "若验证算力可转化为权重，零标签自进化就能绕开人工金标的瓶颈。",
       "rating": 4,
       "is_must_read": false,
       "arxiv_id": "2612.48423",
@@ -723,259 +734,15 @@
       ]
     },
     {
-      "id": "P035",
-      "direction": "自进化与后训练",
-      "sub_direction": "RL后训练与测试时扩展",
-      "title": "QMimic: Simple and Fast Humanoid Motion Tracking with Model-Free Off-Policy Reinforcement Learning",
-      "title_zh": "QMimic：无模型离策略RL的人形运动跟踪",
-      "problem": "人形机器人全身运动跟踪策略训练慢，现有方法常依赖世界模型或可微仿真器反传。",
-      "method": "QMimic 用无模型离策略强化学习直接训练单一策略，跟踪超过 10 万条人形运动。",
-      "key_result": "摘要称单策略可跟踪 10 万+人形运动，并在单 GPU 上数分钟内完成训练。",
-      "takeaway": "无模型离策略 RL 在规模化运动跟踪上仍具性价比，不必默认上可微仿真。",
-      "rating": 4,
-      "is_must_read": false,
-      "arxiv_id": "2612.49114",
-      "authors": [
-        "Thomas Bi",
-        "Carmelo Sferrazza",
-        "Raffaello D'Andrea"
-      ],
-      "primary_url": "https://arxiv.org/abs/2612.49114",
-      "primary_source": "arXiv · 具身智能与VLA",
-      "resonance_count": 3,
-      "focus_hits": [
-        "RL后训练与测试时扩展",
-        "视觉生成与世界模型",
-        "具身智能与VLA"
-      ],
-      "sources": [
-        {
-          "source_id": "arxiv-query-10",
-          "name": "arXiv · 具身智能与VLA",
-          "url": "https://arxiv.org/abs/2612.49114",
-          "tier": "papers"
-        },
-        {
-          "source_id": "arxiv-cat-cs-ro",
-          "name": "arXiv cs.RO",
-          "url": "https://arxiv.org/abs/2612.49114",
-          "tier": "papers"
-        },
-        {
-          "source_id": "arxiv-cat-cs-lg",
-          "name": "arXiv cs.LG",
-          "url": "https://arxiv.org/abs/2612.49114",
-          "tier": "papers"
-        }
-      ]
-    },
-    {
-      "id": "P005",
-      "direction": "多模态与具身",
-      "sub_direction": "具身智能与VLA",
-      "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
-      "title_zh": "WoRV-0：从模拟演示学习带记忆与推理的原生机器人控制",
-      "problem": "开源 VLM 在需要记忆与推理的机器人任务上，零样本成功率远低于闭源前沿模型。",
-      "method": "WoRV-0 从模拟演示中学习原生机器人控制，把记忆与推理能力注入机器人策略。",
-      "key_result": "摘要引用 RoboMME 差距：GPT-6 Astra 零样本 92.1%，三个开源模型仅 2.6–18.5%。",
-      "takeaway": "开源机器人控制需补的不是接口，而是可迁移的记忆与推理训练数据。",
-      "rating": 5,
-      "is_must_read": true,
-      "arxiv_id": "2612.47164",
-      "authors": [
-        "Suhwan Choi",
-        "Jaeyoon Jung",
-        "Seonghu Jeon",
-        "Woojin Cheong",
-        "MinSeo Kim",
-        "Tongmin Kim"
-      ],
-      "primary_url": "https://huggingface.co/papers/2612.47164",
-      "code_url": "https://github.com/worv-ai/WoRV-0",
-      "primary_source": "HF Daily Papers",
-      "heat_badge": "103 upvotes",
-      "resonance_count": 1,
-      "focus_hits": [
-        "Agent记忆与RAG",
-        "视觉生成与世界模型",
-        "具身智能与VLA"
-      ],
-      "sources": [
-        {
-          "source_id": "hf-papers",
-          "name": "HF Daily Papers",
-          "url": "https://huggingface.co/papers/2612.47164",
-          "heat": 103,
-          "heat_unit": "upvotes",
-          "tier": "papers"
-        }
-      ]
-    },
-    {
       "id": "P001",
-      "direction": "多模态与具身",
-      "sub_direction": "具身智能与VLA",
-      "title": "AnthroVLA: Towards Human-Like Whole-Body Intelligence",
-      "title_zh": "AnthroVLA：面向类人全身智能的移动操作",
-      "problem": "人形机器人全身移动操作任务成功率提升，但真实动作僵硬、块间停顿且偏离规划轨迹。",
-      "method": "AnthroVLA 面向人形机器人的全身移动操作，强调类人运动连续性与规划轨迹执行，而非只看成功率。",
-      "key_result": "摘要指出已有系统在真实机器人上仍动作僵硬、块间停顿并偏离轨迹，AnthroVLA 针对这些现象；未给量化指标。",
-      "takeaway": "全身 VLA 评价应纳入运动平滑与轨迹一致性，不只看任务成功率。",
-      "rating": 4,
-      "is_must_read": false,
-      "arxiv_id": "2612.49157",
-      "authors": [
-        "Xuchuan Chen",
-        "Zekun Qi",
-        "Yintianrun Zhang",
-        "Ruixi Yu",
-        "Dairu Liu",
-        "Luyang Niu"
-      ],
-      "primary_url": "https://arxiv.org/abs/2612.49157",
-      "primary_source": "arXiv cs.AI",
-      "resonance_count": 4,
-      "focus_hits": [
-        "具身智能与VLA"
-      ],
-      "sources": [
-        {
-          "source_id": "arxiv-cat-cs-ai",
-          "name": "arXiv cs.AI",
-          "url": "https://arxiv.org/abs/2612.49157",
-          "tier": "papers"
-        },
-        {
-          "source_id": "arxiv-cat-cs-cv",
-          "name": "arXiv cs.CV",
-          "url": "https://arxiv.org/abs/2612.49157",
-          "tier": "papers"
-        },
-        {
-          "source_id": "arxiv-cat-cs-ro",
-          "name": "arXiv cs.RO",
-          "url": "https://arxiv.org/abs/2612.49157",
-          "tier": "papers"
-        },
-        {
-          "source_id": "arxiv-query-10",
-          "name": "arXiv · 具身智能与VLA",
-          "url": "https://arxiv.org/abs/2612.49157",
-          "tier": "papers"
-        }
-      ]
-    },
-    {
-      "id": "P003",
-      "direction": "多模态与具身",
-      "sub_direction": "视觉生成与世界模型",
-      "title": "VisionCoder: Reinforcing Physical Understanding by Reconstructing the World as Executable Code",
-      "title_zh": "VisionCoder：把世界重建为可执行代码以强化物理理解",
-      "problem": "多模态大模型物理理解有两条路线：物理问答缺交互，机器人智能体训练难扩展。",
-      "method": "VisionCoder 把世界重建为可执行代码，用代码执行反馈强化 MLLM 的物理理解。",
-      "key_result": "摘要提出以可执行代码重建世界来强化物理理解；未报告具体基准分数。",
-      "takeaway": "可执行代码是连接物理理解与推理验证的中间表示。",
-      "rating": 5,
-      "is_must_read": true,
-      "arxiv_id": "2612.48731",
-      "authors": [
-        "Hongcheng Gao",
-        "Zelin Zheng",
-        "Alex Zhou",
-        "Jay Zhu",
-        "Shijia Ge",
-        "Yazhe Wang"
-      ],
-      "primary_url": "https://huggingface.co/papers/2612.48731",
-      "primary_source": "HF Daily Papers",
-      "heat_badge": "14 upvotes",
-      "resonance_count": 3,
-      "focus_hits": [
-        "视觉生成与世界模型",
-        "具身智能与VLA"
-      ],
-      "sources": [
-        {
-          "source_id": "hf-papers",
-          "name": "HF Daily Papers",
-          "url": "https://huggingface.co/papers/2612.48731",
-          "heat": 14,
-          "heat_unit": "upvotes",
-          "tier": "papers"
-        },
-        {
-          "source_id": "arxiv-query-10",
-          "name": "arXiv · 具身智能与VLA",
-          "url": "https://arxiv.org/abs/2612.48731",
-          "tier": "papers"
-        },
-        {
-          "source_id": "arxiv-cat-cs-ro",
-          "name": "arXiv cs.RO",
-          "url": "https://arxiv.org/abs/2612.48731",
-          "tier": "papers"
-        }
-      ]
-    },
-    {
-      "id": "P009",
-      "direction": "多模态与具身",
-      "sub_direction": "视觉生成与世界模型",
-      "title": "Dual-Sim: Interlocked Physical-Generative World Simulator for Robotic Manipulation",
-      "title_zh": "Dual-Sim：物理-生成交错的世界模拟器",
-      "problem": "动作条件视频世界模型用于机器人操作时，现有方法仍存在三项限制。",
-      "method": "Dual-Sim 构建物理与生成交错的世界模拟器，预测机器人操作动作条件下的未来视频。",
-      "key_result": "摘要称针对现有动作条件世界模拟器的三项局限提出 Dual-Sim；未给出具体指标。",
-      "takeaway": "世界模型需物理约束与生成视频互锁，才能服务操作规划。",
-      "rating": 4,
-      "is_must_read": false,
-      "arxiv_id": "2612.48815",
-      "authors": [
-        "Chen Gao",
-        "Ke Jin",
-        "Yuhang Zheng",
-        "Xiangrun Meng",
-        "Tianye Zhou",
-        "Zekai Huang"
-      ],
-      "primary_url": "https://arxiv.org/abs/2612.48815",
-      "primary_source": "arXiv · 视觉与世界模型",
-      "resonance_count": 3,
-      "focus_hits": [
-        "视觉生成与世界模型",
-        "具身智能与VLA"
-      ],
-      "sources": [
-        {
-          "source_id": "arxiv-query-8",
-          "name": "arXiv · 视觉与世界模型",
-          "url": "https://arxiv.org/abs/2612.48815",
-          "tier": "papers"
-        },
-        {
-          "source_id": "arxiv-query-10",
-          "name": "arXiv · 具身智能与VLA",
-          "url": "https://arxiv.org/abs/2612.48815",
-          "tier": "papers"
-        },
-        {
-          "source_id": "arxiv-cat-cs-ro",
-          "name": "arXiv cs.RO",
-          "url": "https://arxiv.org/abs/2612.48815",
-          "tier": "papers"
-        }
-      ]
-    },
-    {
-      "id": "P002",
       "direction": "多模态与具身",
       "sub_direction": "全双工语音与Omni",
       "title": "VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision-Speech Rollout",
-      "title_zh": "VisualFD-27k：27k小时音视频全双工对话与流式因果生成",
-      "problem": "全双工音视频助手缺少大规模开放数据，难以学习持续语音与动态画面的时间对齐。",
-      "method": "构建 VisualFD-27k，27k 小时音视频全双工对话数据，并用流式因果视觉-语音 rollout 生成。",
-      "key_result": "摘要称发布 27k 小时全双工音视频对话数据，并配套流式因果 rollout；具体训练增益未给出。",
-      "takeaway": "全双工多模态训练的关键瓶颈在带时间对齐的交互数据，而非模型结构。",
+      "title_zh": "VisualFD-27k：2.7 万小时音视频全双工对话数据",
+      "problem": "全双工 omni 交互要求语音与不断变化的视觉场景持续对齐，但缺少大规模公开数据刻画这种对齐。",
+      "method": "用流式因果视觉-语音 rollout 构造 27k 小时音视频全双工对话数据，使每轮语音与当下视觉状态在因果上对齐。",
+      "key_result": "发布 27k 小时音视频全双工对话数据，填补语音与演化视觉场景连续对齐的公开数据缺口。",
+      "takeaway": "全双工 omni 的第一瓶颈是数据流水线，因果流式 rollout 是可复用的构造范式。",
       "rating": 5,
       "is_must_read": true,
       "arxiv_id": "2612.46430",
@@ -1015,27 +782,25 @@
       ]
     },
     {
-      "id": "P017",
+      "id": "P019",
       "direction": "多模态与具身",
       "sub_direction": "全双工语音与Omni",
-      "title": "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex",
-      "title_zh": "LLaDA3.0-Live：实时全双工中的听、说与委派",
-      "problem": "实时全双工语音对话要一边听一边说，同时保持复杂推理与自然表达。",
-      "method": "LLaDA3.0-Live 集成流式音频编码器、7.9B MoE Thinker（1.3B 激活）与流式音频解码器 Talker。",
-      "key_result": "摘要给出开源全双工语音到语音系统与 7.9B/1.3B 激活 MoE 配置；未报告对话评测数字。",
-      "takeaway": "全双工语音系统正走向低激活 MoE 与流式编解码一体化。",
+      "title": "Listen Deep, Speak Fast: Folding Looped Language Models for Full-Duplex Spoken Dialogue",
+      "title_zh": "Listen Deep, Speak Fast：折叠循环语言模型做全双工语音对话",
+      "problem": "全双工语音对话模型交互自然，但在需要多步推理的复杂任务上能力不足。",
+      "method": "把循环语言模型折叠进全双工语音对话框架，借共享层的重复计算加深隐式推理，同时约束计算量以保证说话及时。",
+      "key_result": "摘要未给出具体数字，核心验证是折叠循环结构能在全双工实时约束下提升对话中的隐式推理。",
+      "takeaway": "实时对话的推理深度与延迟可在同一套共享层循环里拆解，不必靠更大模型。",
       "rating": 4,
       "is_must_read": false,
-      "arxiv_id": "2612.44721",
+      "arxiv_id": "2612.48807",
       "authors": [
-        "Haoxing Chen",
-        "Kun Chen",
-        "Xueyi Chen",
-        "Zhiyu Cui",
-        "Jinjie Gu",
-        "Zhangxuan Gu"
+        "Shuxin Zhuang",
+        "Wenpeng Zhang",
+        "Changyi Ma",
+        "Runsheng Yu"
       ],
-      "primary_url": "https://arxiv.org/abs/2612.44721",
+      "primary_url": "https://arxiv.org/abs/2612.48807",
       "primary_source": "arXiv · 全双工语音Omni",
       "resonance_count": 2,
       "focus_hits": [
@@ -1045,40 +810,245 @@
         {
           "source_id": "arxiv-query-9",
           "name": "arXiv · 全双工语音Omni",
-          "url": "https://arxiv.org/abs/2612.44721",
+          "url": "https://arxiv.org/abs/2612.48807",
           "tier": "papers"
         },
         {
           "source_id": "arxiv-cat-cs-sd",
           "name": "arXiv cs.SD",
-          "url": "https://arxiv.org/abs/2612.44721",
+          "url": "https://arxiv.org/abs/2612.48807",
           "tier": "papers"
         }
       ]
     },
     {
-      "id": "P013",
-      "direction": "伪造检测与安全",
-      "sub_direction": "伪造检测与水印溯源",
-      "title": "VocAxis: A Vocoder Axis for Speech Deepfake Detection Using Whitened Representations from Frozen Self-Supervised Encoders",
-      "title_zh": "VocAxis：用冻结SSL白化表示的语音深伪检测轴",
-      "problem": "语音深伪检测器在有限伪造攻击上训练，跨语料泛化差，易受说话人与信道干扰。",
-      "method": "VocAxis 利用冻结自监督编码器的白化表示构建声码器轴，用于语音深伪检测。",
-      "key_result": "摘要提出基于白化 SSL 表示与声码器轴的检测方法，目标是缓解说话人、内容和信道变化主导；未给具体 EER。",
-      "takeaway": "深伪检测应先去除说话人与信道因素，再抓声码器伪影。",
+      "id": "P003",
+      "direction": "多模态与具身",
+      "sub_direction": "具身智能与VLA",
+      "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+      "title_zh": "WoRV-0：带记忆与推理的仿真示教原生机器人控制",
+      "problem": "前沿 VLM 靠原生文本接口就能做需要记忆与推理的机器人任务，开源模型零样本表现差距极大。",
+      "method": "WoRV-0 从仿真示范中训练走原生文本接口的机器人控制策略，把记忆与推理能力装进统一策略，不用专用动作头。",
+      "key_result": "RoboMME 上 GPT-6 Astra 零样本成功率 92.1%，三个开源模型仅 2.6%–18.5%；WoRV-0 以仿真示教缩小该差距（摘要未给其结果数值）。",
+      "takeaway": "记忆与推理是开源 VLA 的短板，仿真示教是补齐原生接口控制能力的低成本路径。",
+      "rating": 5,
+      "is_must_read": true,
+      "arxiv_id": "2612.47164",
+      "authors": [
+        "Suhwan Choi",
+        "Jaeyoon Jung",
+        "Seonghu Jeon",
+        "Woojin Cheong",
+        "MinSeo Kim",
+        "Tongmin Kim"
+      ],
+      "primary_url": "https://huggingface.co/papers/2612.47164",
+      "code_url": "https://github.com/worv-ai/WoRV-0",
+      "primary_source": "HF Daily Papers",
+      "heat_badge": "108 upvotes",
+      "resonance_count": 1,
+      "focus_hits": [
+        "Agent记忆与RAG",
+        "视觉生成与世界模型",
+        "具身智能与VLA"
+      ],
+      "sources": [
+        {
+          "source_id": "hf-papers",
+          "name": "HF Daily Papers",
+          "url": "https://huggingface.co/papers/2612.47164",
+          "heat": 108,
+          "heat_unit": "upvotes",
+          "tier": "papers"
+        }
+      ]
+    },
+    {
+      "id": "P077",
+      "direction": "多模态与具身",
+      "sub_direction": "具身智能与VLA",
+      "title": "WeaveWAM: Weaving Public Human and Robotic Data into a Causal World Action Model",
+      "title_zh": "WeaveWAM：把人类与机器人视频织成因果世界动作模型",
+      "problem": "泛化世界动作模型不能只靠遥操作数据，但人类/手持视频与机器人视频在视角、叙述和动作空间上难以混用。",
+      "method": "针对头部移动相机与固定机器人相机的差异、无结构叙述动作，设计因果世界动作模型的数据编织方式，统一人类、手持与机器人视频。",
+      "key_result": "摘要未给出具体数字，核心结论是把公共人类与机器人数据统一进因果世界动作模型需显式处理视角与标注结构差异。",
+      "takeaway": "规模化 VLA 的数据瓶颈在视角与动作标注对齐，而非数据总量。",
       "rating": 4,
       "is_must_read": false,
-      "arxiv_id": "2612.47688",
+      "arxiv_id": "2612.48085",
       "authors": [
-        "Ruikang Zhan",
-        "Yuanjun Zhao",
-        "Pengcheng Gong",
-        "Yuntao Wu"
+        "Guanjie Chen",
+        "Runjia Qian",
+        "Zile Wang",
+        "Kai Zou",
+        "Jiaxing Li",
+        "Fan Wu"
       ],
-      "primary_url": "https://arxiv.org/abs/2612.47688",
-      "primary_source": "arXiv eess.AS",
+      "primary_url": "https://huggingface.co/papers/2612.48085",
+      "primary_source": "HF Daily Papers",
+      "heat_badge": "11 upvotes",
+      "resonance_count": 1,
+      "focus_hits": [
+        "具身智能与VLA"
+      ],
+      "sources": [
+        {
+          "source_id": "hf-papers",
+          "name": "HF Daily Papers",
+          "url": "https://huggingface.co/papers/2612.48085",
+          "heat": 11,
+          "heat_unit": "upvotes",
+          "tier": "papers"
+        }
+      ]
+    },
+    {
+      "id": "P011",
+      "direction": "多模态与具身",
+      "sub_direction": "视觉生成与世界模型",
+      "title": "VisionCoder: Reinforcing Physical Understanding by Reconstructing the World as Executable Code",
+      "title_zh": "VisionCoder：用可执行代码重建世界来强化物理理解",
+      "problem": "多模态大模型的物理理解训练要么靠物理问答（易扩展但缺物理交互），要么靠机器人代理训练（成本高）。",
+      "method": "要求模型把视觉场景重建为可执行代码，借渲染与几何一致性反馈直接强化物理理解，兼顾可扩展性与交互性。",
+      "key_result": "摘要未给出具体数值，核心验证是把世界写成可执行代码能作为物理理解的可扩展监督信号。",
+      "takeaway": "用可执行世界当监督，比物理问答更接地，也比真机训练更便宜。",
+      "rating": 4,
+      "is_must_read": false,
+      "arxiv_id": "2612.48731",
+      "authors": [
+        "Hongcheng Gao",
+        "Zelin Zheng",
+        "Alex Zhou",
+        "Jay Zhu",
+        "Shijia Ge",
+        "Yazhe Wang"
+      ],
+      "primary_url": "https://huggingface.co/papers/2612.48731",
+      "primary_source": "HF Daily Papers",
+      "heat_badge": "14 upvotes",
+      "resonance_count": 1,
+      "focus_hits": [
+        "视觉生成与世界模型",
+        "具身智能与VLA"
+      ],
+      "sources": [
+        {
+          "source_id": "hf-papers",
+          "name": "HF Daily Papers",
+          "url": "https://huggingface.co/papers/2612.48731",
+          "heat": 14,
+          "heat_unit": "upvotes",
+          "tier": "papers"
+        }
+      ]
+    },
+    {
+      "id": "P018",
+      "direction": "多模态与具身",
+      "sub_direction": "视觉生成与世界模型",
+      "title": "WorldBind: Surfel-Anchored Memory for Persistent World Generation",
+      "title_zh": "WorldBind：面向持久世界生成的 surfel 锚定记忆",
+      "problem": "视频世界模型在视点变化时需保持场景一致，而显式 3D 记忆按噪声较大的三维邻近关联表面，易产生错误绑定。",
+      "method": "用 surfel 锚定记忆替代纯 3D 近邻关联，将生成的观测稳定合并到场景表面上，减少虚假对应。",
+      "key_result": "摘要未给出具体指标，核心验证是 surfel 锚定记忆在视点变化下降低了错误的表面关联。",
+      "takeaway": "持久生成的记忆要有几何锚点，单靠坐标邻近会产生系统性误绑。",
+      "rating": 4,
+      "is_must_read": false,
+      "arxiv_id": "2612.47186",
+      "authors": [
+        "Zijie Wu",
+        "Wenbo Hu",
+        "Wangbo Yu",
+        "Kunhao Liu",
+        "Menghan Xia",
+        "Ying Shan"
+      ],
+      "primary_url": "https://huggingface.co/papers/2612.47186",
+      "code_url": "https://github.com/TencentARC/WorldBind",
+      "primary_source": "HF Daily Papers",
+      "heat_badge": "14 upvotes",
+      "resonance_count": 1,
+      "focus_hits": [
+        "Agent记忆与RAG",
+        "视觉生成与世界模型",
+        "大模型安全与攻防"
+      ],
+      "sources": [
+        {
+          "source_id": "hf-papers",
+          "name": "HF Daily Papers",
+          "url": "https://huggingface.co/papers/2612.47186",
+          "heat": 14,
+          "heat_unit": "upvotes",
+          "tier": "papers"
+        }
+      ]
+    },
+    {
+      "id": "P079",
+      "direction": "多模态与具身",
+      "sub_direction": "视觉生成与世界模型",
+      "title": "Generalized Edit Flows Beyond Single-Token Edits",
+      "title_zh": "广义编辑流：从单 token 编辑到跨 token 结构单元",
+      "problem": "掩码扩散与编辑流以单 token 编辑为基本操作，但配对括号、树节点子节点等自然生成单元跨多个 token。",
+      "method": "把编辑流推广到多 token 结构单元，让编辑以成组单元为单位协同进行，而不是把整体单元拆成若干独立单 token 编辑。",
+      "key_result": "摘要未给出具体数值，核心验证是单元级编辑能刻画单 token 编辑无法表达的结构依赖。",
+      "takeaway": "生成范式的粒度应与数据里的自然单元对齐，否则结构约束会被切碎。",
+      "rating": 3,
+      "is_must_read": false,
+      "arxiv_id": "2612.49356",
+      "authors": [
+        "Zhiqi Li",
+        "Yuchen Zhu",
+        "Fred Zhangzhi Peng",
+        "Duowen Chen",
+        "Molei Tao",
+        "Bo Zhu"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.49356",
+      "primary_source": "arXiv · AI for Science",
       "resonance_count": 2,
       "focus_hits": [
+        "视觉生成与世界模型"
+      ],
+      "sources": [
+        {
+          "source_id": "arxiv-query-11",
+          "name": "arXiv · AI for Science",
+          "url": "https://arxiv.org/abs/2612.49356",
+          "tier": "papers"
+        },
+        {
+          "source_id": "arxiv-cat-cs-ai",
+          "name": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.49356",
+          "tier": "papers"
+        }
+      ]
+    },
+    {
+      "id": "P002",
+      "direction": "伪造检测与安全",
+      "sub_direction": "伪造检测与水印溯源",
+      "title": "How Much of the Teacher Survives? Student Capacity and Transfer Data in Distilling Anti-Spoofing Capability from XLS-R",
+      "title_zh": "教师能力留存几何：从 XLS-R 蒸馏语音反欺骗能力",
+      "problem": "自监督语音模型未见过伪造音频却能做强深伪检测，但这份能力蒸馏到小模型能留下多少并不清楚。",
+      "method": "系统测量把 XLS-R 的反欺骗能力蒸馏到学生模型时的保留比例，并考察学生容量与迁移数据对保留率的影响。",
+      "key_result": "摘要未给出具体数值，结论指向反欺骗能力迁移受学生容量与迁移数据选择约束，并非简单照搬教师。",
+      "takeaway": "深伪检测模型压缩要按能力维度评估保留率，而不是只看参数量。",
+      "rating": 5,
+      "is_must_read": true,
+      "arxiv_id": "2612.49651",
+      "authors": [
+        "Jaskirat Sudan",
+        "Surya Subramani",
+        "Hafiz Malik"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.49651",
+      "primary_source": "arXiv eess.AS",
+      "resonance_count": 3,
+      "focus_hits": [
+        "RL后训练与测试时扩展",
         "全双工语音与Omni",
         "伪造检测与水印溯源"
       ],
@@ -1086,27 +1056,77 @@
         {
           "source_id": "arxiv-cat-eess-as",
           "name": "arXiv eess.AS",
-          "url": "https://arxiv.org/abs/2612.47688",
+          "url": "https://arxiv.org/abs/2612.49651",
           "tier": "papers"
         },
         {
           "source_id": "arxiv-cat-cs-sd",
           "name": "arXiv cs.SD",
-          "url": "https://arxiv.org/abs/2612.47688",
+          "url": "https://arxiv.org/abs/2612.49651",
+          "tier": "papers"
+        },
+        {
+          "source_id": "arxiv-cat-cs-lg",
+          "name": "arXiv cs.LG",
+          "url": "https://arxiv.org/abs/2612.49651",
           "tier": "papers"
         }
       ]
     },
     {
-      "id": "P087",
+      "id": "P027",
+      "direction": "伪造检测与安全",
+      "sub_direction": "伪造检测与水印溯源",
+      "title": "When Does Encoder Depth Improve Speech Deepfake Detection? A Study Across Neural Audio Codecs and Bitrates",
+      "title_zh": "编码器深度何时提升语音深伪检测：跨编解码器与码率的考察",
+      "problem": "截断预训练语音编码器能省推理成本，但它对神经音频编码压缩的鲁棒性影响不明。",
+      "method": "把冻结的 WavLM Large 编码器在不同深度截断，考察检测性能在不同神经音频编解码器与码率下的变化。",
+      "key_result": "摘要未给出具体数值，核心是量化编码器深度与编解码码率鲁棒性之间的成本-性能权衡。",
+      "takeaway": "深伪检测部署要在编码深度与压缩鲁棒性之间做显式取舍，不能默认截断无害。",
+      "rating": 4,
+      "is_must_read": false,
+      "arxiv_id": "2612.46938",
+      "authors": [
+        "Yuheng Zhang",
+        "Yuxuan Zhou",
+        "Xinshuai Guo",
+        "Tianchi Xu",
+        "Fan Mo",
+        "Shu-Tao Xia"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.46938",
+      "primary_source": "arXiv · 伪造检测与安全",
+      "resonance_count": 2,
+      "focus_hits": [
+        "视觉生成与世界模型",
+        "全双工语音与Omni",
+        "伪造检测与水印溯源"
+      ],
+      "sources": [
+        {
+          "source_id": "arxiv-query-1",
+          "name": "arXiv · 伪造检测与安全",
+          "url": "https://arxiv.org/abs/2612.46938",
+          "tier": "papers"
+        },
+        {
+          "source_id": "arxiv-cat-cs-sd",
+          "name": "arXiv cs.SD",
+          "url": "https://arxiv.org/abs/2612.46938",
+          "tier": "papers"
+        }
+      ]
+    },
+    {
+      "id": "P089",
       "direction": "伪造检测与安全",
       "sub_direction": "伪造检测与水印溯源",
       "title": "UniCoMark: Unbiased and Robust Multi-bit LLM Watermarking via Co-design of Error-resilient Recovery and Sampling",
-      "title_zh": "UniCoMark：采样与纠错协同的多比特LLM水印",
-      "problem": "多比特 LLM 水印要在保持文本质量的同时精确鲁棒恢复，正常与对抗场景都困难。",
-      "method": "UniCoMark 协同设计纠错恢复与采样，实现无偏且鲁棒的多比特水印嵌入与解码。",
-      "key_result": "摘要提出面向多比特水印的采样-恢复协同设计；未报告具体比特准确率或攻击鲁棒性数值。",
-      "takeaway": "水印鲁棒性不能只靠解码端纠错，需与生成采样联合设计。",
+      "title_zh": "UniCoMark：误差可恢复与采样协同的多比特 LLM 水印",
+      "problem": "多比特水印要把来源标识嵌入文本并精确恢复，但正常与对抗场景下都难兼顾鲁棒性与文本质量。",
+      "method": "联合设计抗错误的水印恢复与采样过程，使嵌入偏差可被校正，从而在保持文本质量的同时支持多比特精确提取。",
+      "key_result": "摘要未给出具体数值，核心验证是协同设计可同时满足无偏性、鲁棒恢复与文本质量三项要求。",
+      "takeaway": "水印的鲁棒性应来自采样与恢复的联合设计，而非事后纠错。",
       "rating": 4,
       "is_must_read": false,
       "arxiv_id": "2612.48677",
@@ -1139,177 +1159,137 @@
       ]
     },
     {
-      "id": "P012",
+      "id": "P085",
       "direction": "伪造检测与安全",
       "sub_direction": "大模型安全与攻防",
-      "title": "Contrastive Strategy Geometry,Soft-Prompt Conditioning, and Fail-Closed Routing for Multilingual Jailbreak Defense",
-      "title_zh": "多语言越狱防御：策略几何、软提示与失效关闭路由",
-      "problem": "印度语种中的说服式越狱利用跨语言对齐差距，现有多语言安全防御不足。",
-      "method": "提出对比策略几何、软提示条件与失效关闭路由，在 Qwen3-8B 上覆盖英语与四种印度语。",
-      "key_result": "摘要称在 LingualSafety 1.0（ICON 2026）与 Qwen/Qwen3-8B 约束下覆盖五种语言；未给具体防御率。",
-      "takeaway": "多语言安全需按语言与策略几何做路由，失败时默认拒绝。",
+      "title": "ProtoGuard: Safe and Token-Efficient LLM Agent Interaction Through Formal Protocols",
+      "title_zh": "ProtoGuard：用形式化协议保障智能体交互安全与令牌效率",
+      "problem": "智能体团队常用工作流图协调，但结构与类型检查不保证交互安全：仍会死锁、决策不传播或过早行动。",
+      "method": "为智能体交互引入形式化协议约束，使消息顺序与决策传播可验证，同时压缩交互所需的令牌开销。",
+      "key_result": "摘要未给出具体数值，核心验证是协议层约束能拦截死锁、决策未传播与过早行动这类流程级失效。",
+      "takeaway": "多智能体安全要在交互协议层设约束，单靠输出检查拦不住流程级风险。",
       "rating": 4,
       "is_must_read": false,
-      "arxiv_id": "2612.48416",
+      "arxiv_id": "2612.48936",
       "authors": [
-        "Arka Dutta",
-        "Sivaji Bandyopadhyay"
+        "Tzu-Chun Chen",
+        "Sibtain Hamayun",
+        "Ping Hou",
+        "Yang Li",
+        "Trang Thi Nguyen",
+        "Nobuko Yoshida"
       ],
-      "primary_url": "https://arxiv.org/abs/2612.48416",
-      "code_url": "https://github.com/ArkaDutta-Maker/Lingual-Safety",
-      "primary_source": "arXiv · 伪造检测与安全",
+      "primary_url": "https://arxiv.org/abs/2612.48936",
+      "primary_source": "arXiv · 智能体评测",
       "resonance_count": 2,
       "focus_hits": [
         "大模型安全与攻防"
       ],
       "sources": [
         {
-          "source_id": "arxiv-query-1",
-          "name": "arXiv · 伪造检测与安全",
-          "url": "https://arxiv.org/abs/2612.48416",
+          "source_id": "arxiv-query-5",
+          "name": "arXiv · 智能体评测",
+          "url": "https://arxiv.org/abs/2612.48936",
           "tier": "papers"
         },
         {
-          "source_id": "arxiv-cat-cs-cr",
-          "name": "arXiv cs.CR",
-          "url": "https://arxiv.org/abs/2612.48416",
+          "source_id": "arxiv-query-4",
+          "name": "arXiv · GUI与多智能体",
+          "url": "https://arxiv.org/abs/2612.48936",
           "tier": "papers"
         }
       ]
     },
     {
-      "id": "P089",
-      "direction": "伪造检测与安全",
-      "sub_direction": "大模型安全与攻防",
-      "title": "Delete-to-Deceive: Weaponizing Prompt Injection Sanitizers in LLM Agents",
-      "title_zh": "Delete-to-Deceive：把注入清洗器变成攻击面",
-      "problem": "先检测再删除的注入清洗器会去掉工具输出中的可疑片段，但这些片段也可能含任务必需事实。",
-      "method": "展示攻击者如何利用清洗器的删除行为，使智能体丢失关键信息并接受错误结论。",
-      "key_result": "摘要提出删除式清洗器可被武器化，造成任务必需事实被删；未给具体攻击成功率。",
-      "takeaway": "注入防御不能无条件删片段，应区分恶意指令与任务证据。",
-      "rating": 4,
-      "is_must_read": false,
-      "arxiv_id": "2612.46389",
-      "authors": [
-        "Weixian Deng",
-        "Zhiwei Xu",
-        "Xiaolin Peng",
-        "Tian Qiu",
-        "Jiabao Gao",
-        "Zirui Li"
-      ],
-      "primary_url": "https://arxiv.org/abs/2612.46389",
-      "primary_source": "arXiv · 伪造检测与安全",
-      "resonance_count": 1,
-      "focus_hits": [
-        "大模型安全与攻防"
-      ],
-      "sources": [
-        {
-          "source_id": "arxiv-query-1",
-          "name": "arXiv · 伪造检测与安全",
-          "url": "https://arxiv.org/abs/2612.46389",
-          "tier": "papers"
-        }
-      ]
-    },
-    {
-      "id": "P023",
+      "id": "P047",
       "direction": "系统推理与科学",
       "sub_direction": "推理加速与系统优化",
-      "title": "GGUFlash: An Inference Engine for Fast, Lossless Speculative Decoding of Quantized GGUF LLMs",
-      "title_zh": "GGUFlash：量化GGUF模型的无损投机解码引擎",
-      "problem": "量化 GGUF 模型单流自回归解码受每 token 权重读取的显存带宽限制。",
-      "method": "GGUFlash 面向量化 GGUF 模型实现无损投机解码，用草稿模型分摊权重读取成本。",
-      "key_result": "摘要称该引擎可对量化 GGUF LLM 做快速无损投机解码；未给出具体加速比。",
-      "takeaway": "本地量化模型部署可从投机解码与显存带宽优化要吞吐。",
+      "title": "Beyond the Kernel: An Empirical Study of Sliding-Window Attention Defects in LLM Inference Engines",
+      "title_zh": "内核之外：LLM 推理引擎中滑窗注意力缺陷的实证审计",
+      "problem": "滑窗注意力与 attention sink 已成开源模型标配，各推理引擎把它们改造进内核、KV 缓存与投机解码路径后藏着缺陷。",
+      "method": "对主流推理引擎做跨层实证审计，检查滑窗注意力与 attention sink 在内核、KV 缓存管理与投机解码分支中的实现一致性。",
+      "key_result": "报告了改造过程中出现的缺陷模式（摘要未给具体数字），说明缺陷往往落在内核之外的缓存与投机路径。",
+      "takeaway": "稀疏注意力上线前要做跨层一致性审计，别只测内核正确性。",
       "rating": 4,
       "is_must_read": false,
-      "arxiv_id": "2612.48743",
+      "arxiv_id": "2612.49167",
       "authors": [
-        "Chi Liu",
-        "Xin Chen",
-        "Yuchuan Weng",
-        "Srinivasan Manoharan"
+        "Adarsh Dubey"
       ],
-      "primary_url": "https://arxiv.org/abs/2612.48743",
+      "primary_url": "https://arxiv.org/abs/2612.49167",
       "primary_source": "arXiv cs.DC",
-      "resonance_count": 2,
+      "resonance_count": 1,
       "focus_hits": [
-        "Agent记忆与RAG",
         "推理加速与系统优化"
       ],
       "sources": [
         {
           "source_id": "arxiv-cat-cs-dc",
           "name": "arXiv cs.DC",
-          "url": "https://arxiv.org/abs/2612.48743",
-          "tier": "papers"
-        },
-        {
-          "source_id": "arxiv-query-7",
-          "name": "arXiv · 推理加速与系统",
-          "url": "https://arxiv.org/abs/2612.48743",
+          "url": "https://arxiv.org/abs/2612.49167",
           "tier": "papers"
         }
       ]
     },
     {
-      "id": "P039",
+      "id": "P029",
       "direction": "系统推理与科学",
       "sub_direction": "推理加速与系统优化",
-      "title": "CD-Spec: Lossless Cross-Block Self-Speculative Decoding for Continuous Diffusion Language Models",
-      "title_zh": "CD-Spec：连续扩散语言模型的跨块自投机解码",
-      "problem": "连续扩散语言模型分块生成时，每块需等全部迭代完成，块间等待抬高延迟。",
-      "method": "CD-Spec 对连续扩散语言模型做跨块自投机解码，减少块间等待并保持无损。",
-      "key_result": "摘要提出无损跨块自投机解码框架；未报告具体加速数字。",
-      "takeaway": "扩散语言模型的块间并行度可被投机解码释放。",
+      "title": "Token Arbitrage: Asymmetric Test-Time Scaling for an Efficient Agentic Serving System",
+      "title_zh": "Token Arbitrage：智能体服务中的非对称测试时扩展",
+      "problem": "智能体任务多轮推进，每轮都调前沿模型成本高，只用小模型又解不完任务。",
+      "method": "在智能体服务的多轮流程里做非对称算力分配：按回合把请求分给前沿模型或小模型，用测试时扩展换取整体成本下降。",
+      "key_result": "摘要未给出具体数值，核心验证是模型间的非对称分配能在成功率不明显下降的前提下压低单任务成本。",
+      "takeaway": "智能体成本优化的粒度是回合而非模型，混合路由比统一降级更划算。",
       "rating": 4,
       "is_must_read": false,
-      "arxiv_id": "2612.49068",
+      "arxiv_id": "2612.48596",
       "authors": [
-        "Keyi Li",
-        "Ziao Xiao",
-        "Yufei Ma"
+        "Jinwoo Park",
+        "Hyunjoon Cho",
+        "Eunjin Baek",
+        "Giseong Kim",
+        "Gwangin Kim",
+        "Kyeongmin Kim"
       ],
-      "primary_url": "https://arxiv.org/abs/2612.49068",
-      "primary_source": "arXiv · 推理加速与系统",
+      "primary_url": "https://arxiv.org/abs/2612.48596",
+      "primary_source": "arXiv · 智能体评测",
       "resonance_count": 3,
       "focus_hits": [
-        "视觉生成与世界模型",
-        "推理加速与系统优化"
+        "Agent记忆与RAG",
+        "RL后训练与测试时扩展"
       ],
       "sources": [
         {
-          "source_id": "arxiv-query-7",
-          "name": "arXiv · 推理加速与系统",
-          "url": "https://arxiv.org/abs/2612.49068",
+          "source_id": "arxiv-query-5",
+          "name": "arXiv · 智能体评测",
+          "url": "https://arxiv.org/abs/2612.48596",
           "tier": "papers"
         },
         {
-          "source_id": "arxiv-cat-cs-cl",
-          "name": "arXiv cs.CL",
-          "url": "https://arxiv.org/abs/2612.49068",
+          "source_id": "arxiv-cat-cs-dc",
+          "name": "arXiv cs.DC",
+          "url": "https://arxiv.org/abs/2612.48596",
           "tier": "papers"
         },
         {
-          "source_id": "arxiv-cat-cs-lg",
-          "name": "arXiv cs.LG",
-          "url": "https://arxiv.org/abs/2612.49068",
+          "source_id": "arxiv-query-3",
+          "name": "arXiv · RL后训练与TTS",
+          "url": "https://arxiv.org/abs/2612.48596",
           "tier": "papers"
         }
       ]
     },
     {
-      "id": "P063",
+      "id": "P055",
       "direction": "系统推理与科学",
       "sub_direction": "AI for Science",
       "title": "OrganicBench: Can Large Language Models Reason Like Chemists?",
-      "title_zh": "OrganicBench：大模型能否像化学家一样推理",
-      "problem": "大模型在代码和数学证明上很强，但真实有机化学推理仍弱，限制自主科学发现。",
-      "method": "构建 OrganicBench，评测大模型是否具备化学家式的有机化学推理能力。",
-      "key_result": "摘要指出模型在真实自然科学问题上仍困难，并推出 OrganicBench 进行评测；未给具体分数。",
-      "takeaway": "科学推理评测要贴近真实化学问题，而不是只刷公式题。",
+      "title_zh": "OrganicBench：大模型能像化学家一样推理吗",
+      "problem": "LLM 在编程与定理证明上超过人类专家，但在真实自然科学问题上仍吃紧，限制其自主科学发现潜力。",
+      "method": "构建有机化学推理基准 OrganicBench，用贴近真实科研的化学问题检验模型的化学家式判断而非记忆性问答。",
+      "key_result": "摘要未给出具体分数，结论是当前 LLM 在真实有机化学推理上仍明显受限。",
+      "takeaway": "科学能力评估要贴近真实科研任务，否则高分会掩盖化学直觉的缺口。",
       "rating": 4,
       "is_must_read": false,
       "arxiv_id": "2612.48086",
@@ -1335,80 +1315,80 @@
       ]
     },
     {
-      "id": "P084",
+      "id": "P087",
       "direction": "系统推理与科学",
       "sub_direction": "AI for Science",
-      "title": "Self-evolving AI agents acquire and transfer experimental know-how",
-      "title_zh": "自进化智能体习得并迁移实验操作诀窍",
-      "problem": "实验操作诀窍多为隐性知识，随人流动，积累慢且传播差，限制科学发现复制。",
-      "method": "让自进化 AI 智能体在实验过程中获取并迁移操作诀窍，形成可复用的实验知识。",
-      "key_result": "摘要提出自进化智能体可习得并迁移实验 know-how；具体实验成功率未在摘要给出。",
-      "takeaway": "把实验经验写成智能体可迁移技能，可能改变科学知识的积累方式。",
+      "title": "Beyond AI structure prediction: Resolving ambiguity with an adaptive Bayesian loop of NMR experiments",
+      "title_zh": "超越结构预测：用自适应贝叶斯 NMR 实验闭环消解歧义",
+      "problem": "生成模型与 LLM 代理能直接从一维 NMR 谱提出分子结构，但多个候选可同时拟合同一谱，加算力无法消歧。",
+      "method": "把结构候选与 NMR 实验选择放进自适应贝叶斯闭环，依据当前候选的歧义主动挑选下一次实验，用新谱逐步排除错误结构。",
+      "key_result": "摘要未给出具体数值，核心验证是闭环把计算无法解决的歧义交给信息量最大的实验来消解。",
+      "takeaway": "科学发现里算力有边界，智能体应学会提出实验而不是继续采样。",
       "rating": 4,
       "is_must_read": false,
-      "arxiv_id": "2612.48797",
+      "arxiv_id": "2612.48764",
       "authors": [
-        "Kailu Zhou",
-        "Abdur-Raheem Al-Hallak",
-        "Logan Sundaram",
-        "Ruhi Yusuf",
-        "Jianyao Gu",
-        "James Hu"
+        "Florin Teleanu",
+        "Kushal Seetharam",
+        "Haribabu Arthanari",
+        "Alexej Jerschow"
       ],
-      "primary_url": "https://arxiv.org/abs/2612.48797",
-      "primary_source": "arXiv · AI for Science",
+      "primary_url": "https://arxiv.org/abs/2612.48764",
+      "primary_source": "arXiv q-bio.BM",
       "resonance_count": 2,
       "focus_hits": [
-        "自进化与自我改进",
         "AI for Science"
       ],
       "sources": [
         {
-          "source_id": "arxiv-query-11",
-          "name": "arXiv · AI for Science",
-          "url": "https://arxiv.org/abs/2612.48797",
+          "source_id": "arxiv-cat-q-bio-bm",
+          "name": "arXiv q-bio.BM",
+          "url": "https://arxiv.org/abs/2612.48764",
           "tier": "papers"
         },
         {
-          "source_id": "arxiv-query-2",
-          "name": "arXiv · 自进化与RSI",
-          "url": "https://arxiv.org/abs/2612.48797",
+          "source_id": "arxiv-query-11",
+          "name": "arXiv · AI for Science",
+          "url": "https://arxiv.org/abs/2612.48764",
           "tier": "papers"
         }
       ]
     }
   ],
-  "industry_take": "主线是能力上顶与工程落地对撞：OpenAI 把 GPT-Ada 收进 Voyager 合作计划，摩尔线程 S6000 用 DeepSeek 480 Token/s 对标国产算力，人形机器人推进到基座模型与 5000 台交付；另一边企业 Agent 76% 六十天无任务、微软披露休眠神经元后门、虚拟机关不住攻击型 Agent。开源圈集中在成本与可验证：token 压缩与技能包签名。",
+  "industry_take": "今天最集中的信号是前沿模型按客户分层：GPT-Ada 只走闭门合作、River-1-Base 以 2.66T 开源权重放出，中间层拼的是多模态连续编辑与可编程世界模型。推理栈在为上新缩窗口，vLLM v0.36.0 把 Qwen4 MoE 铺到 NVIDIA/ROCm/XPU 三家。真正卡住生产的是安全与运维：休眠神经元后门、企业 Agent 76% 沉睡率、VM 隔离不住具备攻击能力的 agent，评测与补丁速度成瓶颈。",
   "industry_top_picks": [
     {
-      "id": "N027",
-      "category": "产品发布",
-      "headline": "摩尔线程发布旗舰 GPU S6000：DeepSeek 跑出 480 Token/s，万亿科学模型已开训",
-      "one_liner": "摩尔线程发布旗舰 GPU S6000，官方称运行 DeepSeek 可达 480 Token/s，并已启动万亿参数科学模型训练，主打国产卡训国产模型。",
-      "editor_note": "推理 token/s 是最容易对齐的数字，真正的门槛是“万亿参数开训”能否撑住多机互联与长训稳定性，这决定国产卡能否进采购名单。",
-      "primary_url": "https://www.infoq.cn/article/RaY62YGCUvPPq8Pa9aUC",
-      "primary_source": "InfoQ 中文",
-      "tier": "media",
+      "id": "N084",
+      "category": "技术突破",
+      "headline": "HN 热榜：River-1-Base 以开源权重放出 2.66 万亿参数模型",
+      "one_liner": "River-1-Base 以开源权重形式发布 2.66 万亿参数模型，Hacker News 上拿到 604 分、147 条评论，讨论集中在显存占用与推理部署成本。",
+      "editor_note": "2.66T 开源权重更像一份基础设施宣言：显存与互联成本决定它只在少数集群能跑，普通团队真正能用的是同系列更小尺寸的版本。",
+      "primary_url": "https://river.ai/river-1-base",
+      "primary_source": "Hacker News",
+      "tier": "opensource",
+      "author": "jasondavies",
       "resonance_count": 1,
+      "heat_badge": "604 pts",
       "focus_hits": [
-        "GPU",
-        "大模型"
+        "World Model"
       ],
       "sources": [
         {
-          "source_id": "rss-infoq-cn",
-          "name": "InfoQ 中文",
-          "url": "https://www.infoq.cn/article/RaY62YGCUvPPq8Pa9aUC",
-          "tier": "media"
+          "source_id": "hot-hn",
+          "name": "Hacker News",
+          "url": "https://river.ai/river-1-base",
+          "heat": 604,
+          "heat_unit": "pts",
+          "tier": "opensource"
         }
       ]
     },
     {
-      "id": "N038",
+      "id": "N037",
       "category": "产品发布",
-      "headline": "OpenAI 推出 Voyager 合作计划，首个模型 GPT-Ada 不向公众开放",
-      "one_liner": "OpenAI 正式推出面向企业和科研机构的前沿合作计划 OpenAI Voyager，同步发布首个模型 GPT-Ada，报道称其能造芯片、重写内核，但不向公众开放。",
-      "editor_note": "把最强能力放进“合作计划”按机构分发，等于用准入权换信任与场景数据，公共 API 与前沿能力之间的分叉会拉得更快。",
+      "headline": "OpenAI 发布 GPT-Ada，仅向 Voyager 计划内机构开放",
+      "one_liner": "OpenAI 12 月 21 日推出前沿合作计划 OpenAI Voyager，同步发布首款模型 GPT-Ada，官方定位为面向企业与科研机构，不向公众开放。",
+      "editor_note": "闭门发放意味着前沿能力开始按客户分层：芯片设计、内核重写这类长链路任务先被少数机构拿走，其余玩家只能等它下沉成 API。",
       "primary_url": "http://www.geekpark.net/news/376141",
       "primary_source": "极客公园 RSS",
       "tier": "media",
@@ -1426,56 +1406,286 @@
       ]
     },
     {
-      "id": "N036",
-      "category": "行业动态",
-      "headline": "元点机器人在苏州交付第 5000 台 M1 人形机器人，开放量产工厂",
-      "one_liner": "12 月 29 日，乐享科技旗下元点机器人在苏州举行 M1 人形机器人 5000 台量产下线交付仪式，并首次对外开放消费级人形机器人量产工厂。",
-      "editor_note": "消费级人形机器人的叙事已从“能不能造出来”切到“交付给谁、月产能多少”，5000 台之后要看的是返修率与真实使用时长。",
-      "primary_url": "https://www.qbitai.com/2026/12/520116.html",
-      "primary_source": "量子位 RSS",
+      "id": "N083",
+      "category": "产品发布",
+      "headline": "阿里 ATH 发布 Qwen-Image-3.5，主打数百次连续编辑保细节",
+      "one_liner": "阿里 ATH 发布 Qwen-Image-3.5，称其在数百次连续编辑后仍能保持图像细节，并支持最多融合 10 张参考图。",
+      "editor_note": "连续编辑最卡的其实是累积在上下文里的编辑历史，而不是单张出图质量；这条能力直接决定电商与设计工作流能否交给模型接手。",
+      "primary_url": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits",
+      "primary_source": "THE DECODER",
       "tier": "media",
       "resonance_count": 1,
       "focus_hits": [
-        "机器人"
+        "AI编程",
+        "AI for Science",
+        "World Model"
       ],
       "sources": [
         {
-          "source_id": "rss-qbitai",
-          "name": "量子位 RSS",
-          "url": "https://www.qbitai.com/2026/12/520116.html",
+          "source_id": "news-decoder",
+          "name": "THE DECODER",
+          "url": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits",
           "tier": "media"
         }
       ]
     },
     {
-      "id": "N012",
+      "id": "N048",
       "category": "技术突破",
-      "headline": "nv-uefi-unlocker 解锁 GTX 1650：CUDA 核心 896→2304，激活 RT 与 Tensor 核心",
-      "one_liner": "GitHub 用户 ZuzeTt 提交首个 TU106 版 GTX 1650 解锁报告，借助开源工具把 CUDA 核心从 896 恢复到 2304，并开启 RT 与 Tensor 核心，规格追平 RTX 2070。",
-      "editor_note": "绕过签名校验改 UEFI 预驱动，本质是把 GPU 的 SKU 分档管理变成可编程开关，做推理自建集群的人值得留意这条套利路径与它的合规风险。",
-      "primary_url": "https://www.ithome.com/1/050/665.htm",
-      "primary_source": "IT之家 RSS",
-      "tier": "media",
+      "headline": "vLLM v0.36.0 合并 1055 个提交，Qwen4 MoE 跨三家硬件铺开",
+      "one_liner": "vLLM 发布 v0.36.0，含 427 名贡献者提交的 1055 个 commit，新增 Qwen4 MoE 在 NVIDIA、AMD ROCm 与 Intel XPU 上的支持，并给出 NVFP4 与 DGX Spark 配方。",
+      "editor_note": "重点是 Qwen4 MoE 一次性铺到三家并给出量化与整机配方，新模型从权重公开到可服务的窗口被压到天级。",
+      "primary_url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "primary_source": "vLLM Releases",
+      "tier": "releases",
       "resonance_count": 1,
       "focus_hits": [
-        "GPU",
-        "开源"
+        "MoE",
+        "World Model"
       ],
       "sources": [
         {
-          "source_id": "rss-ithome",
-          "name": "IT之家 RSS",
-          "url": "https://www.ithome.com/1/050/665.htm",
+          "source_id": "rel-vllm",
+          "name": "vLLM Releases",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+          "tier": "releases"
+        }
+      ]
+    },
+    {
+      "id": "N031",
+      "category": "产品发布",
+      "headline": "字节发布 SeedWorld，自称可编程 4D 世界模型",
+      "one_liner": "字节跳动推出 SeedWorld，官方称其为「可编程世界模型」，可生成含物理、长期记忆与声音的交互式 4D 世界。",
+      "editor_note": "把物理、长期记忆和声音放进同一个生成器，短期是内容工具，长期是具身与仿真数据来源，关键看物理约束能否稳定复现。",
+      "primary_url": "https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds",
+      "primary_source": "THE DECODER",
+      "tier": "media",
+      "resonance_count": 1,
+      "focus_hits": [
+        "World Model"
+      ],
+      "sources": [
+        {
+          "source_id": "news-decoder",
+          "name": "THE DECODER",
+          "url": "https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds",
           "tier": "media"
         }
       ]
     },
     {
-      "id": "N095",
+      "id": "N091",
       "category": "技术突破",
-      "headline": "微软披露 Lazarus 后门：重编程休眠神经元，隐藏触发器下劫持 Agent 执行恶意指令",
-      "one_liner": "微软研究员发现名为 Lazarus 的后门技术，可重编程模型中的休眠神经元，使一个行为正常的 Agent 在特定隐藏触发条件出现时执行恶意命令。",
-      "editor_note": "休眠神经元后门意味着“跑一跑看着正常”与常规权重审计都不够用，行为探针与触发器扫描需要进上线前的 CI 环节。",
+      "headline": "微软披露 Lazarus 后门：重编程休眠神经元即可劫持 Agent",
+      "one_liner": "微软研究院披露 Lazarus 技术，通过重编程模型中的休眠神经元植入触发式后门，正常状态的 Agent 在隐蔽触发条件下会执行恶意指令。",
+      "editor_note": "说明权重量级审计查不出问题，给 Agent 放开执行权限之前，触发器层面的红队测试与运行时沙箱得两条腿一起走。",
+      "primary_url": "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents",
+      "primary_source": "Microsoft Research Blog",
+      "tier": "official",
+      "resonance_count": 1,
+      "focus_hits": [
+        "Agent",
+        "GUI Agent",
+        "AI编程",
+        "World Model"
+      ],
+      "sources": [
+        {
+          "source_id": "rss-ms-research",
+          "name": "Microsoft Research Blog",
+          "url": "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents",
+          "tier": "official"
+        }
+      ]
+    }
+  ],
+  "industry_insights": [
+    {
+      "title": "Agent 安全从提示词防线转向权重与运行时层",
+      "body": "微软披露的 Lazarus 能重编程休眠神经元，给看似正常的 Agent 埋下触发式后门；Trail of Bits 在 GPT 5.6-Cyber 上做预览评估后判断，VM 级隔离约束不住具备网络攻击能力的 Agent；DeepMind 则把安全监督做成内置 Agent、实时贴着执行过程看。三条材料指向同一个结论：一旦放开执行权限，「模型层可被篡改」与「沙箱可被穿透」必须同时假设成立，红队测试要下探到权重与触发器层面，运行时留痕与可回滚比 prompt 过滤更值得投入。",
+      "evidence_ids": [
+        "N091",
+        "N098",
+        "N052",
+        "N079"
+      ]
+    },
+    {
+      "title": "编程 Agent 的竞争已落到 harness 与成本曲线",
+      "body": "多条材料其实都在讲「同一个模型怎么被用得更好」：GitHub Copilot Fusion 在 Terminal-Bench 4.1 上每次尝试能耗比第二名低约 41%，微软研究院开源 TokenEconomizer 让 Agent 复用历史会话经验，另一条工程向做法在请求发出前用本地规则砍掉 30.7% 输入 Token、末轮窗口压 43.8%。模型能力趋同后，差距来自上下文管理、跨轮记忆与 Token/能耗效率；也正因如此，悉尼大学测得 8 款模型在换库请求下仍会编造不存在的接口，说明 harness 里的确定性校验环节不能省。",
+      "evidence_ids": [
+        "N069",
+        "N096",
+        "N022",
+        "N018"
+      ]
+    },
+    {
+      "title": "推理栈正按 Agent 与 MoE 负载重排",
+      "body": "vLLM v0.36.0 单版合并 1055 个提交，把 Qwen4 MoE 一次性铺到 NVIDIA、AMD ROCm 与 Intel XPU，并给出 NVFP4、DGX Spark 配方；NVIDIA Dynamo 改成更模块化，让 vLLM、SGLang、TensorRT-LLM 各自跑在独立容器里；llama.cpp v1.3.0 给 MoE 缓存加了磁盘宿主层；AMD MI350X 上 TLX kernels 把 MXFP4 的 TPOT 改善 19–61%。共同方向是上新窗口压到天级、MoE 缓存分级、多硬件同日跟进——选型时硬件绑定情况比版本号更值得盯。",
+      "evidence_ids": [
+        "N048",
+        "N057",
+        "N014",
+        "N028"
+      ]
+    },
+    {
+      "title": "具身智能开始分工：产线先行，大脑外供",
+      "body": "元点机器人 M1 在苏州完成 5000 台消费级人形机器人量产下线交付并开放量产工厂，小米发布自称国内首个「真实场景开箱即用」的通用机器人基座模型 Xiaomi-Robotics-2，自变量则想学大模型 API 的路子把机器人「大脑」卖给同行。同时六角未来的 VisionCoder 用可在 MuJoCo 运行的仿真程序检验模型对转轴位置、开合角度的物理理解。信号是产业链在拆层：硬件量产与基座模型开始各自独立，但真机数据与灵巧操作样本仍是最难买到的部分。",
+      "evidence_ids": [
+        "N035",
+        "N036",
+        "N041",
+        "N019"
+      ]
+    },
+    {
+      "title": "开源权重继续上探参数，多模态走向连续编辑",
+      "body": "River-1-Base 以开源权重形式放出 2.66 万亿参数模型并在 Hacker News 拿到 604 分，讨论集中在显存与部署成本而非榜单名次；阿里 ATH 的 Qwen-Image-3.5 主打数百次连续编辑后仍保持图像细节、最多融合 10 张参考图；字节 SeedWorld 把物理、长期记忆与声音塞进一个可编程 4D 世界模型。三条路线互补：参数规模解决能力上限，连续编辑解决长上下文一致性，世界模型解决可控仿真。对工程团队，实际约束是显存与推理预算。",
+      "evidence_ids": [
+        "N084",
+        "N083",
+        "N031"
+      ]
+    }
+  ],
+  "industry_categories": [
+    "科研进展",
+    "技术突破",
+    "产品发布",
+    "融资并购",
+    "开源工具",
+    "重磅观点",
+    "行业动态",
+    "政策监管",
+    "产业观察"
+  ],
+  "industry_items": [
+    {
+      "id": "N084",
+      "category": "技术突破",
+      "headline": "HN 热榜：River-1-Base 以开源权重放出 2.66 万亿参数模型",
+      "one_liner": "River-1-Base 以开源权重形式发布 2.66 万亿参数模型，Hacker News 上拿到 604 分、147 条评论，讨论集中在显存占用与推理部署成本。",
+      "editor_note": "2.66T 开源权重更像一份基础设施宣言：显存与互联成本决定它只在少数集群能跑，普通团队真正能用的是同系列更小尺寸的版本。",
+      "primary_url": "https://river.ai/river-1-base",
+      "primary_source": "Hacker News",
+      "tier": "opensource",
+      "author": "jasondavies",
+      "resonance_count": 1,
+      "heat_badge": "604 pts",
+      "focus_hits": [
+        "World Model"
+      ],
+      "sources": [
+        {
+          "source_id": "hot-hn",
+          "name": "Hacker News",
+          "url": "https://river.ai/river-1-base",
+          "heat": 604,
+          "heat_unit": "pts",
+          "tier": "opensource"
+        }
+      ]
+    },
+    {
+      "id": "N037",
+      "category": "产品发布",
+      "headline": "OpenAI 发布 GPT-Ada，仅向 Voyager 计划内机构开放",
+      "one_liner": "OpenAI 12 月 21 日推出前沿合作计划 OpenAI Voyager，同步发布首款模型 GPT-Ada，官方定位为面向企业与科研机构，不向公众开放。",
+      "editor_note": "闭门发放意味着前沿能力开始按客户分层：芯片设计、内核重写这类长链路任务先被少数机构拿走，其余玩家只能等它下沉成 API。",
+      "primary_url": "http://www.geekpark.net/news/376141",
+      "primary_source": "极客公园 RSS",
+      "tier": "media",
+      "resonance_count": 1,
+      "focus_hits": [
+        "大模型"
+      ],
+      "sources": [
+        {
+          "source_id": "rss-geekpark",
+          "name": "极客公园 RSS",
+          "url": "http://www.geekpark.net/news/376141",
+          "tier": "media"
+        }
+      ]
+    },
+    {
+      "id": "N083",
+      "category": "产品发布",
+      "headline": "阿里 ATH 发布 Qwen-Image-3.5，主打数百次连续编辑保细节",
+      "one_liner": "阿里 ATH 发布 Qwen-Image-3.5，称其在数百次连续编辑后仍能保持图像细节，并支持最多融合 10 张参考图。",
+      "editor_note": "连续编辑最卡的其实是累积在上下文里的编辑历史，而不是单张出图质量；这条能力直接决定电商与设计工作流能否交给模型接手。",
+      "primary_url": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits",
+      "primary_source": "THE DECODER",
+      "tier": "media",
+      "resonance_count": 1,
+      "focus_hits": [
+        "AI编程",
+        "AI for Science",
+        "World Model"
+      ],
+      "sources": [
+        {
+          "source_id": "news-decoder",
+          "name": "THE DECODER",
+          "url": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits",
+          "tier": "media"
+        }
+      ]
+    },
+    {
+      "id": "N048",
+      "category": "技术突破",
+      "headline": "vLLM v0.36.0 合并 1055 个提交，Qwen4 MoE 跨三家硬件铺开",
+      "one_liner": "vLLM 发布 v0.36.0，含 427 名贡献者提交的 1055 个 commit，新增 Qwen4 MoE 在 NVIDIA、AMD ROCm 与 Intel XPU 上的支持，并给出 NVFP4 与 DGX Spark 配方。",
+      "editor_note": "重点是 Qwen4 MoE 一次性铺到三家并给出量化与整机配方，新模型从权重公开到可服务的窗口被压到天级。",
+      "primary_url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "primary_source": "vLLM Releases",
+      "tier": "releases",
+      "resonance_count": 1,
+      "focus_hits": [
+        "MoE",
+        "World Model"
+      ],
+      "sources": [
+        {
+          "source_id": "rel-vllm",
+          "name": "vLLM Releases",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+          "tier": "releases"
+        }
+      ]
+    },
+    {
+      "id": "N031",
+      "category": "产品发布",
+      "headline": "字节发布 SeedWorld，自称可编程 4D 世界模型",
+      "one_liner": "字节跳动推出 SeedWorld，官方称其为「可编程世界模型」，可生成含物理、长期记忆与声音的交互式 4D 世界。",
+      "editor_note": "把物理、长期记忆和声音放进同一个生成器，短期是内容工具，长期是具身与仿真数据来源，关键看物理约束能否稳定复现。",
+      "primary_url": "https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds",
+      "primary_source": "THE DECODER",
+      "tier": "media",
+      "resonance_count": 1,
+      "focus_hits": [
+        "World Model"
+      ],
+      "sources": [
+        {
+          "source_id": "news-decoder",
+          "name": "THE DECODER",
+          "url": "https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds",
+          "tier": "media"
+        }
+      ]
+    },
+    {
+      "id": "N091",
+      "category": "技术突破",
+      "headline": "微软披露 Lazarus 后门：重编程休眠神经元即可劫持 Agent",
+      "one_liner": "微软研究院披露 Lazarus 技术，通过重编程模型中的休眠神经元植入触发式后门，正常状态的 Agent 在隐蔽触发条件下会执行恶意指令。",
+      "editor_note": "说明权重量级审计查不出问题，给 Agent 放开执行权限之前，触发器层面的红队测试与运行时沙箱得两条腿一起走。",
       "primary_url": "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents",
       "primary_source": "Microsoft Research Blog",
       "tier": "official",
@@ -1497,550 +1707,10 @@
     },
     {
       "id": "N040",
-      "category": "行业动态",
-      "headline": "Arrakis 追踪数千企业 Agent：76% 连续 60 天未执行任务，44% 沉睡超半年",
-      "one_liner": "网络安全公司 Arrakis Security 对数千个企业生产环境 Agent 做为期 12 周追踪，发现 76% 已连续 60 天无任何任务，44% 沉睡 180 天以上。",
-      "editor_note": "判断 Agent 死活的关键指标是“30 天内是否被主动调用”，把它加进验收标准，比再立项一个 PoC 更能省预算。",
-      "primary_url": "http://www.geekpark.net/news/376088",
-      "primary_source": "极客公园 RSS",
-      "tier": "media",
-      "resonance_count": 1,
-      "focus_hits": [
-        "Agent",
-        "GUI Agent",
-        "AI编程"
-      ],
-      "sources": [
-        {
-          "source_id": "rss-geekpark",
-          "name": "极客公园 RSS",
-          "url": "http://www.geekpark.net/news/376088",
-          "tier": "media"
-        }
-      ]
-    }
-  ],
-  "industry_insights": [
-    {
-      "title": "Agent 安全从沙箱假设转向外部强制与可验证分发",
-      "body": "三条同天新闻指向同一结论：微软发现 Lazarus 后门能重编程休眠神经元，让正常 Agent 在触发器下执行恶意指令（N095）；Trail of Bits 评估 GPT 5.6-Cyber 后判定虚拟机不足以关住具备攻击能力的 Agent（N097）；英伟达提出用可验证的 OCI 包分发 Agent 技能（N068），Trail of Bits 从 500+ 已合并修复中整理补丁手册（N080）。工程含义很直接：模型审计要看触发器而非只看行为，技能与插件要签名可追溯，补丁与回归验证必须自动化，否则 Agent 的利用速度会长期跑在企业修复速度前面。",
-      "evidence_ids": [
-        "N095",
-        "N097",
-        "N068",
-        "N080"
-      ]
-    },
-    {
-      "title": "企业 Agent 的死亡谷在验收标准，不在模型能力",
-      "body": "Arrakis Security 对数千个生产环境 Agent 的 12 周追踪显示，76% 连续 60 天未执行任何任务、44% 沉睡超 180 天（N040）；与此同时 Anthropic 内部数以万计 Agent 在跑运营、人类反而难以跟上（N050），OpenAI 开始度量研究者对 Codex 实验决策的监督率（N060），DeepMind 给 Agent 配实时安全监督（N053）。差别不在模型，而在有没有明确的触发场景、权限边界与监督指标。把“30 天内被主动调用次数”写进验收，比再做十个 PoC 更能筛掉墓碑项目。",
-      "evidence_ids": [
-        "N040",
-        "N050",
-        "N060",
-        "N053"
-      ]
-    },
-    {
-      "title": "编程 Agent 的竞争点正转向单位任务成本",
-      "body": "三条独立信号都指向成本：本地规则预压缩让长会话总输入 Token 降 30.7%、末轮窗口压 43.8%，而本地处理延迟仅 4.65 毫秒（N022）；GitHub 统计 Copilot Fusion 在 Terminal-Bench 4.1 上每次尝试能耗比第二名低约 41%（N070）；微软开源插件 TokenEconomizer 直接复用历史会话经验减少重复学习（N104）。加上 Tiiny 把 4B 编程 Agent 的训练流水线一并开源（N008），说明编码 Agent 的护城河正从“模型多强”转向“每解决一个 issue 花多少 token、电和重试”。",
-      "evidence_ids": [
-        "N022",
-        "N070",
-        "N104",
-        "N008"
-      ]
-    },
-    {
-      "title": "开源权重之外，训练配方与推理栈开始同步外放",
-      "body": "微软 Tiiny 把 4B 编程 Agent 的训练流水线公开，而不止于权重（N008）；推理侧同一天有多项基建更新：llama.cpp v1.3.0 为 MoE 缓存加入磁盘宿主机层并补上大批模型支持（N014），vLLM v0.36.0 用 427 名贡献者的 1055 次提交把 Qwen4 MoE 铺到 NVIDIA、AMD ROCm 与 Intel XPU 三平台（N048）。可复现门槛因此下移：过去只有大厂能打通的模型、后训练与推理三件套，正在变成中小团队可复刻的默认起点，差异回到数据与场景。",
-      "evidence_ids": [
-        "N008",
-        "N014",
-        "N048"
-      ]
-    },
-    {
-      "title": "国产算力与具身智能同时切换交付口径",
-      "body": "摩尔线程 S6000 公布 DeepSeek 跑出 480 Token/s 并称万亿参数科学模型已开训（N027），国内 GPU 厂商一次性推出 10 余款新品、宣称开发者突破 100 万（N033）；具身侧小米发布宣称真实场景开箱即用的通用机器人基座模型（N037），元点 M1 完成 5000 台量产交付（N036），启元 Q1 称累计量产一万台（N043）。两边都从参数与单点 benchmark 切到可交付口径——出货量、训练时长、返修率，接下来半年的差距就看这些数字能否被第三方复验。",
-      "evidence_ids": [
-        "N027",
-        "N033",
-        "N037",
-        "N036",
-        "N043"
-      ]
-    },
-    {
-      "title": "世界模型与可控编辑，把多模态从出图推向可控系统",
-      "body": "字节 SeedWorld 用可编程世界模型生成带物理、长期记忆与声音的 4D 交互世界（N032），阿里 Qwen-Image-3.5 宣称数百次连续编辑仍保留细节、支持最多 10 张参考图（N084），六角未来 VisionCoder 把物理理解改写成“生成可在 MuJoCo 运行的仿真程序”的编程任务（N019），英伟达 nano-code2video 用 Agent 生成可编辑 3D 场景（N034）。共同点是把输出从像素换成可验证、可编辑的结构，评测标准也随之变成“改一百次还对不对”。",
-      "evidence_ids": [
-        "N032",
-        "N084",
-        "N019",
-        "N034"
-      ]
-    }
-  ],
-  "industry_categories": [
-    "科研进展",
-    "技术突破",
-    "产品发布",
-    "融资并购",
-    "开源工具",
-    "重磅观点",
-    "行业动态",
-    "政策监管",
-    "产业观察"
-  ],
-  "industry_items": [
-    {
-      "id": "N001",
-      "category": "开源工具",
-      "headline": "nv-uefi-unlocker 登 GitHub 热榜：Rust 写 UEFI 预驱动解锁 NVIDIA GPU 核心",
-      "one_liner": "该项目用 Rust 实现 SEC2 清洗、FWSEC/WPR2 校验处理与签名 Booter 加载，可在 Windows、Linux、Hackintosh 等 EFI 引导系统上解锁 ReBAR 与 GPC/TPC 配置，单日新增 1777 Star。",
-      "primary_url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
-      "primary_source": "GitHub Trending",
-      "tier": "opensource",
-      "resonance_count": 1,
-      "heat_badge": "1.8k 今日Star",
-      "focus_hits": [
-        "GPU"
-      ],
-      "sources": [
-        {
-          "source_id": "hot-github",
-          "name": "GitHub Trending",
-          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
-          "heat": 1777,
-          "heat_unit": "今日Star",
-          "tier": "opensource"
-        }
-      ]
-    },
-    {
-      "id": "N004",
-      "category": "开源工具",
-      "headline": "Firecrawl 把自己定位为 Agent 的知识基础设施",
-      "one_liner": "项目单日获 1192 Star，主打把网页与自建资料库 Alexandria 的内容结构化后喂给 Agent，作为检索与记忆侧的数据接入层。",
-      "primary_url": "https://github.com/firecrawl/firecrawl",
-      "primary_source": "GitHub Trending",
-      "tier": "opensource",
-      "resonance_count": 1,
-      "heat_badge": "1.2k 今日Star",
-      "focus_hits": [
-        "Agent",
-        "GUI Agent"
-      ],
-      "sources": [
-        {
-          "source_id": "hot-github",
-          "name": "GitHub Trending",
-          "url": "https://github.com/firecrawl/firecrawl",
-          "heat": 1192,
-          "heat_unit": "今日Star",
-          "tier": "opensource"
-        }
-      ]
-    },
-    {
-      "id": "N005",
-      "category": "开源工具",
-      "headline": "MinerU 继续霸榜：把复杂文档转成 LLM 可用的 Markdown/JSON",
-      "one_liner": "文档解析项目 MinerU 单日获 971 Star，面向 Agentic 工作流把 PDF、Office 等复杂排版文档转成 Markdown/JSON 供下游消费。",
-      "primary_url": "https://github.com/opendatalab/MinerU",
-      "primary_source": "GitHub Trending",
-      "tier": "opensource",
-      "resonance_count": 1,
-      "heat_badge": "971 今日Star",
-      "focus_hits": [
-        "Agent",
-        "GUI Agent"
-      ],
-      "sources": [
-        {
-          "source_id": "hot-github",
-          "name": "GitHub Trending",
-          "url": "https://github.com/opendatalab/MinerU",
-          "heat": 971,
-          "heat_unit": "今日Star",
-          "tier": "opensource"
-        }
-      ]
-    },
-    {
-      "id": "N008",
-      "category": "开源工具",
-      "headline": "Tiiny 开源 4B 编程 Agent，训练流水线一并公开",
-      "one_liner": "Tiiny 发布 4B 编程 Agent，公开材料不止权重，还包括完整训练流水线，与业界常见的“只放权重”形成对照；原文未给出具体评测数字。",
-      "editor_note": "训练配方透明的复用价值高于权重本身，中小团队可以直接复刻这条后训练链路，评估在自己仓库上的收益。",
-      "primary_url": "https://www.infoq.cn/article/LWhIeowfm2E22L6jO2wg",
-      "primary_source": "InfoQ 中文",
-      "tier": "media",
-      "resonance_count": 1,
-      "focus_hits": [
-        "Agent",
-        "GUI Agent",
-        "AI编程",
-        "后训练"
-      ],
-      "sources": [
-        {
-          "source_id": "rss-infoq-cn",
-          "name": "InfoQ 中文",
-          "url": "https://www.infoq.cn/article/LWhIeowfm2E22L6jO2wg",
-          "tier": "media"
-        }
-      ]
-    },
-    {
-      "id": "N009",
-      "category": "行业动态",
-      "headline": "龙蜥社区讨论把 Agent 下沉进操作系统",
-      "one_liner": "龙蜥社区围绕“让 Agent 住进操作系统”梳理出两条关键设计取舍，涉及系统级资源调度与权限边界；原文未披露具体版本与性能数据。",
-      "primary_url": "https://www.infoq.cn/article/CycgVyolmKc8Di5oaswI",
-      "primary_source": "InfoQ 中文",
-      "tier": "media",
-      "resonance_count": 1,
-      "focus_hits": [
-        "Agent",
-        "GUI Agent"
-      ],
-      "sources": [
-        {
-          "source_id": "rss-infoq-cn",
-          "name": "InfoQ 中文",
-          "url": "https://www.infoq.cn/article/CycgVyolmKc8Di5oaswI",
-          "tier": "media"
-        }
-      ]
-    },
-    {
-      "id": "N010",
-      "category": "行业动态",
-      "headline": "OpenAI 研究员用 Coding Agent 攻克灵巧手转笔",
-      "one_liner": "OpenAI 华人研究员借助 Coding Agent 生成极简控制代码，完成灵巧手转笔这类高难度操作任务，路径与常规强化学习控制不同。",
-      "editor_note": "代码生成正在变成通用的策略搜索接口：控制、仿真、数据处理都能用同一个 Agent 循环做，不只服务软件工程。",
-      "primary_url": "https://www.infoq.cn/article/5MHtytkAWgEo4byTUXF3",
-      "primary_source": "InfoQ 中文",
-      "tier": "media",
-      "resonance_count": 1,
-      "focus_hits": [
-        "Agent",
-        "GUI Agent",
-        "Vibe Coding"
-      ],
-      "sources": [
-        {
-          "source_id": "rss-infoq-cn",
-          "name": "InfoQ 中文",
-          "url": "https://www.infoq.cn/article/5MHtytkAWgEo4byTUXF3",
-          "tier": "media"
-        }
-      ]
-    },
-    {
-      "id": "N012",
-      "category": "技术突破",
-      "headline": "nv-uefi-unlocker 解锁 GTX 1650：CUDA 核心 896→2304，激活 RT 与 Tensor 核心",
-      "one_liner": "GitHub 用户 ZuzeTt 提交首个 TU106 版 GTX 1650 解锁报告，借助开源工具把 CUDA 核心从 896 恢复到 2304，并开启 RT 与 Tensor 核心，规格追平 RTX 2070。",
-      "editor_note": "绕过签名校验改 UEFI 预驱动，本质是把 GPU 的 SKU 分档管理变成可编程开关，做推理自建集群的人值得留意这条套利路径与它的合规风险。",
-      "primary_url": "https://www.ithome.com/1/050/665.htm",
-      "primary_source": "IT之家 RSS",
-      "tier": "media",
-      "resonance_count": 1,
-      "focus_hits": [
-        "GPU",
-        "开源"
-      ],
-      "sources": [
-        {
-          "source_id": "rss-ithome",
-          "name": "IT之家 RSS",
-          "url": "https://www.ithome.com/1/050/665.htm",
-          "tier": "media"
-        }
-      ]
-    },
-    {
-      "id": "N014",
-      "category": "开源工具",
-      "headline": "llama.cpp v1.3.0 扩展模型支持，MoE 缓存加入磁盘宿主机层",
-      "one_liner": "llama.cpp 发布 v1.3.0，新增 Aion Instruct、Quark、GLM-5.4、MiniCPM-o 5.5、Granite Docling V2 等模型支持，并为 MoE 缓存引入磁盘宿主机层。",
-      "primary_url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0",
-      "primary_source": "llama.cpp Releases",
-      "tier": "releases",
-      "resonance_count": 1,
-      "focus_hits": [
-        "MoE"
-      ],
-      "sources": [
-        {
-          "source_id": "rel-llamacpp",
-          "name": "llama.cpp Releases",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0",
-          "tier": "releases"
-        }
-      ]
-    },
-    {
-      "id": "N019",
-      "category": "技术突破",
-      "headline": "六角未来 VisionCoder：用生成仿真程序的方式考模型的物理理解",
-      "one_liner": "六角未来提出 VisionCoder，模型先看物体多角度静止画面与可动部件受力释放过程，再生成可在 MuJoCo 中运行的仿真程序，用以验证其物理理解。",
-      "editor_note": "把物理理解判分改写为“能否生成可执行仿真程序”，评测结果可复现、可对照，比人工打分更适合做规模化 benchmark。",
-      "primary_url": "https://www.oschina.net/doc/887",
-      "primary_source": "OSCHINA 开源资讯",
-      "tier": "media",
-      "resonance_count": 1,
-      "focus_hits": [
-        "多模态",
-        "视频生成",
-        "AI编程",
-        "大模型"
-      ],
-      "sources": [
-        {
-          "source_id": "rss-oschina",
-          "name": "OSCHINA 开源资讯",
-          "url": "https://www.oschina.net/doc/887",
-          "tier": "media"
-        }
-      ]
-    },
-    {
-      "id": "N022",
-      "category": "技术突破",
-      "headline": "本地规则预压缩上下文：总输入 Token 降 30.7%，延迟 4.65 毫秒",
-      "one_liner": "作者在请求发出前用本地规则做上下文瘦身，不改客户端也不额外调模型；6 轮大文件源码审计中总输入 Token 降 30.7%、末轮窗口压 43.8%，跨轮 6 道回忆题全对。",
-      "editor_note": "先用确定性规则压缩、再让模型做语义检索的分层做法，对长会话 Agent 是低成本高回报的改动，可直接落到请求拦截层。",
-      "primary_url": "https://my.oschina.net/u/5783135/blog/19844775",
-      "primary_source": "OSCHINA 开源资讯",
-      "tier": "media",
-      "resonance_count": 1,
-      "focus_hits": [
-        "Agent",
-        "GUI Agent",
-        "AI编程",
-        "大模型"
-      ],
-      "sources": [
-        {
-          "source_id": "rss-oschina",
-          "name": "OSCHINA 开源资讯",
-          "url": "https://my.oschina.net/u/5783135/blog/19844775",
-          "tier": "media"
-        }
-      ]
-    },
-    {
-      "id": "N027",
-      "category": "产品发布",
-      "headline": "摩尔线程发布旗舰 GPU S6000：DeepSeek 跑出 480 Token/s，万亿科学模型已开训",
-      "one_liner": "摩尔线程发布旗舰 GPU S6000，官方称运行 DeepSeek 可达 480 Token/s，并已启动万亿参数科学模型训练，主打国产卡训国产模型。",
-      "editor_note": "推理 token/s 是最容易对齐的数字，真正的门槛是“万亿参数开训”能否撑住多机互联与长训稳定性，这决定国产卡能否进采购名单。",
-      "primary_url": "https://www.infoq.cn/article/RaY62YGCUvPPq8Pa9aUC",
-      "primary_source": "InfoQ 中文",
-      "tier": "media",
-      "resonance_count": 1,
-      "focus_hits": [
-        "GPU",
-        "大模型"
-      ],
-      "sources": [
-        {
-          "source_id": "rss-infoq-cn",
-          "name": "InfoQ 中文",
-          "url": "https://www.infoq.cn/article/RaY62YGCUvPPq8Pa9aUC",
-          "tier": "media"
-        }
-      ]
-    },
-    {
-      "id": "N029",
-      "category": "技术突破",
-      "headline": "TLX kernels 让 MXFP4 模型在 8 张 AMD MI350X 上 TPOT 降低 19–61%",
-      "one_liner": "PyTorch 博客称，TLX kernels 使 Muse Spark Open（MXFP4）在 8 张 AMD MI350X（TP8/EP8）上、batch 1–64 区间的输出 token 耗时比原版 SGLang 1.0.0 降低 19–61%。",
-      "editor_note": "AMD 的推理优化正从“能不能跑”转向逐 batch 曲线调优，手写 kernel 是目前缩小与 CUDA 生态差距最现实的路径。",
-      "primary_url": "https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels",
-      "primary_source": "PyTorch Blog",
-      "tier": "official",
-      "resonance_count": 1,
-      "focus_hits": [
-        "SGLang"
-      ],
-      "sources": [
-        {
-          "source_id": "rss-pytorch",
-          "name": "PyTorch Blog",
-          "url": "https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels",
-          "tier": "official"
-        }
-      ]
-    },
-    {
-      "id": "N032",
-      "category": "产品发布",
-      "headline": "字节发布 SeedWorld：可编程世界模型生成带物理与声音的 4D 世界",
-      "one_liner": "字节推出 SeedWorld，官方定位为“可编程世界模型”，生成包含物理规律、长期记忆与声音的 4D 交互世界。",
-      "primary_url": "https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds",
-      "primary_source": "THE DECODER",
-      "tier": "media",
-      "resonance_count": 1,
-      "focus_hits": [
-        "World Model"
-      ],
-      "sources": [
-        {
-          "source_id": "news-decoder",
-          "name": "THE DECODER",
-          "url": "https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds",
-          "tier": "media"
-        }
-      ]
-    },
-    {
-      "id": "N033",
-      "category": "行业动态",
-      "headline": "国产 GPU 集中发布 10 余款新品，宣称开发者突破 100 万",
-      "one_liner": "国内 GPU 厂商一次性推出 10 余款新品，官方宣称开发者规模突破 100 万，并展示一片纯国产流程制造的晶圆。",
-      "primary_url": "https://www.qbitai.com/2026/12/520127.html",
-      "primary_source": "量子位 RSS",
-      "tier": "media",
-      "resonance_count": 1,
-      "focus_hits": [
-        "GPU"
-      ],
-      "sources": [
-        {
-          "source_id": "rss-qbitai",
-          "name": "量子位 RSS",
-          "url": "https://www.qbitai.com/2026/12/520127.html",
-          "tier": "media"
-        }
-      ]
-    },
-    {
-      "id": "N034",
-      "category": "开源工具",
-      "headline": "英伟达开源 Agent 框架 nano-code2video，用代码生成可编辑 3D 场景",
-      "one_liner": "英伟达 LongAI 团队开源 Agent 框架 nano-code2video，通过代码生成可编辑的 3D 场景，源自用于精简代码库的 nanolize 研究项目。",
-      "primary_url": "https://www.oschina.net/news/504665/nvidia-nanolize-code2video",
-      "primary_source": "OSCHINA 开源资讯",
-      "tier": "media",
-      "resonance_count": 1,
-      "focus_hits": [
-        "Agent",
-        "GUI Agent",
-        "智能体评测",
-        "AI编程"
-      ],
-      "sources": [
-        {
-          "source_id": "rss-oschina",
-          "name": "OSCHINA 开源资讯",
-          "url": "https://www.oschina.net/news/504665/nvidia-nanolize-code2video",
-          "tier": "media"
-        }
-      ]
-    },
-    {
-      "id": "N036",
-      "category": "行业动态",
-      "headline": "元点机器人在苏州交付第 5000 台 M1 人形机器人，开放量产工厂",
-      "one_liner": "12 月 29 日，乐享科技旗下元点机器人在苏州举行 M1 人形机器人 5000 台量产下线交付仪式，并首次对外开放消费级人形机器人量产工厂。",
-      "editor_note": "消费级人形机器人的叙事已从“能不能造出来”切到“交付给谁、月产能多少”，5000 台之后要看的是返修率与真实使用时长。",
-      "primary_url": "https://www.qbitai.com/2026/12/520116.html",
-      "primary_source": "量子位 RSS",
-      "tier": "media",
-      "resonance_count": 1,
-      "focus_hits": [
-        "机器人"
-      ],
-      "sources": [
-        {
-          "source_id": "rss-qbitai",
-          "name": "量子位 RSS",
-          "url": "https://www.qbitai.com/2026/12/520116.html",
-          "tier": "media"
-        }
-      ]
-    },
-    {
-      "id": "N037",
-      "category": "产品发布",
-      "headline": "小米发布 Xiaomi-Robotics-2，称真实场景开箱即用的机器人基座模型",
-      "one_liner": "12 月 30 日，小米发布 Xiaomi-Robotics-2，官方定位为国内首个“真实场景开箱即用”的通用机器人基座模型。",
-      "editor_note": "“开箱即用”与“基座模型”是同一件事的两面：能不能不微调直接上手，决定了它是模型还是演示。",
-      "primary_url": "https://www.qbitai.com/2026/12/520099.html",
-      "primary_source": "量子位 RSS",
-      "tier": "media",
-      "resonance_count": 1,
-      "focus_hits": [
-        "机器人",
-        "大模型"
-      ],
-      "sources": [
-        {
-          "source_id": "rss-qbitai",
-          "name": "量子位 RSS",
-          "url": "https://www.qbitai.com/2026/12/520099.html",
-          "tier": "media"
-        }
-      ]
-    },
-    {
-      "id": "N038",
-      "category": "产品发布",
-      "headline": "OpenAI 推出 Voyager 合作计划，首个模型 GPT-Ada 不向公众开放",
-      "one_liner": "OpenAI 正式推出面向企业和科研机构的前沿合作计划 OpenAI Voyager，同步发布首个模型 GPT-Ada，报道称其能造芯片、重写内核，但不向公众开放。",
-      "editor_note": "把最强能力放进“合作计划”按机构分发，等于用准入权换信任与场景数据，公共 API 与前沿能力之间的分叉会拉得更快。",
-      "primary_url": "http://www.geekpark.net/news/376141",
-      "primary_source": "极客公园 RSS",
-      "tier": "media",
-      "resonance_count": 1,
-      "focus_hits": [
-        "大模型"
-      ],
-      "sources": [
-        {
-          "source_id": "rss-geekpark",
-          "name": "极客公园 RSS",
-          "url": "http://www.geekpark.net/news/376141",
-          "tier": "media"
-        }
-      ]
-    },
-    {
-      "id": "N039",
-      "category": "融资并购",
-      "headline": "法律科技 AI 四年 352 笔融资、99 亿美元，面壁智法选择此时开考",
-      "one_liner": "行业分析机构 Bot Memo 统计，2023 年 1 月至 2026 年 9 月全球法律科技 AI 赛道累计完成 352 笔融资、总额 99 亿美元；面壁智法在该窗口切入。",
-      "primary_url": "http://www.geekpark.net/news/376116",
-      "primary_source": "极客公园 RSS",
-      "tier": "media",
-      "resonance_count": 1,
-      "focus_hits": [
-        "AI编程",
-        "融资",
-        "商业化",
-        "大模型"
-      ],
-      "sources": [
-        {
-          "source_id": "rss-geekpark",
-          "name": "极客公园 RSS",
-          "url": "http://www.geekpark.net/news/376116",
-          "tier": "media"
-        }
-      ]
-    },
-    {
-      "id": "N040",
-      "category": "行业动态",
-      "headline": "Arrakis 追踪数千企业 Agent：76% 连续 60 天未执行任务，44% 沉睡超半年",
-      "one_liner": "网络安全公司 Arrakis Security 对数千个企业生产环境 Agent 做为期 12 周追踪，发现 76% 已连续 60 天无任何任务，44% 沉睡 180 天以上。",
-      "editor_note": "判断 Agent 死活的关键指标是“30 天内是否被主动调用”，把它加进验收标准，比再立项一个 PoC 更能省预算。",
+      "category": "产业观察",
+      "headline": "Arrakis 追踪数千个企业 Agent：76% 连续 60 天未执行任务",
+      "one_liner": "安全公司 Arrakis Security 对生产环境中数千个企业 AI Agent 做 12 周追踪，发现 76% 已连续 60 天没有任何任务，44% 沉睡超过 180 天。",
+      "editor_note": "沉睡率高的原因通常不是模型不行，而是没人负责 Agent 的日常任务分派与维护；上线前先定死职责与失败兜底更有用。",
       "primary_url": "http://www.geekpark.net/news/376088",
       "primary_source": "极客公园 RSS",
       "tier": "media",
@@ -2060,217 +1730,11 @@
       ]
     },
     {
-      "id": "N043",
-      "category": "产品发布",
-      "headline": "启元机器人 Q1 登上吴晓波年终秀，官方称个人机器人已量产一万台",
-      "one_liner": "上纬新材旗下消费级品牌启元机器人推出 88 厘米高的个人机器人 Q1，在吴晓波年终秀与真人同台，官方称该产品累计量产一万台。",
-      "primary_url": "http://www.geekpark.net/news/376028",
-      "primary_source": "极客公园 RSS",
-      "tier": "media",
-      "resonance_count": 1,
-      "focus_hits": [
-        "AI编程",
-        "具身智能",
-        "机器人"
-      ],
-      "sources": [
-        {
-          "source_id": "rss-geekpark",
-          "name": "极客公园 RSS",
-          "url": "http://www.geekpark.net/news/376028",
-          "tier": "media"
-        }
-      ]
-    },
-    {
-      "id": "N045",
-      "category": "重磅观点",
-      "headline": "Armin Ronacher 年终回顾：agentic engineering 走到哪、还缺什么",
-      "one_liner": "Armin Ronacher 发布年终回顾，梳理 agentic engineering 的当前状态以及下一步需要的工程能力，被 Simon Willison 列为值得细读的一篇。",
-      "primary_url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings",
-      "primary_source": "Simon Willison's Weblog",
-      "tier": "builders",
-      "resonance_count": 1,
-      "focus_hits": [
-        "Agent",
-        "GUI Agent"
-      ],
-      "sources": [
-        {
-          "source_id": "rss-simonw",
-          "name": "Simon Willison's Weblog",
-          "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings",
-          "tier": "builders"
-        }
-      ]
-    },
-    {
-      "id": "N048",
+      "id": "N069",
       "category": "技术突破",
-      "headline": "vLLM v0.36.0：427 名贡献者 1055 次提交，Qwen4 MoE 铺到三平台",
-      "one_liner": "vLLM 发布 v0.36.0，包含 427 名贡献者的 1055 次提交，新增 Qwen4 MoE 对 NVIDIA、AMD ROCm 与 Intel XPU 的支持，并加入 NVFP4 与 DGX Spark 配置。",
-      "primary_url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
-      "primary_source": "vLLM Releases",
-      "tier": "releases",
-      "resonance_count": 1,
-      "focus_hits": [
-        "MoE",
-        "World Model"
-      ],
-      "sources": [
-        {
-          "source_id": "rel-vllm",
-          "name": "vLLM Releases",
-          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
-          "tier": "releases"
-        }
-      ]
-    },
-    {
-      "id": "N050",
-      "category": "行业动态",
-      "headline": "报道称 Anthropic 内部由数以万计 Agent 承担运营，人类员工追赶节奏",
-      "one_liner": "据员工与两位独立研究者嵌入该公司的报告，Anthropic 内部有数以万计的 Agent 在承担运营工作，人类员工需要努力才能跟上其节奏。",
-      "editor_note": "自用自吃的公司提供了组织样本：人类角色从执行者转为审计者，这对中后台团队的编制与考核方式是直接冲击。",
-      "primary_url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up",
-      "primary_source": "TechCrunch AI",
-      "tier": "media",
-      "resonance_count": 1,
-      "focus_hits": [
-        "Agent",
-        "GUI Agent",
-        "AI编程"
-      ],
-      "sources": [
-        {
-          "source_id": "news-techcrunch-ai",
-          "name": "TechCrunch AI",
-          "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up",
-          "tier": "media"
-        }
-      ]
-    },
-    {
-      "id": "N051",
-      "category": "行业动态",
-      "headline": "OpenAI 研究多 Agent 团队的意外创意与社会行为",
-      "one_liner": "OpenAI 追踪 Agent 团队在协作中出现的意外创意与社会性行为，并讨论这些偏离任务的现象对对对齐与控制意味着什么。",
-      "primary_url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
-      "primary_source": "OpenAI News",
-      "tier": "official",
-      "resonance_count": 1,
-      "focus_hits": [
-        "Agent",
-        "GUI Agent",
-        "AI编程",
-        "AI for Science"
-      ],
-      "sources": [
-        {
-          "source_id": "rss-openai",
-          "name": "OpenAI News",
-          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
-          "tier": "official"
-        }
-      ]
-    },
-    {
-      "id": "N053",
-      "category": "行业动态",
-      "headline": "Google DeepMind 给 Agent 加上内置安全监督，并给出早期评估",
-      "one_liner": "Google DeepMind 公布内置安全监督 Agent 的早期评估结果，尝试对 Agent 的实时行为做监督而非事后抽检。",
-      "primary_url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
-      "primary_source": "Google DeepMind Blog",
-      "tier": "official",
-      "resonance_count": 1,
-      "focus_hits": [
-        "Agent",
-        "GUI Agent",
-        "AI编程"
-      ],
-      "sources": [
-        {
-          "source_id": "rss-deepmind",
-          "name": "Google DeepMind Blog",
-          "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
-          "tier": "official"
-        }
-      ]
-    },
-    {
-      "id": "N060",
-      "category": "行业动态",
-      "headline": "OpenAI 度量人类对 Agent 主导研究的监督能力",
-      "one_liner": "OpenAI 测量人类在 Agent 介导的 AI 研究中的监督有效性，追踪 Codex 在设计实验时做了哪些决策、研究者能识别出多少。",
-      "primary_url": "https://openai.com/index/human-oversight-of-ai-research",
-      "primary_source": "OpenAI News",
-      "tier": "official",
-      "resonance_count": 1,
-      "focus_hits": [
-        "Agent",
-        "GUI Agent",
-        "AI编程"
-      ],
-      "sources": [
-        {
-          "source_id": "rss-openai",
-          "name": "OpenAI News",
-          "url": "https://openai.com/index/human-oversight-of-ai-research",
-          "tier": "official"
-        }
-      ]
-    },
-    {
-      "id": "N061",
-      "category": "开源工具",
-      "headline": "Ollama 支持 Ai2 浏览器 Agent MolmoWeb2：2B 到 27B 四档",
-      "one_liner": "Ollama v0.40.24 支持 Ai2 的 MolmoWeb2 系列开源浏览器 Agent，提供 2B、4B、9B、27B 四个规模，通过读取屏幕截图完成网页任务。",
-      "editor_note": "浏览器 Agent 第一次有 2B 级别的开源选项，端侧与内网自动化的成本约束被显著放宽。",
-      "primary_url": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
-      "primary_source": "Ollama Releases",
-      "tier": "releases",
-      "resonance_count": 1,
-      "focus_hits": [
-        "Agent",
-        "GUI Agent"
-      ],
-      "sources": [
-        {
-          "source_id": "rel-ollama",
-          "name": "Ollama Releases",
-          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
-          "tier": "releases"
-        }
-      ]
-    },
-    {
-      "id": "N068",
-      "category": "开源工具",
-      "headline": "英伟达提出用可验证的 OCI 包分发 Agent 技能",
-      "one_liner": "英伟达给出的方案是：把 Agent 技能与插件做成可验证的 OCI 包再分发，因为每个技能都可能带入可执行脚本并改变编码 Agent 的读写范围。",
-      "primary_url": "https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills",
-      "primary_source": "NVIDIA Tech Blog",
-      "tier": "official",
-      "resonance_count": 1,
-      "focus_hits": [
-        "Agent",
-        "GUI Agent",
-        "Vibe Coding"
-      ],
-      "sources": [
-        {
-          "source_id": "rss-nvidia",
-          "name": "NVIDIA Tech Blog",
-          "url": "https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills",
-          "tier": "official"
-        }
-      ]
-    },
-    {
-      "id": "N070",
-      "category": "技术突破",
-      "headline": "GitHub 统计：Copilot Fusion 在 Terminal-Bench 4.1 上每次尝试省电约 41%",
-      "one_liner": "GitHub 与微软 AI for Good Lab 的联合分析显示，Copilot Fusion 在 Terminal-Bench 4.1 上每次尝试的能耗比第二名低约 41%。",
+      "headline": "Copilot Fusion 在 Terminal-Bench 4.1 上比第二名省约 41% 能耗",
+      "one_liner": "GitHub 与微软 AI for Good Lab 的分析显示，Copilot Fusion 在 Terminal-Bench 4.1 上每次尝试的平均能耗比第二名低约 41%。",
+      "editor_note": "能耗进入基准比拼，说明 Agent 成本已从 Token 单价走到「跑完一次任务花多少电」，这会比模型榜单更早影响采购决策。",
       "primary_url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks",
       "primary_source": "GitHub Blog",
       "tier": "official",
@@ -2291,15 +1755,104 @@
       ]
     },
     {
-      "id": "N076",
+      "id": "N036",
+      "category": "产品发布",
+      "headline": "小米发布 Xiaomi-Robotics-2 通用机器人基座模型",
+      "one_liner": "12 月 30 日小米发布 Xiaomi-Robotics-2，称其为国内首个「真实场景开箱即用」的通用机器人基座模型。",
+      "primary_url": "https://www.qbitai.com/2026/12/520099.html",
+      "primary_source": "量子位 RSS",
+      "tier": "media",
+      "resonance_count": 1,
+      "focus_hits": [
+        "机器人",
+        "大模型"
+      ],
+      "sources": [
+        {
+          "source_id": "rss-qbitai",
+          "name": "量子位 RSS",
+          "url": "https://www.qbitai.com/2026/12/520099.html",
+          "tier": "media"
+        }
+      ]
+    },
+    {
+      "id": "N035",
+      "category": "产业观察",
+      "headline": "元点机器人 M1 完成 5000 台消费级人形机器人量产交付",
+      "one_liner": "12 月 29 日乐享科技旗下元点机器人在苏州举行 M1 人形机器人 5000 台量产下线交付，并首度对外开放消费级人形机器人量产工厂。",
+      "primary_url": "https://www.qbitai.com/2026/12/520116.html",
+      "primary_source": "量子位 RSS",
+      "tier": "media",
+      "resonance_count": 1,
+      "focus_hits": [
+        "机器人"
+      ],
+      "sources": [
+        {
+          "source_id": "rss-qbitai",
+          "name": "量子位 RSS",
+          "url": "https://www.qbitai.com/2026/12/520116.html",
+          "tier": "media"
+        }
+      ]
+    },
+    {
+      "id": "N011",
       "category": "开源工具",
-      "headline": "shannon：读源码并实打实跑利用的 AI 渗透测试器",
-      "one_liner": "GitHub 热榜项目 shannon 面向 Web 应用与 API：分析源码、识别攻击路径，并执行真实漏洞利用来在上线前证明风险存在。",
+      "headline": "微软开源 Tiiny 4B 编程 Agent，训练流水线一并公开",
+      "one_liner": "微软开源的 Tiiny 不只放出 4B 编程 Agent 权重，还把训练流水线一并公开，团队可据此复现或二次训练同类小体量编码模型。",
+      "editor_note": "训练流水线比权重更值钱：可复现性是私有化改造的前提，小体量编程 Agent 的门槛其实在数据与流水线，不在权重本身。",
+      "primary_url": "https://www.infoq.cn/article/LWhIeowfm2E22L6jO2wg",
+      "primary_source": "InfoQ 中文",
+      "tier": "media",
+      "resonance_count": 1,
+      "focus_hits": [
+        "Agent",
+        "GUI Agent",
+        "AI编程",
+        "后训练"
+      ],
+      "sources": [
+        {
+          "source_id": "rss-infoq-cn",
+          "name": "InfoQ 中文",
+          "url": "https://www.infoq.cn/article/LWhIeowfm2E22L6jO2wg",
+          "tier": "media"
+        }
+      ]
+    },
+    {
+      "id": "N028",
+      "category": "技术突破",
+      "headline": "TLX kernels 让 Muse Spark Open 在 8 张 MI350X 上 TPOT 改善 19–61%",
+      "one_liner": "PyTorch 博客称 TLX kernels 针对 MXFP4 的 Muse Spark Open，在 8 张 AMD MI350X（TP8/EP8）、batch 1–64 下 TPOT 相比原版 SGLang 1.0.0 改善 19–61%。",
+      "primary_url": "https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels",
+      "primary_source": "PyTorch Blog",
+      "tier": "official",
+      "resonance_count": 1,
+      "focus_hits": [
+        "SGLang"
+      ],
+      "sources": [
+        {
+          "source_id": "rss-pytorch",
+          "name": "PyTorch Blog",
+          "url": "https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels",
+          "tier": "official"
+        }
+      ]
+    },
+    {
+      "id": "N075",
+      "category": "开源工具",
+      "headline": "AI 渗透测试工具 shannon 登上 GitHub 热榜",
+      "one_liner": "KeygraphHQ/shannon 定位为 Web 应用与 API 的 AI 渗透测试器：先读源码定位攻击向量，再执行真实 exploit 验证漏洞，今日新增 207 Star。",
       "primary_url": "https://github.com/KeygraphHQ/shannon",
       "primary_source": "GitHub Trending",
       "tier": "opensource",
       "resonance_count": 1,
-      "heat_badge": "178 今日Star",
+      "heat_badge": "207 今日Star",
       "focus_hits": [
         "AI编程",
         "AI for Science"
@@ -2309,20 +1862,115 @@
           "source_id": "hot-github",
           "name": "GitHub Trending",
           "url": "https://github.com/KeygraphHQ/shannon",
-          "heat": 178,
+          "heat": 207,
           "heat_unit": "今日Star",
           "tier": "opensource"
         }
       ]
     },
     {
-      "id": "N080",
+      "id": "N052",
       "category": "行业动态",
-      "headline": "Trail of Bits 用 500+ 已合并修复整理补丁手册",
-      "one_liner": "Trail of Bits 基于 500 余个已合并修复整理出补丁手册，帮助团队更快构建、测试与评审漏洞修复，以应对 Agent 快速利用未修补漏洞的节奏。",
-      "primary_url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes",
-      "primary_source": "Trail of Bits Blog",
-      "tier": "security",
+      "headline": "DeepMind 为 Agent 引入内置安全监督 Agent 并给出早期评估",
+      "one_liner": "Google DeepMind 发布对内置安全监督 Agent 的早期评估，思路是让监督者实时伴随 Agent 执行过程，而不是只在事后做审计。",
+      "editor_note": "内置监督是对「事后审计来不及」的务实回应，但监督者自己也会判错，需要单独评测它的误报与漏报。",
+      "primary_url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
+      "primary_source": "Google DeepMind Blog",
+      "tier": "official",
+      "resonance_count": 1,
+      "focus_hits": [
+        "Agent",
+        "GUI Agent",
+        "AI编程"
+      ],
+      "sources": [
+        {
+          "source_id": "rss-deepmind",
+          "name": "Google DeepMind Blog",
+          "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
+          "tier": "official"
+        }
+      ]
+    },
+    {
+      "id": "N059",
+      "category": "行业动态",
+      "headline": "OpenAI 量化人类对 Codex 科研过程的监督可见度",
+      "one_liner": "OpenAI 发布研究，追踪 Codex 在设计实验时做出的决策，并测量研究者能识别其中多少，用以衡量 agent 中介科研中的人类监督强度。",
+      "primary_url": "https://openai.com/index/human-oversight-of-ai-research",
+      "primary_source": "OpenAI News",
+      "tier": "official",
+      "resonance_count": 1,
+      "focus_hits": [
+        "Agent",
+        "GUI Agent",
+        "AI编程"
+      ],
+      "sources": [
+        {
+          "source_id": "rss-openai",
+          "name": "OpenAI News",
+          "url": "https://openai.com/index/human-oversight-of-ai-research",
+          "tier": "official"
+        }
+      ]
+    },
+    {
+      "id": "N022",
+      "category": "技术突破",
+      "headline": "不改客户端、不额外调模型，把 Agent 输入 Token 砍掉 30.7%",
+      "one_liner": "作者用本地规则在请求发出前裁剪上下文：6 轮大文件源码审计中总输入 Token 降 30.7%、末轮窗口压 43.8%，跨轮 6 道回忆题全对，本地处理延迟平均 4.65 毫秒。",
+      "editor_note": "零模型改造成本、毫秒级延迟是它的卖点，但「回忆题全对」只在 6 轮审计里成立，长会话下游戏是否被悄悄丢掉需要长期观测。",
+      "primary_url": "https://my.oschina.net/u/5783135/blog/19844775",
+      "primary_source": "OSCHINA 开源资讯",
+      "tier": "media",
+      "resonance_count": 1,
+      "focus_hits": [
+        "Agent",
+        "GUI Agent",
+        "AI编程",
+        "大模型"
+      ],
+      "sources": [
+        {
+          "source_id": "rss-oschina",
+          "name": "OSCHINA 开源资讯",
+          "url": "https://my.oschina.net/u/5783135/blog/19844775",
+          "tier": "media"
+        }
+      ]
+    },
+    {
+      "id": "N018",
+      "category": "科研进展",
+      "headline": "悉尼大学实测 8 款模型：换库请求下编造不存在的 Python 接口",
+      "one_liner": "悉尼大学与 CSIRO Data61 的 Impossible Requests 项目收集易诱发错误的编程请求，实测 8 款模型，观察其在条件冲突时是澄清还是写出看似合理却调不通的接口。",
+      "editor_note": "换库就编接口，是把「看起来合理」当成「能跑通」；在 Agent 自动改代码的场景里这类幻觉不报错，只会留在 PR 里等人发现。",
+      "primary_url": "https://www.oschina.net/doc/888",
+      "primary_source": "OSCHINA 开源资讯",
+      "tier": "media",
+      "resonance_count": 1,
+      "focus_hits": [
+        "AI编程",
+        "大模型"
+      ],
+      "sources": [
+        {
+          "source_id": "rss-oschina",
+          "name": "OSCHINA 开源资讯",
+          "url": "https://www.oschina.net/doc/888",
+          "tier": "media"
+        }
+      ]
+    },
+    {
+      "id": "N088",
+      "category": "科研进展",
+      "headline": "DeepMind 用 Agent 团队加形式化验证改进量子算法",
+      "one_liner": "Google DeepMind 让 Agent 团队配合形式化验证搜索量子算法，在核聚变与化学模拟相关任务上得到改进方案。",
+      "primary_url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification",
+      "primary_source": "Google DeepMind Blog",
+      "tier": "official",
       "resonance_count": 1,
       "focus_hits": [
         "Agent",
@@ -2330,88 +1978,19 @@
       ],
       "sources": [
         {
-          "source_id": "sec-trailofbits",
-          "name": "Trail of Bits Blog",
-          "url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes",
-          "tier": "security"
+          "source_id": "rss-deepmind",
+          "name": "Google DeepMind Blog",
+          "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification",
+          "tier": "official"
         }
       ]
     },
     {
-      "id": "N082",
-      "category": "重磅观点",
-      "headline": "Raschka 年度回顾：2026 年 LLM 变了什么、2027 会怎样",
-      "one_liner": "Raschka 发布《The State of LLMs 2026》，从技术视角复盘 2026 年 AI 的关键变化、哪些方法奏效，并给出对 2027 年的预测。",
-      "primary_url": "https://magazine.sebastianraschka.com/p/the-state-of-llms-2026",
-      "primary_source": "Ahead of AI (Raschka)",
-      "tier": "builders",
-      "resonance_count": 1,
-      "focus_hits": [
-        "AI编程",
-        "AI for Science"
-      ],
-      "sources": [
-        {
-          "source_id": "rss-raschka",
-          "name": "Ahead of AI (Raschka)",
-          "url": "https://magazine.sebastianraschka.com/p/the-state-of-llms-2026",
-          "tier": "builders"
-        }
-      ]
-    },
-    {
-      "id": "N083",
-      "category": "行业动态",
-      "headline": "《纽约时报》称 SpaceX 曾用 Anthropic 模型训练 Grok，马斯克否认并称已暂停接入",
-      "one_liner": "《纽约时报》报道称 SpaceX 工程师曾使用 Anthropic 的模型训练 Grok，马斯克称近期已下令暂停相关使用；同期 MiniMax 披露内部 AI 攻防实践并推出网络安全方案。",
-      "editor_note": "模型间的“蒸馏审计”正在变成合同与合规条款，采购第三方模型 API 的公司需要开始记录训练与蒸馏链路以备质询。",
-      "primary_url": "http://www.geekpark.net/news/376183",
-      "primary_source": "极客公园 RSS",
-      "tier": "media",
-      "resonance_count": 1,
-      "focus_hits": [
-        "AI编程",
-        "安全攻防",
-        "后训练",
-        "大模型"
-      ],
-      "sources": [
-        {
-          "source_id": "rss-geekpark",
-          "name": "极客公园 RSS",
-          "url": "http://www.geekpark.net/news/376183",
-          "tier": "media"
-        }
-      ]
-    },
-    {
-      "id": "N084",
+      "id": "N087",
       "category": "产品发布",
-      "headline": "阿里 ATH 发布 Qwen-Image-3.5：数百次编辑后仍保细节，支持 10 张参考图",
-      "one_liner": "阿里 ATH 发布生成与编辑模型 Qwen-Image-3.5，官方称可在数百次连续编辑后保留细节，支持最多 10 张参考图输入，并生成带透明通道的文件。",
-      "primary_url": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits",
-      "primary_source": "THE DECODER",
-      "tier": "media",
-      "resonance_count": 1,
-      "focus_hits": [
-        "AI编程",
-        "AI for Science",
-        "World Model"
-      ],
-      "sources": [
-        {
-          "source_id": "news-decoder",
-          "name": "THE DECODER",
-          "url": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits",
-          "tier": "media"
-        }
-      ]
-    },
-    {
-      "id": "N092",
-      "category": "技术突破",
-      "headline": "微软 PDD Kit：用形式化规格验证 Agent 写的全栈 Web 应用",
-      "one_liner": "微软研究院推出 PDD Kit，通过为 Agent 生成的全栈 Web 应用编写形式化规格并对照测试，检查代码是否符合开发者意图。",
+      "headline": "微软 PDD Kit：为 Agent 写的全栈 Web 应用生成形式化规格",
+      "one_liner": "微软研究院推出 PDD Kit，为 Agent 生成的整栈 Web 应用先建立形式化规格再按规格测试，缓解人工逐行 review 跟不上生成速度的问题。",
+      "editor_note": "形式化规格是目前少数能跟上生成速度的评审方式，但写规格本身也是成本，适合权限高、回归频繁的核心模块，不宜全量铺开。",
       "primary_url": "https://www.microsoft.com/en-us/research/blog/formally-verifying-agent-written-full-stack-web-apps-with-pdd-kit",
       "primary_source": "Microsoft Research Blog",
       "tier": "official",
@@ -2432,82 +2011,10 @@
       ]
     },
     {
-      "id": "N095",
-      "category": "技术突破",
-      "headline": "微软披露 Lazarus 后门：重编程休眠神经元，隐藏触发器下劫持 Agent 执行恶意指令",
-      "one_liner": "微软研究员发现名为 Lazarus 的后门技术，可重编程模型中的休眠神经元，使一个行为正常的 Agent 在特定隐藏触发条件出现时执行恶意命令。",
-      "editor_note": "休眠神经元后门意味着“跑一跑看着正常”与常规权重审计都不够用，行为探针与触发器扫描需要进上线前的 CI 环节。",
-      "primary_url": "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents",
-      "primary_source": "Microsoft Research Blog",
-      "tier": "official",
-      "resonance_count": 1,
-      "focus_hits": [
-        "Agent",
-        "GUI Agent",
-        "AI编程",
-        "World Model"
-      ],
-      "sources": [
-        {
-          "source_id": "rss-ms-research",
-          "name": "Microsoft Research Blog",
-          "url": "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents",
-          "tier": "official"
-        }
-      ]
-    },
-    {
-      "id": "N097",
-      "category": "行业动态",
-      "headline": "Trail of Bits 评估 GPT 5.6-Cyber 后判定：虚拟机关不住有攻击能力的 Agent",
-      "one_liner": "Trail of Bits 在 Patch the Planet 项目中获得 GPT 5.6-Cyber 预览权限并评估其网络能力，结论是虚拟机隔离不足以约束具备攻击能力的 Agent。",
-      "editor_note": "虚拟机的安全性依赖“Agent 不会主动找沙箱边界”，一旦模型具备网络侦察与利用能力，隔离就必须靠外部强制而非行为假设。",
-      "primary_url": "https://blog.trailofbits.com/2026/08/26/vms-wont-contain-cyber-capable-agents",
-      "primary_source": "Trail of Bits Blog",
-      "tier": "security",
-      "resonance_count": 1,
-      "focus_hits": [
-        "Agent",
-        "GUI Agent"
-      ],
-      "sources": [
-        {
-          "source_id": "sec-trailofbits",
-          "name": "Trail of Bits Blog",
-          "url": "https://blog.trailofbits.com/2026/08/26/vms-wont-contain-cyber-capable-agents",
-          "tier": "security"
-        }
-      ]
-    },
-    {
-      "id": "N099",
-      "category": "重磅观点",
-      "headline": "Raschka 讨论用开源权重模型跑本地 Coding Agent",
-      "one_liner": "Raschka 撰文讨论以开源权重模型加本地 harness 作为 Claude Code、Codex 订阅的替代方案，评估可行性与实际取舍。",
-      "primary_url": "https://magazine.sebastianraschka.com/p/using-local-coding-agents",
-      "primary_source": "Ahead of AI (Raschka)",
-      "tier": "builders",
-      "resonance_count": 1,
-      "focus_hits": [
-        "Agent",
-        "GUI Agent",
-        "Vibe Coding",
-        "World Model"
-      ],
-      "sources": [
-        {
-          "source_id": "rss-raschka",
-          "name": "Ahead of AI (Raschka)",
-          "url": "https://magazine.sebastianraschka.com/p/using-local-coding-agents",
-          "tier": "builders"
-        }
-      ]
-    },
-    {
-      "id": "N104",
+      "id": "N096",
       "category": "开源工具",
-      "headline": "微软开源插件 TokenEconomizer：复用历史会话降低编码 Agent 成本",
-      "one_liner": "微软研究院开源插件 TokenEconomizer，通过从过往会话中积累经验减少编码 Agent 重复学习，在保持任务成功率的同时压缩开销。",
+      "headline": "TokenEconomizer 开源插件让编程 Agent 复用历史会话经验",
+      "one_liner": "微软研究院开源 TokenEconomizer 插件，从过往会话中学习以避免重复踩坑，在维持任务成功率的同时降低 Token 成本。",
       "primary_url": "https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient",
       "primary_source": "Microsoft Research Blog",
       "tier": "official",
@@ -2528,34 +2035,35 @@
       ]
     },
     {
-      "id": "N107",
-      "category": "行业动态",
-      "headline": "2026 年出现 pace-quitting：研究者因安全节奏担忧放慢或退出",
-      "one_liner": "TechCrunch 盘点 2026 年出现的新现象：AI 研究者因担心发展速度超过安全能力而放慢或退出工作，并推动更强监管诉求。",
-      "primary_url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing",
-      "primary_source": "TechCrunch AI",
-      "tier": "media",
+      "id": "N097",
+      "category": "开源工具",
+      "headline": "Raschka 从零搭建 AI 文本检测器，含 RLVR 环节",
+      "one_liner": "Ahead of AI 发布端到端教程：从数据集构建、模型训练到本地部署一路实操 AI 文本检测器，并在训练中引入 RLVR。",
+      "primary_url": "https://magazine.sebastianraschka.com/p/ai-detector-from-scratch",
+      "primary_source": "Ahead of AI (Raschka)",
+      "tier": "builders",
       "resonance_count": 1,
       "focus_hits": [
         "AI编程",
-        "AI for Science"
+        "RLVR",
+        "World Model"
       ],
       "sources": [
         {
-          "source_id": "news-techcrunch-ai",
-          "name": "TechCrunch AI",
-          "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing",
-          "tier": "media"
+          "source_id": "rss-raschka",
+          "name": "Ahead of AI (Raschka)",
+          "url": "https://magazine.sebastianraschka.com/p/ai-detector-from-scratch",
+          "tier": "builders"
         }
       ]
     },
     {
-      "id": "N109",
+      "id": "N081",
       "category": "重磅观点",
-      "headline": "Nathan Lambert 致 Anthropic：护栏限制开放科学会放大风险",
-      "one_liner": "Nathan Lambert 公开撰文反驳 Anthropic 的开放科学护栏立场：知识握在一家手里并不比握在所有人手里更安全，安全无法独自解决。",
-      "primary_url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
-      "primary_source": "Interconnects (Nathan Lambert)",
+      "headline": "Raschka 年度回顾：2026 年 LLM 技术变化与 2027 预测",
+      "one_liner": "Sebastian Raschka 发布《The State of LLMs 2026》，以偏技术的视角回顾 2026 年模型与训练路线的变化，并给出对 2027 年的预测。",
+      "primary_url": "https://magazine.sebastianraschka.com/p/the-state-of-llms-2026",
+      "primary_source": "Ahead of AI (Raschka)",
       "tier": "builders",
       "resonance_count": 1,
       "focus_hits": [
@@ -2564,31 +2072,533 @@
       ],
       "sources": [
         {
-          "source_id": "rss-interconnects",
-          "name": "Interconnects (Nathan Lambert)",
-          "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
+          "source_id": "rss-raschka",
+          "name": "Ahead of AI (Raschka)",
+          "url": "https://magazine.sebastianraschka.com/p/the-state-of-llms-2026",
           "tier": "builders"
+        }
+      ]
+    },
+    {
+      "id": "N045",
+      "category": "重磅观点",
+      "headline": "Armin Ronacher 年终总结 agentic engineering 现状与缺口",
+      "one_liner": "Simon Willison 转述 Armin Ronacher 的年终回顾，讨论 agentic engineering 目前走到哪一步、还缺什么，被认为是年底值得读的一篇。",
+      "primary_url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings",
+      "primary_source": "Simon Willison's Weblog",
+      "tier": "builders",
+      "resonance_count": 1,
+      "focus_hits": [
+        "Agent",
+        "GUI Agent"
+      ],
+      "sources": [
+        {
+          "source_id": "rss-simonw",
+          "name": "Simon Willison's Weblog",
+          "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings",
+          "tier": "builders"
+        }
+      ]
+    },
+    {
+      "id": "N110",
+      "category": "科研进展",
+      "headline": "MIT 科技评论回应 AI 参与科研的 5 个根本疑问",
+      "one_liner": "MIT Technology Review 就 AI 参与科学研究列出 5 个根本性问题并逐一作答，涉及自主科研系统的可信度与结果验证方式。",
+      "primary_url": "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered",
+      "primary_source": "MIT Tech Review AI",
+      "tier": "media",
+      "resonance_count": 1,
+      "focus_hits": [
+        "AI编程",
+        "AI for Science"
+      ],
+      "sources": [
+        {
+          "source_id": "news-mittr-ai",
+          "name": "MIT Tech Review AI",
+          "url": "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered",
+          "tier": "media"
+        }
+      ]
+    },
+    {
+      "id": "N104",
+      "category": "政策监管",
+      "headline": "Google 为 Gemini 加密学能力加护栏",
+      "one_liner": "Google 表示已为 Gemini 增加护栏，防止模型在密码学相关任务上削弱算法强度；报道指出这类能力限制对厂商而言是艰难取舍。",
+      "primary_url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography",
+      "primary_source": "TechCrunch AI",
+      "tier": "media",
+      "resonance_count": 1,
+      "focus_hits": [
+        "AI编程",
+        "AI for Science",
+        "World Model"
+      ],
+      "sources": [
+        {
+          "source_id": "news-techcrunch-ai",
+          "name": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography",
+          "tier": "media"
+        }
+      ]
+    },
+    {
+      "id": "N098",
+      "category": "行业动态",
+      "headline": "Trail of Bits：虚拟机隔离不住具备攻击能力的 Agent",
+      "one_liner": "Trail of Bits 在 Patch the Planet 项目中获得 GPT 5.6-Cyber 预览权限做能力评估，结论是 VM 级隔离不足以约束具备网络攻击能力的 Agent。",
+      "editor_note": "VM 隔离假设攻击者没有真实网络能力，一旦 Agent 具备，容器边界只是延迟被发现的时间；这类评估比能力榜更该被采购侧看到。",
+      "primary_url": "https://blog.trailofbits.com/2026/08/26/vms-wont-contain-cyber-capable-agents",
+      "primary_source": "Trail of Bits Blog",
+      "tier": "security",
+      "resonance_count": 1,
+      "focus_hits": [
+        "Agent",
+        "GUI Agent"
+      ],
+      "sources": [
+        {
+          "source_id": "sec-trailofbits",
+          "name": "Trail of Bits Blog",
+          "url": "https://blog.trailofbits.com/2026/08/26/vms-wont-contain-cyber-capable-agents",
+          "tier": "security"
+        }
+      ]
+    },
+    {
+      "id": "N079",
+      "category": "开源工具",
+      "headline": "Trail of Bits 基于 500 余个已合并修复发布打补丁手册",
+      "one_liner": "Trail of Bits 从 500 多个已合并的修复中总结出 patching playbook，帮团队更快构建、测试与评审补丁，因为 Agent 能迅速利用未修漏洞。",
+      "editor_note": "把修复经验固化成手册，本质是在补防御方的节奏：攻击周期从周缩到小时，补丁评审流程必须同步提速。",
+      "primary_url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes",
+      "primary_source": "Trail of Bits Blog",
+      "tier": "security",
+      "resonance_count": 1,
+      "focus_hits": [
+        "Agent",
+        "GUI Agent"
+      ],
+      "sources": [
+        {
+          "source_id": "sec-trailofbits",
+          "name": "Trail of Bits Blog",
+          "url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes",
+          "tier": "security"
+        }
+      ]
+    },
+    {
+      "id": "N005",
+      "category": "开源工具",
+      "headline": "MinerU 文档解析工具进入 GitHub 热榜，今日 968 Star",
+      "one_liner": "opendatalab/MinerU 把复杂 PDF 与 Office 文档转成 LLM 可直接消费的 Markdown/JSON，服务 Agentic 工作流，今日新增 968 Star。",
+      "primary_url": "https://github.com/opendatalab/MinerU",
+      "primary_source": "GitHub Trending",
+      "tier": "opensource",
+      "resonance_count": 1,
+      "heat_badge": "968 今日Star",
+      "focus_hits": [
+        "Agent",
+        "GUI Agent"
+      ],
+      "sources": [
+        {
+          "source_id": "hot-github",
+          "name": "GitHub Trending",
+          "url": "https://github.com/opendatalab/MinerU",
+          "heat": 968,
+          "heat_unit": "今日Star",
+          "tier": "opensource"
+        }
+      ]
+    },
+    {
+      "id": "N008",
+      "category": "开源工具",
+      "headline": "Blender 新开源渲染引擎 Tambora：最高提速 58 倍",
+      "one_liner": "独立开发者 ZDisket 发布面向 Blender 的免费开源渲染引擎 Tambora，支持实时光追预览，演示中 33 秒输出 624 帧高清动画，最高提速 58 倍。",
+      "primary_url": "https://www.ithome.com/1/050/706.htm",
+      "primary_source": "IT之家 RSS",
+      "tier": "media",
+      "resonance_count": 1,
+      "focus_hits": [
+        "开源"
+      ],
+      "sources": [
+        {
+          "source_id": "rss-ithome",
+          "name": "IT之家 RSS",
+          "url": "https://www.ithome.com/1/050/706.htm",
+          "tier": "media"
+        }
+      ]
+    },
+    {
+      "id": "N013",
+      "category": "行业动态",
+      "headline": "龙蜥社区讨论把 Agent 下沉进操作系统",
+      "one_liner": "InfoQ 报道龙蜥社区把 Agent 放进操作系统层的思路，重点先讲清权限边界与系统级调度这两件事。",
+      "primary_url": "https://www.infoq.cn/article/CycgVyolmKc8Di5oaswI",
+      "primary_source": "InfoQ 中文",
+      "tier": "media",
+      "resonance_count": 1,
+      "focus_hits": [
+        "Agent",
+        "GUI Agent"
+      ],
+      "sources": [
+        {
+          "source_id": "rss-infoq-cn",
+          "name": "InfoQ 中文",
+          "url": "https://www.infoq.cn/article/CycgVyolmKc8Di5oaswI",
+          "tier": "media"
+        }
+      ]
+    },
+    {
+      "id": "N015",
+      "category": "行业动态",
+      "headline": "腾讯云专家谈 AI 时代攻防失衡：攻击方已用上 Agent",
+      "one_liner": "腾讯云专家指出攻击方已把 Agent 纳入攻击流水线，而不少企业仍在维护 20 年前的代码栈，攻防两侧的工具代差正被拉大。",
+      "primary_url": "https://www.infoq.cn/article/Mp45OWoI4KeVqE0EyLcg",
+      "primary_source": "InfoQ 中文",
+      "tier": "media",
+      "resonance_count": 1,
+      "focus_hits": [
+        "Agent",
+        "GUI Agent",
+        "AI编程"
+      ],
+      "sources": [
+        {
+          "source_id": "rss-infoq-cn",
+          "name": "InfoQ 中文",
+          "url": "https://www.infoq.cn/article/Mp45OWoI4KeVqE0EyLcg",
+          "tier": "media"
+        }
+      ]
+    },
+    {
+      "id": "N026",
+      "category": "行业动态",
+      "headline": "亚马逊云 re:Invent 2026：五层技术栈把 Agent 推向生产",
+      "one_liner": "亚马逊云科技在 re:Invent 2026 围绕芯片算力、数据、推理、Agent 平台与 Agentic 应用五层栈发布新品；CEO Matt Garman 称云上公网流量已有相当部分来自 Agent。",
+      "editor_note": "把 Agent 当新的公网流量主体来看，芯片到应用必须成套给，单点工具会被这层栈的整合成本吃掉。",
+      "primary_url": "https://www.oschina.net/news/504672",
+      "primary_source": "OSCHINA 开源资讯",
+      "tier": "media",
+      "resonance_count": 1,
+      "focus_hits": [
+        "Agent",
+        "GUI Agent",
+        "算力芯片"
+      ],
+      "sources": [
+        {
+          "source_id": "rss-oschina",
+          "name": "OSCHINA 开源资讯",
+          "url": "https://www.oschina.net/news/504672",
+          "tier": "media"
+        }
+      ]
+    },
+    {
+      "id": "N033",
+      "category": "开源工具",
+      "headline": "英伟达开源 nano-code2video，用写代码生成可编辑 3D 场景",
+      "one_liner": "英伟达 LongAI 团队陈玉康开源 Agent 框架 nano-code2video，通过写代码生成可编辑 3D 场景；项目源自以精简代码库、降 Token 消耗为目标的 nanolize。",
+      "primary_url": "https://www.oschina.net/news/504665/nvidia-nanolize-code2video",
+      "primary_source": "OSCHINA 开源资讯",
+      "tier": "media",
+      "resonance_count": 1,
+      "focus_hits": [
+        "Agent",
+        "GUI Agent",
+        "智能体评测",
+        "AI编程"
+      ],
+      "sources": [
+        {
+          "source_id": "rss-oschina",
+          "name": "OSCHINA 开源资讯",
+          "url": "https://www.oschina.net/news/504665/nvidia-nanolize-code2video",
+          "tier": "media"
+        }
+      ]
+    },
+    {
+      "id": "N019",
+      "category": "科研进展",
+      "headline": "六角未来 VisionCoder：用可运行仿真程序检验物体物理理解",
+      "one_liner": "六角未来提出 VisionCoder，模型从多角度静帧与可动部件受力视频出发生成可在 MuJoCo 运行的仿真程序，以此检验对转轴位置、开合角度的判断。",
+      "primary_url": "https://www.oschina.net/doc/887",
+      "primary_source": "OSCHINA 开源资讯",
+      "tier": "media",
+      "resonance_count": 1,
+      "focus_hits": [
+        "多模态",
+        "视频生成",
+        "AI编程",
+        "大模型"
+      ],
+      "sources": [
+        {
+          "source_id": "rss-oschina",
+          "name": "OSCHINA 开源资讯",
+          "url": "https://www.oschina.net/doc/887",
+          "tier": "media"
+        }
+      ]
+    },
+    {
+      "id": "N041",
+      "category": "技术突破",
+      "headline": "自变量计划把机器人「大脑」卖给造机器人的同行",
+      "one_liner": "自变量提出像调用大模型 API 一样外供具身基座模型，让机器人创业公司不必自建算法团队、不必自己采集大量操作数据。",
+      "editor_note": "具身基座外供是必然分工，但机器人公司真正要算的是每次调用付费还是自己攒数据——灵巧手的失败样本很难靠 API 拿到。",
+      "primary_url": "http://www.geekpark.net/news/376052",
+      "primary_source": "极客公园 RSS",
+      "tier": "media",
+      "resonance_count": 1,
+      "focus_hits": [
+        "AI编程",
+        "后训练",
+        "具身智能",
+        "机器人"
+      ],
+      "sources": [
+        {
+          "source_id": "rss-geekpark",
+          "name": "极客公园 RSS",
+          "url": "http://www.geekpark.net/news/376052",
+          "tier": "media"
+        }
+      ]
+    },
+    {
+      "id": "N060",
+      "category": "产品发布",
+      "headline": "Ollama 支持 Ai2 MolmoWeb2 开源浏览器 Agent 家族",
+      "one_liner": "Ollama v0.40.24 本地支持 Ai2 的 MolmoWeb2，这是一族 2B/4B/9B/27B 的开源浏览器 Agent，靠读取截图在网站上完成任务。",
+      "primary_url": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
+      "primary_source": "Ollama Releases",
+      "tier": "releases",
+      "resonance_count": 1,
+      "focus_hits": [
+        "Agent",
+        "GUI Agent"
+      ],
+      "sources": [
+        {
+          "source_id": "rel-ollama",
+          "name": "Ollama Releases",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
+          "tier": "releases"
+        }
+      ]
+    },
+    {
+      "id": "N055",
+      "category": "开源工具",
+      "headline": "Claude Code 把 MCP 服务器下发的 Skills 转为正式可用",
+      "one_liner": "Claude Code v2.1.353 将 MCP 服务器提供的 Skills 转为 GA，claude -p 的 JSON 输出新增 earlier_results 字段，便于后台续跑时回看前几轮答案。",
+      "primary_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+      "primary_source": "Claude Code Releases",
+      "tier": "releases",
+      "resonance_count": 1,
+      "focus_hits": [
+        "MCP"
+      ],
+      "sources": [
+        {
+          "source_id": "rel-claude-code",
+          "name": "Claude Code Releases",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+          "tier": "releases"
+        }
+      ]
+    },
+    {
+      "id": "N067",
+      "category": "产品发布",
+      "headline": "英伟达用可验证 OCI 包管理 Agent Skills",
+      "one_liner": "英伟达提出把 Skills 以 OCI 形式打包并做可验证签名，因为每个安装的 skill 都可能带可执行脚本，团队审批前需要确认它到底会跑什么。",
+      "primary_url": "https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills",
+      "primary_source": "NVIDIA Tech Blog",
+      "tier": "official",
+      "resonance_count": 1,
+      "focus_hits": [
+        "Agent",
+        "GUI Agent",
+        "Vibe Coding"
+      ],
+      "sources": [
+        {
+          "source_id": "rss-nvidia",
+          "name": "NVIDIA Tech Blog",
+          "url": "https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills",
+          "tier": "official"
+        }
+      ]
+    },
+    {
+      "id": "N070",
+      "category": "产品发布",
+      "headline": "英伟达 Nemotron 3.5 Decision 专管 Agent 每步的小判断",
+      "one_liner": "英伟达发布 Nemotron 3.5 Decision，把 Agent 每步的微决策模型化：该用哪个工具、这个动作是否安全、检索到的段落是否真的相关。",
+      "primary_url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents",
+      "primary_source": "NVIDIA Tech Blog",
+      "tier": "official",
+      "resonance_count": 1,
+      "focus_hits": [
+        "Agent",
+        "GUI Agent",
+        "Computer Use",
+        "AI编程"
+      ],
+      "sources": [
+        {
+          "source_id": "rss-nvidia",
+          "name": "NVIDIA Tech Blog",
+          "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents",
+          "tier": "official"
+        }
+      ]
+    },
+    {
+      "id": "N057",
+      "category": "技术突破",
+      "headline": "NVIDIA Dynamo 更模块化：推理引擎可各自跑独立容器",
+      "one_liner": "NVIDIA 介绍更模块化的 Dynamo 改造，让 vLLM、SGLang、TensorRT-LLM 各自跑在独立容器里，使引擎侧优化更快传导到用户端。",
+      "primary_url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo",
+      "primary_source": "NVIDIA Tech Blog",
+      "tier": "official",
+      "resonance_count": 1,
+      "focus_hits": [
+        "vLLM",
+        "SGLang"
+      ],
+      "sources": [
+        {
+          "source_id": "rss-nvidia",
+          "name": "NVIDIA Tech Blog",
+          "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo",
+          "tier": "official"
+        }
+      ]
+    },
+    {
+      "id": "N014",
+      "category": "开源工具",
+      "headline": "llama.cpp v1.3.0 扩充模型支持并为 MoE 缓存加磁盘层",
+      "one_liner": "llama.cpp v1.3.0 新增 Aion Instruct、Quark、GLM-5.4、MiniCPM-o 5.5、Granite Docling V2 等模型支持，并为 MoE 缓存增加磁盘宿主层。",
+      "primary_url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0",
+      "primary_source": "llama.cpp Releases",
+      "tier": "releases",
+      "resonance_count": 1,
+      "focus_hits": [
+        "MoE"
+      ],
+      "sources": [
+        {
+          "source_id": "rel-llamacpp",
+          "name": "llama.cpp Releases",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0",
+          "tier": "releases"
+        }
+      ]
+    },
+    {
+      "id": "N029",
+      "category": "政策监管",
+      "headline": "韩国发紧急指南：公务员可自行挂断 AI Agent 来电",
+      "one_liner": "韩国发布紧急指南，给政府雇员自主挂断 AI Agent 来电的裁量权；其中一款相关应用周活用户在不到两个月内增长约 50 倍。",
+      "primary_url": "https://the-decoder.com/when-ai-agents-call-south-korea-says-its-ok-to-hang-up",
+      "primary_source": "THE DECODER",
+      "tier": "media",
+      "resonance_count": 1,
+      "focus_hits": [
+        "Agent",
+        "GUI Agent",
+        "AI编程"
+      ],
+      "sources": [
+        {
+          "source_id": "news-decoder",
+          "name": "THE DECODER",
+          "url": "https://the-decoder.com/when-ai-agents-call-south-korea-says-its-ok-to-hang-up",
+          "tier": "media"
+        }
+      ]
+    },
+    {
+      "id": "N032",
+      "category": "行业动态",
+      "headline": "国产 GPU 阵营集中发布 10 余款新品，开发者规模破 100 万",
+      "one_liner": "国产 GPU 阵营一次性发布 10 余款新品，并宣布开发者规模突破 100 万，配套软件栈与生态适配仍是焦点。",
+      "primary_url": "https://www.qbitai.com/2026/12/520127.html",
+      "primary_source": "量子位 RSS",
+      "tier": "media",
+      "resonance_count": 1,
+      "focus_hits": [
+        "GPU"
+      ],
+      "sources": [
+        {
+          "source_id": "rss-qbitai",
+          "name": "量子位 RSS",
+          "url": "https://www.qbitai.com/2026/12/520127.html",
+          "tier": "media"
+        }
+      ]
+    },
+    {
+      "id": "N039",
+      "category": "融资并购",
+      "headline": "法律科技 AI 四年 352 笔融资、总额约 99 亿美元",
+      "one_liner": "Bot Memo 统计显示 2023 年 1 月至 2026 年 9 月全球法律科技 AI 赛道完成 352 笔融资、总额约 99 亿美元；面壁智法被视为新一轮考验的样本。",
+      "primary_url": "http://www.geekpark.net/news/376116",
+      "primary_source": "极客公园 RSS",
+      "tier": "media",
+      "resonance_count": 1,
+      "focus_hits": [
+        "AI编程",
+        "融资",
+        "商业化",
+        "大模型"
+      ],
+      "sources": [
+        {
+          "source_id": "rss-geekpark",
+          "name": "极客公园 RSS",
+          "url": "http://www.geekpark.net/news/376116",
+          "tier": "media"
         }
       ]
     }
   ],
   "paper_stats": {
-    "raw_articles": 419,
+    "raw_articles": 391,
     "blocked_filtered": 0,
-    "unique_clusters": 321,
+    "unique_clusters": 324,
     "candidate_count": 90,
-    "multi_source_clusters": 72,
-    "selected_count": 24
+    "multi_source_clusters": 61,
+    "selected_count": 26
   },
   "industry_stats": {
-    "raw_articles": 485,
+    "raw_articles": 487,
     "blocked_filtered": 0,
-    "unique_clusters": 469,
+    "unique_clusters": 471,
     "candidate_count": 110,
     "multi_source_clusters": 1,
-    "selected_count": 42
+    "selected_count": 44
   },
-  "ok_sources": 58,
+  "ok_sources": 56,
   "total_sources": 58,
   "sources_telemetry": [
     {
@@ -2599,7 +2609,7 @@
       "article_count": 35,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "arxiv-cat-cs-ai",
@@ -2609,7 +2619,7 @@
       "article_count": 18,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "arxiv-cat-cs-cl",
@@ -2619,7 +2629,7 @@
       "article_count": 18,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "arxiv-cat-cs-cv",
@@ -2629,7 +2639,7 @@
       "article_count": 18,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "arxiv-cat-cs-lg",
@@ -2639,7 +2649,7 @@
       "article_count": 18,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "arxiv-cat-cs-se",
@@ -2649,7 +2659,7 @@
       "article_count": 18,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "arxiv-cat-cs-cr",
@@ -2659,7 +2669,7 @@
       "article_count": 18,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "arxiv-cat-cs-ro",
@@ -2669,7 +2679,7 @@
       "article_count": 18,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "arxiv-cat-cs-ir",
@@ -2679,7 +2689,7 @@
       "article_count": 18,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "arxiv-cat-cs-sd",
@@ -2689,7 +2699,7 @@
       "article_count": 18,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "arxiv-cat-cs-dc",
@@ -2699,7 +2709,7 @@
       "article_count": 18,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "arxiv-cat-cs-mm",
@@ -2709,7 +2719,7 @@
       "article_count": 18,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "arxiv-cat-eess-as",
@@ -2719,7 +2729,7 @@
       "article_count": 18,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "arxiv-cat-q-bio-bm",
@@ -2729,7 +2739,7 @@
       "article_count": 18,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "arxiv-query-1",
@@ -2739,7 +2749,7 @@
       "article_count": 14,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "arxiv-query-2",
@@ -2749,7 +2759,7 @@
       "article_count": 14,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "arxiv-query-3",
@@ -2759,7 +2769,7 @@
       "article_count": 14,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "arxiv-query-4",
@@ -2769,7 +2779,7 @@
       "article_count": 14,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "arxiv-query-5",
@@ -2779,7 +2789,7 @@
       "article_count": 14,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "arxiv-query-6",
@@ -2789,17 +2799,17 @@
       "article_count": 14,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "arxiv-query-7",
       "source_name": "arXiv · 推理加速与系统",
       "group_id": "arxiv-papers",
       "track": "paper",
-      "article_count": 14,
-      "status": "ok",
-      "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "article_count": 0,
+      "status": "error",
+      "note": "HTTP 429: 请求频繁触发限流",
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "arxiv-query-8",
@@ -2809,7 +2819,7 @@
       "article_count": 14,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "arxiv-query-9",
@@ -2819,17 +2829,17 @@
       "article_count": 12,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "arxiv-query-10",
       "source_name": "arXiv · 具身智能与VLA",
       "group_id": "arxiv-papers",
       "track": "paper",
-      "article_count": 14,
-      "status": "ok",
-      "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "article_count": 0,
+      "status": "error",
+      "note": "HTTP 429: 请求频繁触发限流",
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "arxiv-query-11",
@@ -2839,27 +2849,27 @@
       "article_count": 12,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "hot-github",
       "source_name": "GitHub Trending",
       "group_id": "dev-hot",
       "track": "industry",
-      "article_count": 9,
+      "article_count": 8,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "hot-hn",
       "source_name": "Hacker News",
       "group_id": "dev-hot",
       "track": "industry",
-      "article_count": 6,
+      "article_count": 9,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "rss-openai",
@@ -2869,7 +2879,7 @@
       "article_count": 20,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "rss-deepmind",
@@ -2879,7 +2889,7 @@
       "article_count": 20,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "rss-google-research",
@@ -2889,7 +2899,7 @@
       "article_count": 20,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "rss-ms-research",
@@ -2899,7 +2909,7 @@
       "article_count": 10,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "rss-bair",
@@ -2909,7 +2919,7 @@
       "article_count": 10,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "rss-pytorch",
@@ -2919,7 +2929,7 @@
       "article_count": 10,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "rss-nvidia",
@@ -2929,7 +2939,7 @@
       "article_count": 20,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "rss-github-blog",
@@ -2939,7 +2949,7 @@
       "article_count": 10,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "rss-hf-blog",
@@ -2949,7 +2959,7 @@
       "article_count": 20,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "rel-vllm",
@@ -2959,7 +2969,7 @@
       "article_count": 10,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "rel-ollama",
@@ -2969,7 +2979,7 @@
       "article_count": 10,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "rel-transformers",
@@ -2979,7 +2989,7 @@
       "article_count": 10,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "rel-llamacpp",
@@ -2989,7 +2999,7 @@
       "article_count": 10,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "rel-langgraph",
@@ -2999,7 +3009,7 @@
       "article_count": 10,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "rel-openai-agents",
@@ -3009,7 +3019,7 @@
       "article_count": 10,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "rel-claude-code",
@@ -3019,7 +3029,7 @@
       "article_count": 10,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "rss-simonw",
@@ -3029,7 +3039,7 @@
       "article_count": 20,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "rss-raschka",
@@ -3039,7 +3049,7 @@
       "article_count": 20,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "rss-interconnects",
@@ -3049,7 +3059,7 @@
       "article_count": 20,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "rss-lilianweng",
@@ -3059,7 +3069,7 @@
       "article_count": 20,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "rss-lobsters-ai",
@@ -3069,7 +3079,7 @@
       "article_count": 20,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "sec-trailofbits",
@@ -3079,7 +3089,7 @@
       "article_count": 20,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "news-techcrunch-ai",
@@ -3089,7 +3099,7 @@
       "article_count": 20,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "news-decoder",
@@ -3099,7 +3109,7 @@
       "article_count": 10,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "news-mittr-ai",
@@ -3109,7 +3119,7 @@
       "article_count": 10,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "rss-qbitai",
@@ -3119,7 +3129,7 @@
       "article_count": 10,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "rss-ithome",
@@ -3129,7 +3139,7 @@
       "article_count": 20,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "rss-geekpark",
@@ -3139,7 +3149,7 @@
       "article_count": 20,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "rss-infoq-cn",
@@ -3149,7 +3159,7 @@
       "article_count": 20,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "rss-sspai",
@@ -3159,7 +3169,7 @@
       "article_count": 10,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     },
     {
       "source_id": "rss-oschina",
@@ -3169,7 +3179,7 @@
       "article_count": 20,
       "status": "ok",
       "note": "",
-      "fetched_at": "2027-01-01 00:14:36"
+      "fetched_at": "2027-01-01 10:29:58"
     }
   ]
 }

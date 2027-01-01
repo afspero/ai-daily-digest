@@ -2,8 +2,10 @@ name: Daily AI Paper & Industry Digest
 
 on:
   schedule:
-    # 每天北京时间 08:30 自动运行（UTC 00:30）；周日自动出周报，月末自动出月报
-    - cron: "30 0 * * *"
+    # 错峰主定时：每天北京时间 08:17（UTC 00:17，避开整点/半点高峰）；周日自动出周报，月末自动出月报
+    - cron: "17 0 * * *"
+    # 兜底补跑：每天北京时间 09:47（UTC 01:47），若当天 07:00 后已更新则自动跳过，不重复消耗大模型额度
+    - cron: "47 1 * * *"
   workflow_dispatch:
     inputs:
       action:
@@ -53,15 +55,35 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check morning dedup for backup cron
+        id: guard
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            TODAY="$(TZ=Asia/Shanghai date +%Y-%m-%d)"
+            FILE="data/daily/${TODAY}.json"
+            if [ -f "$FILE" ]; then
+              LAST_TS="$(grep -oE '"update_time"[[:space:]]*:[[:space:]]*"[^"]+"' "$FILE" | head -n1 | sed -E 's/.*"([^"]+)"$/\1/')"
+              if [ -n "$LAST_TS" ] && [[ "$LAST_TS" > "${TODAY} 07:00:00" || "$LAST_TS" == "${TODAY} 07:00:00" ]]; then
+                echo "⏭️ 今日早间（${LAST_TS}）已完成定时更新，兜底任务自动跳过。"
+                echo "skip=true" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+            fi
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
       - name: Setup Go
+        if: steps.guard.outputs.skip != 'true'
         uses: actions/setup-go@v5
         with:
           go-version: "1.23"
 
       - name: Build Go binary
+        if: steps.guard.outputs.skip != 'true'
         run: go build -o bin/daily-digest ./cmd/daily-digest
 
       - name: Run digest workflow
+        if: steps.guard.outputs.skip != 'true'
         env:
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
@@ -119,6 +141,7 @@ jobs:
           esac
 
       - name: Commit daily & periodic archive JSON
+        if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -129,13 +152,16 @@ jobs:
           fi
 
       - name: Configure Pages
+        if: steps.guard.outputs.skip != 'true'
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
+        if: steps.guard.outputs.skip != 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
       - name: Deploy to GitHub Pages
+        if: steps.guard.outputs.skip != 'true'
         id: deployment
         uses: actions/deploy-pages@v4

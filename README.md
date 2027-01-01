@@ -88,7 +88,7 @@ flowchart LR
 
 > 💡 **个人微信自动接收提醒技巧**：配置 QQ 邮箱 SMTP 后，在手机微信中打开 **设置 → 通用 → 辅助功能 → QQ邮箱提醒**，即可每天早上 08:30 在个人微信收到弹窗通知，点开直接浏览精美 HTML 全文。
 
-4. **手动测试与云端控制**：进入仓库 **Actions → Daily AI Paper & Industry Digest → Run workflow**，可按需选择 `daily` / `weekly` / `monthly` / `both_periodic` / `build_only` 与 `dry_run`；配置完成后每天北京时间 **08:30** 全自动运行。
+4. **手动测试与云端控制**：进入仓库 **Actions → Daily AI Paper & Industry Digest → Run workflow**，可按需选择 `daily` / `weekly` / `monthly` / `both_periodic` / `build_only` 与 `dry_run`；配置完成后每天北京时间 **08:17** 错峰自动运行（另设 **09:47** 智能兜底补跑，已更新则自动跳过）。
 
 ---
 

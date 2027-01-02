@@ -3,9 +3,9 @@ name: Daily AI Paper & Industry Digest
 on:
   schedule:
     # 错峰主定时：每天北京时间 08:17（UTC 00:17，避开整点/半点高峰）；周日自动出周报，月末自动出月报
-    - cron: "17 0 * * *"
+    - cron: '17 0 * * *'
     # 兜底补跑：每天北京时间 09:47（UTC 01:47），若当天 07:00 后已更新则自动跳过，不重复消耗大模型额度
-    - cron: "47 1 * * *"
+    - cron: '47 1 * * *'
   workflow_dispatch:
     inputs:
       action:
@@ -35,6 +35,14 @@ on:
         options:
           - "false"
           - "true"
+      skip_if_updated_today:
+        description: "若今日 07:00 后已更新则自动跳过（外部定时/兜底任务推荐设为 true）"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
 
 permissions:
   contents: write
@@ -55,16 +63,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check morning dedup for backup cron
+      - name: Check morning dedup guard
         id: guard
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event.inputs.skip_if_updated_today }}" = "true" ]; then
             TODAY="$(TZ=Asia/Shanghai date +%Y-%m-%d)"
             FILE="data/daily/${TODAY}.json"
             if [ -f "$FILE" ]; then
               LAST_TS="$(grep -oE '"update_time"[[:space:]]*:[[:space:]]*"[^"]+"' "$FILE" | head -n1 | sed -E 's/.*"([^"]+)"$/\1/')"
               if [ -n "$LAST_TS" ] && [[ "$LAST_TS" > "${TODAY} 07:00:00" || "$LAST_TS" == "${TODAY} 07:00:00" ]]; then
-                echo "⏭️ 今日早间（${LAST_TS}）已完成定时更新，兜底任务自动跳过。"
+                echo "⏭️ 今日早间（${LAST_TS}）已完成更新，定时/兜底任务自动跳过。"
                 echo "skip=true" >> "$GITHUB_OUTPUT"
                 exit 0
               fi
